@@ -19,11 +19,11 @@ function Head({ title, lede, className = '' }) {
 export function LineChapter() {
   const wrap = useRef(null);
   useLayoutEffect(() => {
-    const el = wrap.current, rule = el.querySelector('.line-rule i'), st = el.querySelectorAll('.st');
-    const mark = p => st.forEach((s, k) => s.toggleAttribute('data-on', p >= (k + 0.15) / 8 || REDUCE));
+    const el = wrap.current, rule = el.querySelector('.line-rule i'), stn = el.querySelectorAll('.stn');
+    const mark = p => stn.forEach((s, k) => s.toggleAttribute('data-on', p >= (k + 0.15) / 8 || REDUCE));
     if (REDUCE) { mark(1); return; }
     const mm = gsap.matchMedia();
-    mm.add({ wide: '(min-width: 1000px)', narrow: '(max-width: 999.98px)' }, c => {
+    mm.add({ wide: '(min-width: 1280px)', narrow: '(max-width: 1279.98px)' }, c => {
       const prop = c.conditions.wide ? 'scaleX' : 'scaleY';
       gsap.fromTo(rule, { [prop]: 0 }, {
         [prop]: 1, ease: 'none',
@@ -39,11 +39,11 @@ export function LineChapter() {
         <div className="line-rule" aria-hidden="true"><i /></div>
         <ol>
           {LINE.map(([n, d, o], k) => (
-            <li key={n} className={k === 5 ? 'st st-gate' : 'st'}>
-              <span className="st-dot" aria-hidden="true" />
+            <li key={n} className={k === 5 ? 'stn stn-gate' : 'stn'}>
+              <span className="stn-dot" aria-hidden="true" />
               <h4>{n}</h4>
               <p>{d}</p>
-              <span className="st-out">{o}</span>
+              <span className="stn-out">{o}</span>
             </li>
           ))}
         </ol>
@@ -174,7 +174,7 @@ export function GateChapter({ pickPrompt }) {
   return (
     <>
       <Head title="One stop, by design" lede="Every run halts at the gate with the diff, the tests and the scan in front of a named approver. Nothing merges until that person says so." />
-      <figure className="gate">
+      <figure className="gatefig">
         <div ref={frame} className="gate-frame">
           <ProductScreen name="gate" progress={0.86} label="A Revolte run stopped at the sign-off gate. Tomas Kerr, Platform lead, is shown the diff, 248 passing tests, a clean security scan and the reproduction, with Approve and Send back options." />
           {NOTES.map((_, k) => <span key={k} className="gate-pin" aria-hidden="true">{k + 1}</span>)}
@@ -298,11 +298,11 @@ export function Close() {
             </div>
             <div className="pf-row">
               <span className="pf-src"><span>Runs in your cloud. Stops for your sign-off.</span></span>
-              <button type="submit" className="btn btn-ink pf-go">Start free<ArrowUp size={14} weight="bold" aria-hidden="true" /></button>
+              <button type="submit" className="cta cta-ink pf-go">Start free<ArrowUp size={14} weight="bold" aria-hidden="true" /></button>
             </div>
           </div>
         </form>
-        <p className="close-alt">Want to see it on your own codebase first? <a className="btn btn-line" href={DEMO}>Book a demo</a></p>
+        <p className="close-alt">Want to see it on your own codebase first? <a className="cta cta-line" href={DEMO}>Book a demo</a></p>
       </div>
     </section>
   );

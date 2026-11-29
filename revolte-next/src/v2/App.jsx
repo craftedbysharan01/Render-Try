@@ -16,6 +16,21 @@ const CHAPTERS = [
 
 const DESK = '(min-width: 900px)';
 
+/* Header and docked index switch to white type over a photograph and back to ink over paper. */
+function paintTone(head, ix) {
+  const sample = (x, y) => {
+    const hit = document.elementsFromPoint(x, y).find(el => !el.closest('.chrome, .ix, .pf-hero, .pill'));
+    return hit && hit.closest('.photo, .opener') ? 'dark' : 'light';
+  };
+  head.dataset.tone = sample(innerWidth - 40, 30) === 'dark' && sample(40, 30) === 'dark' ? 'dark' : 'light';
+  const docked = ix.classList.contains('ix-docked');
+  ix.querySelectorAll('button').forEach(b => {
+    if (!docked) { delete b.dataset.tone; return; }
+    const r = b.getBoundingClientRect();
+    b.dataset.tone = sample(r.left + 4, r.top + r.height / 2);
+  });
+}
+
 /* The one prompt: centred in the frame at rest, docked into the top bar after the first scroll. */
 function Prompt({ formRef, innerRef, taRef, val, setVal, docked, flash }) {
   const [focus, setFocus] = useState(false);
@@ -36,7 +51,7 @@ function Prompt({ formRef, innerRef, taRef, val, setVal, docked, flash }) {
             <img src="./logos/jira.svg" alt="" /><img src="./logos/github.svg" alt="" /><img src="./logos/figma.svg" alt="" />
             <span>Starts from a Jira ticket, a GitHub issue or a Figma file</span>
           </span>
-          <button type="submit" className="btn btn-ink pf-go">Start free<ArrowUp size={14} weight="bold" aria-hidden="true" /></button>
+          <button type="submit" className="cta cta-ink pf-go">Start free<ArrowUp size={14} weight="bold" aria-hidden="true" /></button>
         </div>
       </div>
     </form>
@@ -107,7 +122,7 @@ export default function App() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: EASE, duration: 0.8 } });
       tl.from('.fr-cat', { opacity: 0, y: 10 }, 0.25)
-        .from('.fr-h1 .ln', { opacity: 0, y: 26, filter: 'blur(8px)', stagger: 0.1, duration: 0.9, clearProps: 'filter' }, 0.35)
+        .from('.fr-h1 .hl', { opacity: 0, y: 26, filter: 'blur(8px)', stagger: 0.1, duration: 0.9, clearProps: 'filter' }, 0.35)
         .from('.pf-in', { opacity: 0, y: 12, duration: 0.7 }, 0.5)
         .from('.ix li', { opacity: 0, x: -8, stagger: 0.06, duration: 0.6 }, 0.8)
         .from('.fr-lede', { opacity: 0, y: 10 }, 0.95)
@@ -135,6 +150,7 @@ export default function App() {
     rootRef.current.classList.toggle('is-docked', on);
     ix.classList.toggle('ix-docked', on && desk);
     setDocked(on);
+    paintTone(headRef.current, ix);
     if (!animate || REDUCE) {
       if (animate) gsap.fromTo([form, desk ? ix : null].filter(Boolean), { opacity: 0 }, { opacity: 1, duration: 0.25 });
       return;
@@ -146,7 +162,7 @@ export default function App() {
     gsap.fromTo(inner, { opacity: 0 }, { opacity: 1, duration: 0.28, delay: 0.16, ease: 'power2.out' });
     if (desk) {
       const i1 = ix.getBoundingClientRect();
-      gsap.fromTo(ix, { x: i0.left - i1.left, y: i0.top - i1.top }, { x: 0, y: 0, duration: 0.6, ease: EASE, clearProps: 'transform', onComplete: () => dispatchEvent(new Event('scroll')) });
+      gsap.fromTo(ix, { x: i0.left - i1.left, y: i0.top - i1.top }, { x: 0, y: 0, duration: 0.6, ease: EASE, clearProps: 'transform' });
     }
   }, [holdSlots]);
 
@@ -158,16 +174,7 @@ export default function App() {
       const y = scrollY;
       if (!dockRef.current && y > 100) applyDock(true, true);
       else if (dockRef.current && y < 40) applyDock(false, true);
-      const sample = (x, yy) => {
-        const hit = document.elementsFromPoint(x, yy).find(el => !el.closest('.chrome, .ix, .pf-hero, .pill'));
-        return hit && hit.closest('.ph, .op') ? 'dark' : 'light';
-      };
-      headRef.current.dataset.tone = sample(innerWidth - 40, 30) === 'dark' && sample(40, 30) === 'dark' ? 'dark' : 'light';
-      const ix = ixRef.current;
-      if (ix.classList.contains('ix-docked')) {
-        const r = ix.getBoundingClientRect();
-        ix.dataset.tone = sample(r.left + 10, r.top + r.height / 2);
-      } else delete ix.dataset.tone;
+      paintTone(headRef.current, ixRef.current);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(tone); };
     const onResize = () => { holdSlots(); applyDock(dockRef.current, false); onScroll(); };
@@ -180,15 +187,15 @@ export default function App() {
   /* Which chapter is open: from the photo's reveal to the sheet's exit. */
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.utils.toArray('.ch').forEach((el, k) => {
+      gsap.utils.toArray('.chap').forEach((el, k) => {
         ScrollTrigger.create({
           trigger: el, start: () => `top+=${innerHeight * 0.5} top`, end: 'bottom center',
           onToggle: s => setActive(a => (s.isActive ? k : a === k ? -1 : a)),
         });
       });
       if (!REDUCE) {
-        gsap.utils.toArray('.ph img').forEach(img => {
-          gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.closest('.ch'), start: 'top top', end: () => `+=${innerHeight * 2.2}`, scrub: true } });
+        gsap.utils.toArray('.photo img').forEach(img => {
+          gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.closest('.chap'), start: 'top top', end: () => `+=${innerHeight * 2.2}`, scrub: true } });
         });
       }
     }, rootRef);
@@ -196,8 +203,8 @@ export default function App() {
   }, []);
 
   const jump = useCallback(k => {
-    const el = document.getElementById(`ch-${k + 1}`);
-    const top = el.getBoundingClientRect().top + scrollY + innerHeight * 1.02;
+    const el = document.getElementById(`chap-${k + 1}`);
+    const top = el.getBoundingClientRect().top + scrollY + innerHeight * 1.12;
     scrollTo({ top, behavior: REDUCE ? 'auto' : 'smooth' });
     el.querySelector('.giant').focus({ preventScroll: true });
   }, []);
@@ -218,7 +225,7 @@ export default function App() {
             <a className="chrome-logo" href="./" aria-label="Revolte home"><Logo /></a>
             <div className="chrome-cta">
               <a className="lnk" href={DEMO}>Book a demo</a>
-              <a className="btn btn-ink" href={SIGNUP}>Start free</a>
+              <a className="cta cta-ink" href={SIGNUP}>Start free</a>
             </div>
           </header>
 
@@ -250,7 +257,7 @@ export default function App() {
             <div ref={frameRef} className={`frame${lines ? ' is-drawn' : ''}`}>
               <div className="fr-head">
                 <p className="fr-cat">The AI SDLC Platform for engineering teams</p>
-                <h1 id="h1" className="fr-h1"><span className="ln">Your always-on</span> <span className="ln">Software Factory</span></h1>
+                <h1 id="h1" className="fr-h1"><span className="hl">Your always-on</span> <span className="hl">Software Factory</span></h1>
               </div>
               <div ref={pfSlot} className="pf-slot">
                 <Prompt formRef={formRef} innerRef={innerRef} taRef={taRef} val={val} setVal={setVal} docked={docked} flash={flash} />
@@ -274,17 +281,17 @@ export default function App() {
         </section>
 
         {CHAPTERS.map((c, k) => (
-          <section key={c.name} id={`ch-${k + 1}`} className={`ch ch-${k + 1}`} aria-labelledby={`ct-${k + 1}`}>
-            <div className="ph" aria-hidden="true">
+          <section key={c.name} id={`chap-${k + 1}`} className={`chap chap-${k + 1}`} aria-labelledby={`ct-${k + 1}`}>
+            <div className="photo-track" aria-hidden="true"><div className="photo">
               <picture>
                 {c.m && <source media="(max-width: 760px)" srcSet={`./img/${c.img}-m.jpg`} />}
                 <img src={`./img/${c.img}.jpg`} alt="" loading={k ? 'lazy' : 'eager'} decoding="async" />
               </picture>
               <div className="scrim" />
-              <div className="ph-frame"><span className="ph-meta">Chapter {ROMAN[k]} of V</span></div>
-            </div>
-            <header className="op">
-              <div className="op-in wrap">
+              <div className="photo-frame"><span className="photo-meta">Chapter {ROMAN[k]} of V</span></div>
+            </div></div>
+            <header className="opener">
+              <div className="opener-in wrap">
                 <h2 id={`ct-${k + 1}`} className={`giant giant-${c.size}`} tabIndex={-1}>{c.name}</h2>
                 <p className="sub">{c.sub}</p>
               </div>
