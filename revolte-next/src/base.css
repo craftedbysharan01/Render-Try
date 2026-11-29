@@ -1,0 +1,59 @@
+@font-face{font-family:"Geist";src:url(/fonts/geist-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/fonts/geist-mono-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url(/fonts/host-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Notch";src:url(/fonts/stackSansNotch-200.woff2) format("woff2");font-weight:200;font-display:swap}
+@font-face{font-family:"Notch";src:url(/fonts/stack-notch-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Stack Text";src:url(/fonts/stack-text-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Funnel";src:url(/fonts/funnel-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{font-family:"Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;background:#0d0d0e}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.rv-logo svg{height:1em;width:auto}
+
+/* Direction switcher: review tool only, not part of any design */
+.switch{position:fixed;z-index:100;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:12px;background:rgba(18,18,20,.92);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 12px 40px rgba(0,0,0,.35);font:500 13px/1 "Geist",sans-serif}
+.switch a{height:34px;padding:0 13px;border-radius:9px;display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.66);white-space:nowrap;transition:background-color .2s,color .2s}
+.switch a b{font:500 11px/1 "Geist Mono",monospace;opacity:.6}
+.switch a[aria-current="page"]{background:#fff;color:#0d0d0e}
+@media (hover:hover){.switch a:hover:not([aria-current="page"]){color:#fff;background:rgba(255,255,255,.08)}}
+@media (max-width:760px){.switch{left:10px;right:10px;transform:none;overflow-x:auto;justify-content:flex-start}.switch a{padding:0 11px}.switch a span{display:none}}
+
+/* Chat box base: each direction restyles through variables */
+.chatbox{--cb-bg:#141416;--cb-fg:#f5f4f1;--cb-mut:rgba(245,244,241,.55);--cb-bd:rgba(255,255,255,.14);--cb-r:14px;--cb-go-bg:#fff;--cb-go-fg:#0d0d0e;--cb-go-r:999px;
+  background:var(--cb-bg);color:var(--cb-fg);border-radius:var(--cb-r);box-shadow:inset 0 0 0 1px var(--cb-bd);padding:18px 18px 14px;text-align:left;transition:box-shadow .2s}
+.chatbox:focus-within{box-shadow:inset 0 0 0 1.5px var(--cb-fg)}
+.cb-field{position:relative;min-height:64px}
+.chatbox textarea{display:block;width:100%;min-height:64px;resize:none;border:0;outline:0;background:transparent;color:inherit;font:400 19px/1.35 inherit;font-family:inherit;letter-spacing:-.01em;padding:0}
+.cb-ghost{position:absolute;inset:0;pointer-events:none;font:400 19px/1.35 inherit;font-family:inherit;letter-spacing:-.01em;color:var(--cb-mut)}
+.cb-ghost i{display:inline-block;width:1.5px;height:1.05em;background:currentColor;vertical-align:-.15em;margin-left:2px;animation:cbblink 1s steps(1) infinite}
+@keyframes cbblink{50%{opacity:0}}
+.cb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.cb-chips{display:flex;gap:6px;min-width:0}
+.cb-chips span{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px;border-radius:calc(var(--cb-r) * .55);box-shadow:inset 0 0 0 1px var(--cb-bd);font-size:13px;color:var(--cb-mut);white-space:nowrap}
+.cb-chips img{width:14px;height:14px}
+.chatbox.on-light .cb-chips img[src*="github"]{filter:invert(1)}
+img.raster{filter:grayscale(1) contrast(1.1)!important;opacity:.85!important}
+.cb-go{flex:none;height:40px;padding:0 18px;border-radius:var(--cb-go-r);background:var(--cb-go-bg);color:var(--cb-go-fg);font-weight:500;font-size:14.5px;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.cb-go:active{transform:scale(.97)}
+@media (max-width:760px){.chatbox textarea,.cb-ghost{font-size:17px}.cb-chips span:nth-child(2){display:none}}
+
+.product{width:100%}
+.logorow{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.logorow img{height:24px;width:auto}
+
+.foot{padding:40px 0}
+.foot-in{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;font-size:14px}
+.foot .rv-logo{font-size:20px}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto}
+.foot-legal{width:100%;font-size:13px;opacity:.6}
+@media (max-width:760px){.foot-in{padding:0 20px}.foot nav{margin-left:0}}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
