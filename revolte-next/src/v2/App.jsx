@@ -146,7 +146,7 @@ export default function App() {
     gsap.fromTo(inner, { opacity: 0 }, { opacity: 1, duration: 0.28, delay: 0.16, ease: 'power2.out' });
     if (desk) {
       const i1 = ix.getBoundingClientRect();
-      gsap.fromTo(ix, { x: i0.left - i1.left, y: i0.top - i1.top }, { x: 0, y: 0, duration: 0.6, ease: EASE, clearProps: 'transform' });
+      gsap.fromTo(ix, { x: i0.left - i1.left, y: i0.top - i1.top }, { x: 0, y: 0, duration: 0.6, ease: EASE, clearProps: 'transform', onComplete: () => dispatchEvent(new Event('scroll')) });
     }
   }, [holdSlots]);
 
@@ -211,17 +211,28 @@ export default function App() {
 
   return (
     <div ref={rootRef} className="v2">
-      <a className="skip" href="#main">Skip to content</a>
-      <header ref={headRef} className="chrome" data-tone="light">
-        <a className="chrome-logo" href="./" aria-label="Revolte home"><Logo /></a>
-        <div className="chrome-cta">
-          <a className="lnk" href={DEMO}>Book a demo</a>
-          <a className="btn btn-ink" href={SIGNUP}>Start free</a>
-        </div>
-      </header>
-
       <main id="main">
         <section ref={introRef} className="intro sheet" aria-labelledby="h1">
+          <a className="skip" href="#main">Skip to content</a>
+          <header ref={headRef} className="chrome" data-tone="light">
+            <a className="chrome-logo" href="./" aria-label="Revolte home"><Logo /></a>
+            <div className="chrome-cta">
+              <a className="lnk" href={DEMO}>Book a demo</a>
+              <a className="btn btn-ink" href={SIGNUP}>Start free</a>
+            </div>
+          </header>
+
+          <nav className="pill" aria-label="Chapters" inert={!docked}>
+            <ol>
+              {CHAPTERS.map((c, k) => (
+                <li key={c.name}>
+                  <button type="button" className={k === active ? 'on' : undefined} aria-current={k === active ? 'true' : undefined} onClick={() => jump(k)} aria-label={`Chapter ${ROMAN[k]}, ${c.name}`}>
+                    <span aria-hidden="true">{ROMAN[k]}</span>{k === active && <em aria-hidden="true">{c.name}</em>}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
           <svg ref={svgRef} className="cons" aria-hidden="true" focusable="false" width={lines?.w || 0} height={lines?.h || 0}>
             {lines && <>
               <line className="cl-far" pathLength="1" x1="0" x2={lines.w} y1={lines.y0} y2={lines.y0} />
@@ -300,17 +311,6 @@ export default function App() {
         </div>
       </footer>
 
-      <nav className="pill" aria-label="Chapters" inert={!docked}>
-        <ol>
-          {CHAPTERS.map((c, k) => (
-            <li key={c.name}>
-              <button type="button" className={k === active ? 'on' : undefined} aria-current={k === active ? 'true' : undefined} onClick={() => jump(k)} aria-label={`Chapter ${ROMAN[k]}, ${c.name}`}>
-                <span aria-hidden="true">{ROMAN[k]}</span>{k === active && <em aria-hidden="true">{c.name}</em>}
-              </button>
-            </li>
-          ))}
-        </ol>
-      </nav>
       <p className="sr" role="status" aria-live="polite">{note}</p>
     </div>
   );

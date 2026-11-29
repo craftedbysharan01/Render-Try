@@ -128,9 +128,9 @@ const SLOTS = [
 ];
 
 const NOTES = [
-  ['The run stops here. Nothing merges until a person approves.', { left: '76%', top: '4.5%' }],
-  ['The approver is named per service, so the right person decides.', { left: '52.5%', top: '33%' }],
-  ['The evidence travels with the request: diff, tests, scan and reproduction.', { left: '52.5%', top: '50%' }],
+  ['The run stops here. Nothing merges until a person approves.', '.gh'],
+  ['The approver is named per service, so the right person decides.', '.who'],
+  ['The evidence travels with the request: diff, tests, scan and reproduction.', '.card'],
 ];
 
 /* III. The gate: the one product screen, then the prompts teams start from. */
@@ -147,6 +147,25 @@ export function GateChapter({ pickPrompt }) {
     });
     return () => mm.revert();
   }, []);
+  const frame = useRef(null);
+  useLayoutEffect(() => {
+    const f = frame.current;
+    const place = () => {
+      const fr = f.getBoundingClientRect();
+      f.querySelectorAll('.gate-pin').forEach((pin, k) => {
+        const t = f.querySelector(`.product ${NOTES[k][1]}`);
+        if (!t) { pin.hidden = true; return; }
+        const r = t.getBoundingClientRect();
+        pin.hidden = false;
+        pin.style.left = `${r.left - fr.left - 22}px`;
+        pin.style.top = `${r.top - fr.top + Math.min(r.height / 2, 14)}px`;
+      });
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(f);
+    return () => ro.disconnect();
+  }, []);
   const pick = k => {
     const s = order.indexOf(k);
     if (s > 0) { const n = order.slice(); [n[0], n[s]] = [n[s], n[0]]; setOrder(n); }
@@ -156,9 +175,9 @@ export function GateChapter({ pickPrompt }) {
     <>
       <Head title="One stop, by design" lede="Every run halts at the gate with the diff, the tests and the scan in front of a named approver. Nothing merges until that person says so." />
       <figure className="gate">
-        <div className="gate-frame">
+        <div ref={frame} className="gate-frame">
           <ProductScreen name="gate" progress={0.86} label="A Revolte run stopped at the sign-off gate. Tomas Kerr, Platform lead, is shown the diff, 248 passing tests, a clean security scan and the reproduction, with Approve and Send back options." />
-          {NOTES.map(([, pos], k) => <span key={k} className="gate-pin" style={pos} aria-hidden="true">{k + 1}</span>)}
+          {NOTES.map((_, k) => <span key={k} className="gate-pin" aria-hidden="true">{k + 1}</span>)}
         </div>
         <figcaption>
           <ol className="gate-notes">
@@ -173,11 +192,11 @@ export function GateChapter({ pickPrompt }) {
           const slot = order.indexOf(k), S = SLOTS[slot];
           return (
             <div key={k} className="pc-w" data-d={S.d} style={{ zIndex: 10 - slot }}>
-              <button type="button" className={`pc${slot === 0 ? ' pc-on' : ''}`} onClick={() => pick(k)}
+              <button type="button" className={`pc${slot === 0 ? ' pc-on' : ''}`} onClick={() => pick(k)} aria-label={`${t}, ${uc}`}
                 style={{ '--x': S.x, '--y': `${S.y}px`, '--s': S.s, '--b': `${S.b}px`, '--o': S.o }}>
-                <span className="pc-src"><img src={`./logos/${logo}`} alt="" />{src}</span>
-                <span className="pc-t">{t}</span>
-                <span className="pc-uc">{uc}</span>
+                <span className="pc-src" data-t={src}><img src={`./logos/${logo}`} alt="" /></span>
+                <span className="pc-t" data-t={t} />
+                <span className="pc-uc" data-t={uc} />
               </button>
             </div>
           );
@@ -191,9 +210,9 @@ export function GateChapter({ pickPrompt }) {
 export function ProofChapter() {
   const stat = useRef(null);
   useOnEnter(stat,
-    el => { gsap.set(el.querySelector('.odo-col'), { yPercent: -10 }); gsap.set(el.querySelectorAll('.cad-b i'), { scaleY: 0 }); },
+    el => { gsap.set(el.querySelector('.odo-col'), { yPercent: 70 }); gsap.set(el.querySelectorAll('.cad-b i'), { scaleY: 0 }); },
     el => {
-      gsap.fromTo(el.querySelector('.odo-col'), { yPercent: -10 }, { yPercent: -80, duration: 1.6, ease: EASE });
+      gsap.fromTo(el.querySelector('.odo-col'), { yPercent: 70 }, { yPercent: 0, duration: 1.6, ease: EASE });
       gsap.to(el.querySelectorAll('.cad-a i'), { scaleY: 1, duration: 0.5, stagger: 0.45, ease: EASE });
       gsap.to(el.querySelectorAll('.cad-b i'), { scaleY: 1, duration: 0.4, stagger: 0.055, delay: 0.2, ease: EASE });
     }, 'top 78%');

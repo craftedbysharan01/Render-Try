@@ -88,12 +88,12 @@ a{color:inherit}
 
 /* Growing frame */
 .gf{padding-bottom:0}
-.gf-pin{height:100vh;min-height:680px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:72px 0 24px}
+.gf-pin{height:100vh;min-height:680px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:80px 0 20px}
 .gf-h{font:300 var(--t-h2)/1.02 var(--display);letter-spacing:-.04em;text-align:center;padding:0 var(--gut);text-wrap:balance;color:var(--fg)}
-.gf-frame{position:relative;width:92%;height:86vh;border-radius:24px;overflow:hidden;background:#3a3a3a;isolation:isolate}
+.gf-frame{position:relative;width:92%;height:80vh;border-radius:24px;overflow:hidden;background:#3a3a3a;isolation:isolate}
 .gf-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gf-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:56px}
-.gf-product{width:min(1100px,74vw,calc((86vh - 150px) * 1.6));flex:none;border-radius:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.gf-product{width:min(1100px,74vw,calc((80vh - 140px) * 1.6));flex:none;border-radius:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
 .gf-stage{position:absolute;bottom:30px;left:28px;display:flex;align-items:center;gap:8px;font:400 .8125rem/1 var(--mono);color:#fff}
 .gf-stage i{width:6px;height:6px;border-radius:50%;background:#fff}
 .gf-stage i.gate{background:var(--coral)}
@@ -106,7 +106,7 @@ a{color:inherit}
 .gf.settled .gf-notes .n3{transition-delay:.24s}
 .gf-play{position:absolute;z-index:4;left:50%;bottom:16px;translate:-50% 0;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 8px;border-radius:999px;border:1px solid transparent;background:#fff;color:var(--ink);font-size:.9375rem;font-weight:500;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 12px 32px -12px rgba(0,0,0,.45);opacity:0;scale:.88;pointer-events:none;transition:opacity .25s var(--ui),scale .45s cubic-bezier(.34,1.56,.64,1)}
 .gf-ic{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;padding-inline-start:1px}
-.gf.settled .gf-play{opacity:1;scale:1;pointer-events:auto}
+.gf.settled .gf-play,.gf-play:focus-visible{opacity:1;scale:1;pointer-events:auto}
 .gf-play:not(:disabled):active{scale:.96}
 @media (max-width:899px){
   .gf-pin{height:auto;min-height:0;padding:40px 0 0;gap:24px}

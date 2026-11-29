@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react';
 import { Pause, Play } from '@phosphor-icons/react';
 import { ISLAND } from './data.js';
@@ -21,6 +21,8 @@ export default function Island() {
   const [hold, setHold] = useState(false);
   const [vis, setVis] = useState(false);
   const ref = useRef(null);
+  const meas = useRef(null);
+  const [tw, setTw] = useState(0);
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVis(e.isIntersecting));
@@ -34,6 +36,8 @@ export default function Island() {
   }, [i, playing, hold, vis]);
 
   const s = ISLAND[i];
+  /* The pill's width follows the message: measure a hidden copy, then transition the width. */
+  useLayoutEffect(() => { if (meas.current) setTw(Math.ceil(meas.current.getBoundingClientRect().width)); }, [i]);
   const gate = s.g === 'gate';
   return (
     <MotionConfig reducedMotion="user">
@@ -41,10 +45,11 @@ export default function Island() {
         <h2 id="isl-h" className="sr">What the factory is doing now</h2>
         <div className="isl-pill-wrap" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
           onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
-          <motion.div layout transition={T} className={`isl-pill${gate ? ' gate' : ''}`}>
-            <motion.span layout="position" className="isl-live" aria-hidden="true"><i /></motion.span>
-            <span className="isl-txt">
-              <AnimatePresence mode="popLayout" initial={false}>
+          <div className={`isl-pill${gate ? ' gate' : ''}`}>
+            <span className="isl-live" aria-hidden="true"><i /></span>
+            <span className="isl-txt" style={tw ? { width: tw } : undefined}>
+              <span className="isl-msg isl-meas" ref={meas} aria-hidden="true"><Glyph g={s.g} />{s.t}</span>
+              <AnimatePresence initial={false}>
                 <motion.span key={i} className="isl-msg"
                   initial={reduce ? { opacity: 0 } : { opacity: 0, filter: 'blur(4px)', y: 6 }}
                   animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
@@ -54,13 +59,13 @@ export default function Island() {
                 </motion.span>
               </AnimatePresence>
             </span>
-            <motion.button layout="position" type="button" className="isl-btn" onClick={() => {
+            <button type="button" className="isl-btn" onClick={() => {
               if (reduce && !playing) { setI(n => (n + 1) % ISLAND.length); return; }
               setPlaying(p => !p);
             }} aria-label={reduce ? 'Show the next status' : playing ? 'Pause status updates' : 'Play status updates'}>
               {playing ? <Pause size={13} weight="fill" /> : <Play size={13} weight="fill" />}
-            </motion.button>
-          </motion.div>
+            </button>
+          </div>
         </div>
         <p className="isl-cap">Always on. The factory keeps working between your meetings, and stops once for a person.</p>
       </section>

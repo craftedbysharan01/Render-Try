@@ -126,7 +126,7 @@ export function WallFigure() {
     if (!state) return;
     flip.current = null;
     const tl = Flip.from(state, {
-      duration: 0.55, ease: 'tele', absolute: true, nested: true, prune: true,
+      duration: 0.55, ease: 'tele', absoluteOnLeave: true, prune: true,
       onEnter: els => gsap.fromTo(els, { opacity: 0, scale: 0.96, filter: 'blur(3px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.5, ease: 'tele', stagger: 0.02 }),
       onLeave: els => gsap.to(els, { opacity: 0, scale: 0.96, duration: 0.2, ease: 'power1.out' }),
     });
@@ -159,7 +159,7 @@ export function WallFigure() {
         })}
       </ul>
       <p className="wall-key" aria-hidden="true">
-        <span><RunGlyph steps="a" />Agent step</span><span><RunGlyph steps="p" />Parallel sandboxes</span><span><RunGlyph steps="g" />Sign-off</span>
+        <span><RunGlyph steps="a" />Agent step</span><span><RunGlyph steps="p" />Parallel sandboxes</span><span><RunGlyph steps="g" />Sign-off</span><span><RunGlyph steps="s" />Ship</span><span><RunGlyph steps="e" />Evidence</span>
       </p>
     </div>
   );
@@ -171,8 +171,8 @@ const rv = Array.from({ length: 52 }, (_, i) => i).filter(i => ![0, 13, 26, 39].
 export function CadenceFigure() {
   const ref = useRef(null);
   useLayoutEffect(() => {
-    if (REDUCED()) return;
     const q = gsap.utils.selector(ref.current);
+    if (REDUCED()) { gsap.set(q('.odo-col'), { yPercent: -87.5 }); return; }
     const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 60%', once: true } });
     tl.fromTo(q('.cd-a i'), { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: 'tele', stagger: 0.09 }, 0)
       .fromTo(q('.cd-b i'), { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: 'tele', stagger: 0.022 }, 0.3)

@@ -41,6 +41,8 @@ h1,h2,h3,p{margin:0}
 .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
 @media (max-width:600px){.wrap{width:calc(100% - 32px)}}
 
+img[src*='/i-']{filter:brightness(1.05)}
+
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:1px solid transparent;font-weight:500;font-size:.9375rem;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .18s var(--ui),scale .15s var(--ui),border-color .18s var(--ui)}
 .btn.sm{height:36px;padding:0 14px;font-size:.875rem}
@@ -235,8 +237,8 @@ img.inv{filter:invert(1)}
 /* Red first, then green: the test is proven failing before the fix makes it pass. */
 .mo .t-item .state .fail{opacity:1;transition-delay:0s}
 .mo .t-item .state .pass{opacity:0;scale:.9}
-.mo .t-item.in .state .fail{opacity:0;transition-delay:1.6s}
-.mo .t-item.in .state .pass{opacity:1;scale:1;transition-delay:1.6s}
+.mo .t-item.in .state .fail{opacity:0;transition-delay:1s}
+.mo .t-item.in .state .pass{opacity:1;scale:1;transition-delay:1s}
 
 .gate{border:1.5px solid var(--coral);background:linear-gradient(var(--coral-wash),var(--bg) 70%);box-shadow:0 0 0 5px rgba(255,74,61,.07),0 12px 32px -18px rgba(255,74,61,.45)}
 .gate-h{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;padding:18px 18px 6px}
@@ -256,7 +258,7 @@ img.inv{filter:invert(1)}
 /* Once the approval lands, the gate reads as signed off. */
 .gate-item:has(+ .approved.in) .st-wait,.thread:not(.mo) .st-wait{opacity:0}
 .gate-item:has(+ .approved.in) .st-ok,.thread:not(.mo) .st-ok{opacity:1}
-.gate-item:has(+ .approved.in) .gate-acts span,.thread:not(.mo) .gate-acts span{opacity:.45}
+.gate-item:has(+ .approved.in) .g-back,.thread:not(.mo) .g-back{opacity:.4}
 
 .sys{display:flex;justify-content:center}
 .sys p{display:inline-flex;align-items:center;gap:8px;font-size:.9375rem;font-weight:500;color:var(--ink);padding:8px 14px 8px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--coral-line)}
@@ -300,7 +302,7 @@ img.inv{filter:invert(1)}
 .hm.r span{border-top-right-radius:4px}
 .hm.eng span{background:var(--surface-2)}
 .hm.g span{background:var(--coral-wash);box-shadow:inset 0 0 0 1px var(--coral-line)}
-.hub-g[data-act] .hm:not(.on) span{opacity:.5}
+.hub-g[data-act] .hm:not(.on) span{opacity:.6}
 .hm.on span{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--bg)}
 .hm.g.on span{box-shadow:inset 0 0 0 1.5px var(--coral)}
 .hp{position:relative;display:block;text-align:left;background:none;border:0;padding:12px 4px;cursor:pointer;border-radius:12px}
@@ -317,7 +319,7 @@ img.inv{filter:invert(1)}
 .hp.r .cn::after{left:0}
 .hp.on .cn{background:var(--ink)}
 .hp.on .cn::after{background:var(--ink);box-shadow:none}
-.hub-g[data-act] .hp:not(.on){opacity:.55}
+.hub-g[data-act] .hp:not(.on){opacity:.72}
 .hp{transition:opacity .2s var(--ui)}
 @media (max-width:900px){
   .hub-g{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:8px 16px}
@@ -337,7 +339,7 @@ img.inv{filter:invert(1)}
 .asks button:active{scale:.98}
 @media (hover:hover){.asks button:hover{border-color:var(--ink)}}
 .a-job{display:flex;gap:8px;align-items:baseline;width:100%;font-size:.8125rem;color:var(--muted)}
-.a-job em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums}
+.a-job em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
 .a-q{font-size:1rem;line-height:1.45;color:var(--ink)}
 
 

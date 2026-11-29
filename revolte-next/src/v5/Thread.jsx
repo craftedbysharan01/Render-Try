@@ -14,7 +14,7 @@ function From() {
 /* The single conversation. Scroll moves it forward; scrolling back takes it back. */
 export default function Thread() {
   const root = useRef(null);
-  const [stage, setStage] = useState(REDUCE ? 7 : -1);
+  const [stage, setStage] = useState(-1);
 
   useLayoutEffect(() => {
     const el = root.current;
@@ -29,12 +29,13 @@ export default function Thread() {
       setStage(s);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(track); };
-    if (REDUCE) return;
-
-    el.classList.add('mo');
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
     track();
+    const off = () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); cancelAnimationFrame(raf); };
+    if (REDUCE) return off;
+
+    el.classList.add('mo');
 
     const ctx = gsap.context(() => {
       /* The engineer's message types itself as it crosses the viewport, and un-types on the way back. */
@@ -73,7 +74,7 @@ export default function Thread() {
         });
       });
     }, el);
-    return () => { ctx.revert(); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); cancelAnimationFrame(raf); el.classList.remove('mo'); };
+    return () => { ctx.revert(); off(); el.classList.remove('mo'); };
   }, []);
 
   const jump = i => {

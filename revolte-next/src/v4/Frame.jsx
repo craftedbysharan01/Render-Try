@@ -59,7 +59,7 @@ export function Frame() {
         trigger: el.querySelector('.gf-pin'), start: 'top top', end: '+=150%', pin: true, scrub: 0.4, anticipatePin: 1,
         onUpdate: s => el.classList.toggle('settled', s.progress > 0.7),
       } });
-      tl.fromTo('.gf-frame', { width: '52%', height: '58vh' }, { width: '92%', height: '86vh', ease: 'power2.out', duration: 0.7 }, 0)
+      tl.fromTo('.gf-frame', { width: '52%', height: '58vh' }, { width: '92%', height: '80vh', ease: 'power2.out', duration: 0.7 }, 0)
         .fromTo('.gf-media', { scale: 1.1 }, { scale: 1, ease: 'power2.out', duration: 0.7 }, 0)
         .fromTo('.gf-inner', { scale: 1.1 }, { scale: 1, ease: 'power2.out', duration: 0.7 }, 0)
         .to({}, { duration: 0.3 });

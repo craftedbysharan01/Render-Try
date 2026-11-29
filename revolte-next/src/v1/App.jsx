@@ -90,12 +90,14 @@ function Dock() {
   useEffect(() => {
     const hero = document.getElementById('hero-prompt');
     const end = document.getElementById('cta-prompt');
-    const st = { past: false, end: false };
-    const upd = () => setShow(st.past && !st.end);
+    const st = { past: false, end: false, focus: false };
+    const upd = () => setShow(st.past && !st.end && !st.focus);
+    const onFocus = e => { st.focus = e.detail; upd(); };
+    window.addEventListener('v1-focus', onFocus);
     const a = new IntersectionObserver(([e]) => { st.past = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); });
     const b = new IntersectionObserver(([e]) => { st.end = e.isIntersecting || e.boundingClientRect.top < 0; upd(); });
     hero && a.observe(hero); end && b.observe(end);
-    return () => { a.disconnect(); b.disconnect(); };
+    return () => { a.disconnect(); b.disconnect(); window.removeEventListener('v1-focus', onFocus); };
   }, []);
   return (
     <form className={`v1-dock${show ? ' on' : ''}`} onSubmit={e => { e.preventDefault(); toSignup(val.trim() || 'Fix PAY-482: a retried card capture charges the customer twice'); }} aria-hidden={!show} inert={!show ? '' : undefined}>
@@ -124,6 +126,7 @@ function Frame() {
         scrollTrigger: {
           trigger: el.querySelector('.v1-frame-pin'), start: 'top top', end: '+=150%', pin: true, scrub: 0.6, invalidateOnRefresh: true,
           onUpdate: self => el.classList.toggle('pop', self.progress > 0.78),
+          onToggle: self => window.dispatchEvent(new CustomEvent('v1-focus', { detail: self.isActive })),
         },
       });
       const win = el.querySelector('.v1-frame-win');
@@ -131,7 +134,7 @@ function Frame() {
       const top0 = () => head.offsetTop + head.offsetHeight + 36;
       tl.fromTo(win, { width: '52vw', top: top0 }, { width: '92vw', top: 84, ease: 'power2.out', duration: 0.78 })
         .fromTo(el.querySelector('.v1-frame-inner'), { scale: 1.1 }, { scale: 1, ease: 'power2.out', duration: 0.78 }, 0)
-        .fromTo(head, { opacity: 1, y: 0 }, { opacity: 0, y: -40, ease: 'power1.in', duration: 0.4 }, 0.1)
+        .fromTo(head, { opacity: 1, y: 0 }, { opacity: 0, y: -40, ease: 'power1.out', duration: 0.28 }, 0)
         .to({}, { duration: 0.22 });
       return () => el.classList.remove('pop-wait', 'pop');
     });

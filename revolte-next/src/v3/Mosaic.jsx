@@ -23,7 +23,7 @@ const CARDS = [
   { k: 'Cost per run', v: '$0.38', n: 'PAY-482, model on auto' },
   { k: 'CVE-2026-1182', v: 'Fixed', n: 'in 31 repositories' },
 ];
-const COLS = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10], [11, 12, 13], [14, 15, 1, 4], [6, 9, 12, 2]];
+const COLS = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10], [11, 12, 13], [14, 15, 1, 7], [6, 9, 12, 2]];
 
 function Card({ c }) {
   return (
