@@ -1,29 +1,30 @@
 import { useEffect, useState } from 'react';
 import { ScrollTrigger } from './shared.jsx';
-import Base from './Base.jsx';
+import White from './w/White.jsx';
+import Black from './k/Black.jsx';
 
-/* One baseline, two themes. The address decides the theme: #/light or #/dark. */
-const read = () => (/dark/.test(location.hash) ? 'dark' : 'light');
+/* Two separate directions, not two themes. The address picks one: #/white or #/black. */
+const read = () => (/black|dark/.test(location.hash) ? 'black' : 'white');
 
 export default function App() {
-  const [theme, setTheme] = useState(read);
+  const [v, setV] = useState(read);
   useEffect(() => {
-    const on = () => setTheme(read());
+    const on = () => { const n = read(); setV(o => { if (o !== n) scrollTo(0, 0); return n; }); };
     addEventListener('hashchange', on);
     return () => removeEventListener('hashchange', on);
   }, []);
   useEffect(() => {
-    document.title = `Revolte: baseline, ${theme}`;
-    document.body.style.background = theme === 'dark' ? '#0a0a0a' : '#ffffff';
-    const id = setTimeout(() => ScrollTrigger.refresh(), 300);
+    document.title = v === 'black' ? 'Revolte: Black' : 'Revolte: White';
+    document.body.style.background = v === 'black' ? '#000' : '#fff';
+    const id = setTimeout(() => ScrollTrigger.refresh(), 400);
     return () => clearTimeout(id);
-  }, [theme]);
+  }, [v]);
   return (
     <>
-      <Base theme={theme} onTheme={() => { location.hash = theme === 'dark' ? '#/light' : '#/dark'; }} />
-      <nav className="switch" aria-label="Theme">
-        <a href="#/light" aria-current={theme === 'light' ? 'page' : undefined}>Plain white</a>
-        <a href="#/dark" aria-current={theme === 'dark' ? 'page' : undefined}>Plain black</a>
+      {v === 'black' ? <Black key="k" /> : <White key="w" />}
+      <nav className={`switch ${v}`} aria-label="Version">
+        <a href="#/white" aria-current={v === 'white' ? 'page' : undefined}>White</a>
+        <a href="#/black" aria-current={v === 'black' ? 'page' : undefined}>Black</a>
       </nav>
     </>
   );

@@ -40,7 +40,6 @@ h1,h2,h3,p{margin:0}
 .cb-chips span{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px;border-radius:calc(var(--cb-r) * .55);box-shadow:inset 0 0 0 1px var(--cb-bd);font-size:13px;color:var(--cb-mut);white-space:nowrap}
 .cb-chips img{width:14px;height:14px}
 .chatbox.on-light .cb-chips img[src*="github"]{filter:invert(1)}
-img.raster{filter:grayscale(1) contrast(1.1)!important;opacity:.85!important}
 .cb-go{flex:none;height:40px;padding:0 18px;border-radius:var(--cb-go-r);background:var(--cb-go-bg);color:var(--cb-go-fg);font-weight:500;font-size:14.5px;transition:transform .16s cubic-bezier(.23,1,.32,1)}
 .cb-go:active{transform:scale(.97)}
 @media (max-width:760px){.chatbox textarea,.cb-ghost{font-size:17px}.cb-chips span:nth-child(2){display:none}}
