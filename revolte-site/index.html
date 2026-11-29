@@ -24,26 +24,7 @@
     <p class="demo rv d3">Rolling out to a team? <a href="https://revolte.ai/contact">Book a demo</a></p>
   </div>
   <div class="rise rv d4" data-slot="hero-run" aria-hidden="true">
-    <div class="cx" id="heroCx">
-      <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>Runs</span><span>/</span><span>R-3214</span><span>/</span><b id="hxTitle">Upgrade Spring Boot to 3.3 across every payments service</b></span><span class="st" id="hxSt">Running</span></div>
-      <div class="body">
-        <div class="side"><em>Workspace</em><span class="on"><i></i>Runs</span><span><i></i>Workflows</span><span><i></i>Context</span><span><i></i>Evidence</span><span><i></i>Governance</span><em>Recent</em><span>R-3213 · merged</span><span>R-3212 · merged</span><span>R-3211 · returned</span></div>
-        <div class="main">
-          <div class="lbl">Framework upgrades · acme/payments · 4 services</div>
-          <div class="rail" id="hxRail"><div>Trigger</div><div>Plan</div><div>Build</div><div>Test</div><div>Scan</div><div class="gate">Sign-off</div><div>Evidence</div></div>
-          <div class="cols">
-            <div class="card"><h5><b>Harness</b><span>4 sandboxes · scoped to this run</span></h5>
-              <div id="hxLanes">
-                <div class="lane"><span>payments-api</span><span class="bar"><i></i></span><span>0%</span></div>
-                <div class="lane"><span>ledger-service</span><span class="bar"><i></i></span><span>0%</span></div>
-                <div class="lane"><span>risk-engine</span><span class="bar"><i></i></span><span>0%</span></div>
-                <div class="lane"><span>refunds-worker</span><span class="bar"><i></i></span><span>0%</span></div>
-              </div></div>
-            <div class="card"><h5><b>Activity</b><span>live</span></h5><div class="log" id="hxLog"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="shot"><img src="img/product/run.webp" alt="" width="2400" height="1500" fetchpriority="high"></div>
   </div>
 </section>
 
@@ -69,6 +50,19 @@
   </div>
 </section>
 
+<!-- 3b. Product tour: real screens from the Revolte console. -->
+<section class="tour" id="product" data-tone="dark">
+  <div class="wrap">
+    <div class="sechd"><h2 class="h2 rv">The product, as it runs</h2><p class="mut rv d1">Describe the work in chat. Revolte asks what it needs, builds in a sandbox, tests it and hands you something to review.</p></div>
+    <div class="ttabs rv d1" role="tablist" id="tourTabs"></div>
+    <div class="tstage rv d2">
+      <div class="field grain"><img src="img/field-steel.jpg" alt="" loading="lazy" style="object-position:50% 70%"></div>
+      <div class="tframe" id="tourFrame"></div>
+    </div>
+    <p class="tcap mut" id="tourCap" aria-live="polite"></p>
+  </div>
+</section>
+
 <!-- 4. Platform -->
 <section class="plat" id="platform" data-tone="dark">
   <div class="band">
@@ -87,7 +81,7 @@
       <a class="pc lt rv" href="platform/workflows-and-agents/index.html">
         <div class="field"><img src="img/field-sand.jpg" alt="" loading="lazy" style="object-position:20% 50%"></div>
         <div class="tg"><span>Compose</span><img src="logos/rv-agentic-workflow.svg" alt=""></div>
-        <div class="ui" data-slot="card-workflows"><b>Triage and defect resolution</b><div class="chain"><span>Trigger</span><i></i><span>Plan</span><i></i><span>Build</span><i></i><span>Test</span><i></i><span class="co">Sign-off</span></div></div>
+        <div class="ui" data-slot="card-workflows"><b>Jira story to PR, with QA</b><div class="chain"><span>Trigger</span><i></i><span>QA agent</span><i></i><span>Draft PR</span><i></i><span class="co">Sign-off</span></div></div>
         <div class="bt"><h3 class="h3">Workflows, agents and templates</h3><p>Compose, fork and run workflows. Designed to be edited node by node.</p></div>
       </a>
       <a class="pc rv d1" href="platform/harness/index.html">
@@ -105,7 +99,7 @@
       <a class="pc rv" href="platform/idp-platform/index.html">
         <div class="field"><img src="img/field-steel.jpg" alt="" loading="lazy" style="object-position:30% 55%"></div>
         <div class="tg"><span>Surface</span><img src="logos/rv-idp.svg" alt=""></div>
-        <div class="ui" data-slot="card-idp"><div class="ln"><b>Golden paths</b><span>33</span></div><div class="ln"><span>Framework upgrades</span><span>Run</span></div><div class="ln"><span>Vulnerability remediation</span><span>Run</span></div><div class="ln"><span>Regression test automation</span><span>Run</span></div></div>
+        <div class="ui" data-slot="card-idp"><div class="ln"><b>Workflow templates</b><span>16</span></div><div class="ln"><span>Chat to PR, with QA</span><span>Build</span></div><div class="ln"><span>Review every PR</span><span>Review</span></div><div class="ln"><span>Secret scan on PRs</span><span>Security</span></div></div>
         <div class="bt"><h3 class="h3">IDP and Platform</h3><p>A portal for browsing workflows, running them and reading evidence.</p></div>
       </a>
       <a class="pc rv d1" href="platform/delivery-intelligence/index.html">
@@ -222,17 +216,9 @@
   <div class="wrap">
     <div class="sechd"><h2 class="h2 rv">From a ticket to evidence<br><span class="g">in three steps</span></h2><p class="mut rv d1">The developer path. No setup project required.</p></div>
     <div class="steps3">
-      <div class="s3 rv"><div class="cx" data-slot="step-connect"><div class="top"><span class="crumb"><b>Connections</b></span></div><div class="main">
-        <div class="cn"><img class="w" src="logos/github.svg" alt="GitHub"><b style="font-weight:400">acme/payments</b><span class="ok">connected</span></div>
-        <div class="cn"><img src="logos/jira.svg" alt="Jira"><b style="font-weight:400">Project PAY</b><span class="ok">connected</span></div>
-        <div class="cn"><img src="logos/figma.svg" alt="Figma"><b style="font-weight:400">Checkout redesign</b><span>optional</span></div>
-        <div class="cn"><b style="font-weight:400">payments-core</b><span>owner: team payments</span></div></div></div>
+      <div class="s3 rv"><div class="cx shotcx" data-slot="step-connect"><img src="img/product/crop-trigger.webp" alt="Trigger settings: start on a Jira event, GitHub connected" loading="lazy"></div>
         <div class="n">Step 1</div><h3 class="h3">Connect</h3><p>Link your repository and tracker. Register one service so work resolves to an owner.</p></div>
-      <div class="s3 rv d1"><div class="cx" data-slot="step-run"><div class="top"><span class="crumb"><b>R-3214</b></span><span class="st">Running</span></div><div class="main">
-        <div class="lane" style="grid-template-columns:90px 1fr 40px"><span>plan</span><span class="bar"><i style="--p:1"></i></span><span>done</span></div>
-        <div class="lane" style="grid-template-columns:90px 1fr 40px"><span>build</span><span class="bar"><i style="--p:.7"></i></span><span>70%</span></div>
-        <div class="lane" style="grid-template-columns:90px 1fr 40px"><span>test</span><span class="bar"><i style="--p:.35"></i></span><span>35%</span></div>
-        <div class="log" style="margin-top:14px"><div>trigger <b>PAY-482</b></div><div>sandbox <b>r-3214-01</b> created</div><div>permissions scoped to branch</div></div></div></div>
+      <div class="s3 rv d1"><div class="cx shotcx" data-slot="step-run"><img src="img/product/crop-progress.webp" alt="Run progress: understand, answer, plan, verify" loading="lazy"></div>
         <div class="n">Step 2</div><h3 class="h3">Run</h3><p>Trigger a workflow on a ticket. It runs in its own sandbox with scoped permissions.</p></div>
       <div class="s3 rv d2"><div class="cx" data-slot="step-review" style="box-shadow:inset 0 0 0 1px rgba(255,71,58,.5)"><div class="top"><span class="crumb"><b>Pull request #3172</b></span><span class="st wait">Your sign-off</span></div><div class="main">
         <div class="row"><span>Tests</span><span class="ok">248 passed</span></div><div class="row"><span>Scan</span><span class="ok">clean</span></div><div class="row"><span>Run record</span><span>attached</span></div>

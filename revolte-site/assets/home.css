@@ -288,3 +288,34 @@
   .run .sc::before{content:attr(data-t);display:block;font:300 24px/1.15 var(--disp);letter-spacing:-.04em;margin-bottom:14px}
   .run .sc .cx{height:auto}
 }
+
+/* v2: real product screens from the Revolte console */
+.hero .rise{top:calc(100% - 250px)}
+.hero .rise .shot{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 -30px 80px rgba(0,0,0,.35);background:#0b0b0b}
+.hero .rise .shot img{width:100%;height:auto}
+
+.tour{background:var(--d);padding:var(--sec) 0}
+.tour .sechd{margin-bottom:40px}
+.ttabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 20px}
+.ttabs button{position:relative;overflow:hidden;white-space:nowrap;height:36px;padding:0 14px;border-radius:999px;font-size:13.5px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.07);transition:background .3s,color .3s}
+.ttabs button[aria-selected="true"]{background:#fff;color:#0a0a0a}
+.tstage{position:relative;border-radius:12px;overflow:hidden;padding:64px 72px 0;background:#111}
+.tstage .field{position:absolute;inset:0;z-index:0}
+.tstage .field img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;max-width:none}
+.tframe{position:relative;z-index:2;aspect-ratio:16/10;border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 90px rgba(0,0,0,.4);background:#0b0b0b}
+.tframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .6s var(--ease)}
+.tframe img.on{opacity:1}
+.tcap{margin-top:20px;font-size:15px;max-width:640px;min-height:2.6em}
+
+.pc .ui.img{padding:0;min-width:0;width:94%;max-width:94%;overflow:hidden;background:#0b0b0b}
+.pc .ui.img img{width:100%;height:auto}
+.s3 .cx.shotcx{overflow:hidden;padding:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.s3 .cx.shotcx img{width:100%;height:100%;object-fit:cover;object-position:top left}
+
+@media (max-width:760px){
+  .hero .rise{top:calc(100% - 150px)}
+  .tstage{padding:20px 16px 0}
+  .ttabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 16px;padding:0 20px;scrollbar-width:none}
+  .ttabs::-webkit-scrollbar{display:none}
+  .ttabs button{flex:none}
+}

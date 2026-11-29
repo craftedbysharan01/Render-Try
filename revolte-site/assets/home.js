@@ -6,6 +6,7 @@ mountSite();
   const hero = document.getElementById("hero"), title = document.getElementById("hxTitle"), st = document.getElementById("hxSt");
   const rail = [...document.querySelectorAll("#hxRail div")], lanes = [...document.querySelectorAll("#hxLanes .lane")], log = document.getElementById("hxLog");
   const chat = document.getElementById("heroChat");
+  if (!title) { chat.addEventListener("send", () => hero.classList.add("sent")); return; }
   const LOG = [
     ["read", "PAY-482 and 2,184 files of context"], ["plan", "4 services, 14 modules affected"], ["sandbox", "r-3214-01 to 04 created"],
     ["build", "javax to jakarta in payments-api"], ["build", "spring-boot 2.7.18 to 3.3.4"], ["test", "ledger-service 62 of 62 passed"],
@@ -30,6 +31,29 @@ mountSite();
   new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(hero);
   set(t);
   setInterval(() => { if (!vis || document.hidden) return; t += 0.012; if (t > 1.25) t = 0.02; set(Math.min(t, 0.99)); }, 400);
+})();
+
+/* Product tour: real console screens, one per tab. */
+(() => {
+  const T = [
+    ["Describe", "chat", "Say what to build or fix. Pick the repository, the environment and the model."],
+    ["Answer", "run", "Revolte asks only what changes the build, with the recommended answer already selected."],
+    ["Read the code", "run-code", "Every change lands on a branch you can read file by file, with a terminal beside it."],
+    ["Preview", "run-preview", "A live preview runs in its own sandbox before anything reaches main."],
+    ["Make it a workflow", "canvas", "Turn a run that worked into a workflow: a trigger, agents and actions you can edit node by node."],
+    ["Start from a template", "templates", "Tested templates for build, review, test, security and ops."],
+  ];
+  const tabs = document.getElementById("tourTabs"), frame = document.getElementById("tourFrame"), cap = document.getElementById("tourCap");
+  if (!tabs) return;
+  tabs.innerHTML = T.map((t, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${t[0]}</button>`).join("");
+  frame.innerHTML = T.map((t, i) => `<img src="img/product/${t[1]}.webp" alt="Revolte console: ${t[0].toLowerCase()}" loading="lazy"${i === 0 ? ' class="on"' : ""}>`).join("");
+  const bt = [...tabs.children], im = [...frame.children];
+  let cur = 0, auto = true, vis = false;
+  const go = i => { cur = i; bt.forEach((b, k) => b.setAttribute("aria-selected", k === i)); im.forEach((m, k) => m.classList.toggle("on", k === i)); cap.textContent = T[i][2]; };
+  bt.forEach(b => b.addEventListener("click", () => { auto = false; go(+b.dataset.i); }));
+  new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(frame);
+  go(0);
+  if (!REDUCE) setInterval(() => { if (auto && vis && !document.hidden) go((cur + 1) % T.length); }, 4800);
 })();
 
 /* Statement: words darken as you scroll through. */
