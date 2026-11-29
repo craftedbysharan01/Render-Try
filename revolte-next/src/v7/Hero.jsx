@@ -51,7 +51,7 @@ export function Hero({ value, onChange, inputRef }) {
       gsap.from('.hero-cat, .pc-wrap, .hero-demo', { opacity: 0, y: 14, duration: 0.9, ease: EASE, stagger: 0.09, delay: 0.55 });
       const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true };
       gsap.to('.hero-plate', { yPercent: 10, ease: 'none', scrollTrigger: st });
-      gsap.to('.hero-copy', { y: -60, opacity: 0.15, ease: 'none', scrollTrigger: { ...st, end: '60% top' } });
+      gsap.to('.hero-copy', { y: -80, ease: 'none', scrollTrigger: { ...st, end: '60% top' } });
     }, root);
     return () => ctx.revert();
   }, []);

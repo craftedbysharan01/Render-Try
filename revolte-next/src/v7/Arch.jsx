@@ -62,13 +62,13 @@ export function Arch() {
             <span className="ar-tag">Understand</span>
             <h3>Context Management</h3>
             <p>Services, owners and dependencies as one graph that every run reads first.</p>
-            <Wire kind="graph" className="ar-w" />
+            <Wire kind="graph" className="ar-w" zoom={1.3} />
           </article>
           <article className="ar-c ar-wf">
             <span className="ar-tag">Compose</span>
             <h3>Workflows and agents</h3>
             <p>Compose, fork and run workflows node by node. 33 ready in the library.</p>
-            <Wire kind="orbit" className="ar-w ar-w-wide" />
+            <Wire kind="orbit" className="ar-w ar-w-wide" zoom={1.25} />
             <div className="ar-track">
               <span className="ar-rail" aria-hidden="true"><i /></span>
               <ol aria-label="Workflow track">

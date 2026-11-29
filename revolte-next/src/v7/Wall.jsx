@@ -77,11 +77,11 @@ export function Wall({ onStart }) {
           const off = job >= 0 && j !== job;
           return (
             <li key={name} className={`wf${off ? ' off' : ''}`} data-flip-id={name}>
-              <button type="button" onClick={() => onStart(promptFor(name))} aria-label={`${name}. Use as my prompt`}>
+              <button type="button" onClick={() => onStart(promptFor(name))}>
                 <span className="wf-top"><span className="wf-id">WF-{String(idx + 1).padStart(3, '0')}</span><RunGlyph steps={steps} /></span>
                 <b>{name}</b>
                 <span className="wf-meta"><span>{USE_CASES[j][0]}</span><span className="wf-n">{steps.length} steps{steps.includes('g') ? ', 1 sign-off' : ''}</span></span>
-                <span className="wf-go" aria-hidden="true">Use as prompt</span>
+                <span className="wf-go"><span className="sr">, </span>Use as prompt</span>
               </button>
             </li>
           );

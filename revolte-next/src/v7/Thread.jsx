@@ -58,7 +58,7 @@ export function Thread() {
           <p className="th-who"><b>Revolte</b><span>Change</span><time>09:31</time></p>
           <div className="th-diff">
             <p className="th-diff-h"><span>src/payments/capture.ts</span><span><ins>+42</ins> <del>−9</del> across 3 files<span className="sr"> (42 lines added, 9 removed)</span></span></p>
-            <pre><code><span className="d">- const res = await gateway.capture(intent.id)</span>{'\n'}<span className="a">+ const res = await retry(() =&gt;</span>{'\n'}<span className="a">+   gateway.capture(intent.id, {'{'} idempotencyKey {'}'}))</span></code></pre>
+            <pre tabIndex={0}><code><span className="d">- const res = await gateway.capture(intent.id)</span>{'\n'}<span className="a">+ const res = await retry(() =&gt;</span>{'\n'}<span className="a">+   gateway.capture(intent.id, {'{'} idempotencyKey {'}'}))</span></code></pre>
           </div>
         </li>
         <li className="th-e th-gate">

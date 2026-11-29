@@ -12,7 +12,7 @@ function view(cv) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-  return { ctx, w, h };
+  return { ctx, w, h, z: +(cv.dataset.zoom || 1) };
 }
 function projector(w, h, scale, tf, cy = 0.5) {
   const D = 4.2;
@@ -54,7 +54,7 @@ const G_PATH = [5, 0, 3, 4, 8, 10];
 export const WIRES = {
   /* Workflows: a torus of steps, one ring lit as the run moves round. */
   torus(cv, t) {
-    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * 0.34;
+    const { ctx, w, h, z } = view(cv); const sc = z * Math.min(w, h) * 0.34;
     const P = projector(w, h, sc, p => rX(rY(p, t * 0.22), 1.05), 0.52);
     const R = 1, r = 0.36, N = 30, hot = Math.floor((t * 2.2) % N);
     for (let i = 0; i < N; i++) {
@@ -67,7 +67,7 @@ export const WIRES = {
   },
   /* Agents: three orbits around a small core. */
   orbit(cv, t) {
-    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * 0.32;
+    const { ctx, w, h, z } = view(cv); const sc = z * Math.min(w, h) * 0.32;
     const P = projector(w, h, sc, p => rX(rY(p, 0.3 + Math.sin(t * 0.15) * 0.2), 0.42), 0.5);
     const orbs = [[1.25, 0, 0.35], [0.9, 0.5, 0.55], [1.5, -0.35, 0.22]];
     orbs.forEach(([R, tilt]) => poly(ctx, circle(90, a => rX([R * Math.cos(a), 0, R * Math.sin(a)], tilt)), P, 0.48));
@@ -82,7 +82,7 @@ export const WIRES = {
   },
   /* Harness: a dome over a sandbox cube, on a grid. */
   dome(cv, t) {
-    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * 0.36;
+    const { ctx, w, h, z } = view(cv); const sc = z * Math.min(w, h) * 0.36;
     const P = projector(w, h, sc, p => rX(rY(p, t * 0.12), 0.5), 0.66);
     for (let i = -7; i <= 7; i++) { poly(ctx, [[i * 0.2, 0, -1.4], [i * 0.2, 0, 1.4]], P, 0.2); poly(ctx, [[-1.4, 0, i * 0.2], [1.4, 0, i * 0.2]], P, 0.2); }
     for (let k = 1; k <= 5; k++) { const a = (k / 6) * Math.PI / 2; poly(ctx, circle(60, u => [Math.cos(a) * Math.cos(u), Math.sin(a), Math.cos(a) * Math.sin(u)]), P, 0.46); }
@@ -94,7 +94,7 @@ export const WIRES = {
   },
   /* Governance: rings on a rail, the run holds at the gate. */
   rings(cv, t) {
-    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * 0.32;
+    const { ctx, w, h, z } = view(cv); const sc = z * Math.min(w, h) * 0.32;
     const P = projector(w, h, sc, p => rX(rY(p, 0.75 + Math.sin(t * 0.18) * 0.12), 0.2), 0.52);
     poly(ctx, [[-2, 0, 0], [2, 0, 0]], P, 0.7);
     const xs = [-1.4, -0.7, 0, 0.7, 1.4], gate = 3, cyc = (t % 6) / 6;
@@ -109,7 +109,7 @@ export const WIRES = {
   },
   /* Context Management (new): services as nodes, dependencies as edges, a pulse along one path. */
   graph(cv, t) {
-    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * 0.33;
+    const { ctx, w, h, z } = view(cv); const sc = z * Math.min(w, h) * 0.33;
     const P = projector(w, h, sc, p => rX(rY(p, t * 0.16), 0.32), 0.52);
     const q = G_NODES.pts.map(P);
     for (const [a, b] of G_EDGES) poly(ctx, [G_NODES.pts[a], G_NODES.pts[b]], P, 0.38);
@@ -127,7 +127,7 @@ export const WIRES = {
   },
   /* IDP and Platform (new): a socket plate in perspective, one golden path lit. */
   grid(cv, t) {
-    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * 0.3;
+    const { ctx, w, h, z } = view(cv); const sc = z * Math.min(w, h) * 0.3;
     const P = projector(w, h, sc, p => rX(rY(p, -0.5 + Math.sin(t * 0.2) * 0.12), 0.72), 0.55);
     const n = 4, s = 0.5, o = -((n - 1) * s) / 2, hot = Math.floor(t * 0.6) % (n * n);
     poly(ctx, [[-1.25, 0, -1.25], [1.25, 0, -1.25], [1.25, 0, 1.25], [-1.25, 0, 1.25], [-1.25, 0, -1.25]], P, 0.6);
@@ -145,7 +145,7 @@ export const WIRES = {
   },
   /* Delivery Intelligence (new): twelve weeks of cycle time as a bar field. */
   bars(cv, t) {
-    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * 0.3;
+    const { ctx, w, h, z } = view(cv); const sc = z * Math.min(w, h) * 0.3;
     const P = projector(w, h, sc, p => rX(rY(p, -0.62 + Math.sin(t * 0.18) * 0.1), 0.35), 0.66);
     const N = 12, grow = Math.min(1, (t % 9) / 2.4);
     poly(ctx, [[-1.6, 0, -0.3], [1.6, 0, -0.3], [1.6, 0, 0.3], [-1.6, 0, 0.3], [-1.6, 0, -0.3]], P, 0.35);
@@ -163,7 +163,7 @@ export const WIRES = {
 };
 
 /* A wireframe on a canvas: DPR aware, runs only while visible, one still frame under reduced motion. */
-export function Wire({ kind, className = '', still = 4.2, label: aria }) {
+export function Wire({ kind, className = '', still = 4.2, label: aria, zoom }) {
   const ref = useRef(null);
   useEffect(() => {
     const cv = ref.current, f = WIRES[kind];
@@ -185,5 +185,5 @@ export function Wire({ kind, className = '', still = 4.2, label: aria }) {
     draw();
     return () => { io.disconnect(); cancelAnimationFrame(raf); vis = false; };
   }, [kind]);
-  return <canvas ref={ref} className={`wire ${className}`} role={aria ? 'img' : undefined} aria-label={aria} aria-hidden={aria ? undefined : 'true'} />;
+  return <canvas ref={ref} data-zoom={zoom} className={`wire ${className}`} role={aria ? 'img' : undefined} aria-label={aria} aria-hidden={aria ? undefined : 'true'} />;
 }
