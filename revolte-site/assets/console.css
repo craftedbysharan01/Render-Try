@@ -6,7 +6,7 @@
 .rvfit>.rvc{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--s,1))}
 
 .rvc{
-  --bg:#0c0c0d;--card:#19191b;--node:#18181b;--muted:#202023;--fg:#f7f6f3;--mfg:#a6a6aa;--dim:#7c7c81;
+  --bg:#0c0c0d;--card:#19191b;--node:#18181b;--muted:#202023;--fg:#f7f6f3;--mfg:#b0b0b4;--dim:#98989d;
   --bd:rgba(247,246,243,.12);--bds:rgba(247,246,243,.08);--hov:rgba(247,246,243,.05);
   --amber:#f0a35a;--green:#3dd68c;--info:#6f8fff;--rcoral:#ff4a3d;
   font:400 14px/1.4 "Host Grotesk",system-ui,sans-serif;letter-spacing:0;color:var(--fg);background:var(--bg);
@@ -60,8 +60,8 @@
 
 /* Composer */
 .rvc .home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 80px 60px}
-.rvc .home h3{font:500 24px/1.2 "Host Grotesk",sans-serif;margin:0 0 22px;letter-spacing:-.01em}
-.rvc .home h3 span{color:var(--mfg)}
+.rvc .home .h{font:500 24px/1.2 "Host Grotesk",sans-serif;margin:0 0 22px;letter-spacing:-.01em}
+.rvc .home .h span{color:var(--mfg)}
 .rvc .cmp{width:100%;max-width:840px;border:1px solid var(--bd);border-radius:12px;background:#111112;padding:14px 14px 10px}
 .rvc .cmp .ph{min-height:52px;font-size:14.5px;color:var(--fg)}
 .rvc .cmp .ph.e{color:var(--dim)}
@@ -218,3 +218,55 @@
 /* Standalone panels (cards in the page) */
 .rvc.panel{display:block;background:var(--bg)}
 .rvc.panel .pp,.rvc.panel .side{width:100%;border:0}
+
+.rvc .promo .pt{font-size:13px;color:var(--mfg);max-width:380px}
+.rvc .lt{font-size:12.5px;color:var(--mfg)}
+.rvc .ev img{flex:none}
+.rvc .col{width:330px;flex:none;display:flex;flex-direction:column;padding:28px 18px 16px}
+.rvc .col .bub{max-width:none}
+/* Gate and evidence */
+.rvc .gt{flex:1;min-width:0;border-left:1px solid var(--bds);padding:40px 48px;display:flex;flex-direction:column;gap:14px}
+.rvc .gh{font:400 30px/1.15 "Host Grotesk",sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+.rvc .gh span{display:block;color:var(--rcoral)}
+.rvc .gh.sm{font-size:22px}
+.rvc .who{display:flex;align-items:center;gap:12px;border:1px solid var(--bds);border-radius:10px;padding:12px 14px;background:#111112}
+.rvc .who .av{width:32px;height:32px;font-size:11px;background:#2c2c30}
+.rvc .who b{display:block;font-size:14px}.rvc .who small{display:block;font-size:12.5px;color:var(--mfg)}
+.rvc .card{border:1px solid var(--bds);border-radius:10px;padding:14px 16px;background:#111112}
+.rvc .ch{font-size:13px;color:var(--mfg);margin-bottom:8px}
+.rvc .rw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--bds);font-size:14px}
+.rvc .ch+.rw,.rvc .card>.rw:first-child{border-top:0}
+.rvc .rw span{display:inline-flex;align-items:center;gap:8px}
+.rvc .rw span:last-child{color:var(--mfg)}
+.rvc .ok,.rvc .rw .ok{color:var(--green)}
+.rvc .acts{display:flex;gap:8px;margin-top:4px}
+.rvc .acts .btn{height:36px;padding:0 16px;font-size:14px}
+.rvc .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rvc .rg{display:flex;gap:8px;margin:4px 0 10px}
+.rvc .rg span{flex:1;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.rvc .rg .r{background:rgba(255,74,61,.14);color:#ffb4ad}.rvc .rg .g{background:rgba(61,214,140,.14);color:#a8f0cb}
+.rvc .bn{font:300 44px/1 "Host Grotesk",sans-serif;letter-spacing:-.03em;margin:2px 0 8px}
+
+/* Compact: one column at a readable size, for phones */
+.rvc.compact .sb,.rvc.compact .pp,.rvc.compact .hc,.rvc.compact .promo{display:none}
+.rvc.compact .tb{padding:0 14px}
+.rvc.compact .thread{padding:18px 0 12px}
+.rvc.compact .thread .in{padding:0 14px}
+.rvc.compact .bub{max-width:300px;font-size:13.5px}
+.rvc.compact .msg{font-size:13.5px}
+.rvc.compact .home{padding:0 14px}
+.rvc.compact .home .h{font-size:20px;text-align:center}
+.rvc.compact .code{border:0}
+.rvc.compact .diff pre{font-size:11.5px}
+.rvc.compact .diff pre div{padding:0 10px;gap:10px}
+.rvc.compact .term{height:auto;flex:1}
+.rvc.compact .gt{border:0;padding:20px 16px;gap:10px}
+.rvc.compact .gh{font-size:24px}
+.rvc.compact .two{grid-template-columns:1fr 1fr;gap:10px}
+.rvc.compact .bn{font-size:34px}
+.rvc.compact .acts .btn{padding:0 12px;font-size:13px}
+.rvc.compact .cv{flex-direction:column;justify-content:flex-start;padding:20px 0}
+.rvc.compact .nd{width:250px}
+.rvc.compact .ln{width:1px;height:14px}
+.rvc.compact .nd dl{display:none}
+.rvc.compact .cmp .bt .hc{display:none}

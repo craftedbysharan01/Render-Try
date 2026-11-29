@@ -102,8 +102,8 @@ function footHTML() {
 }
 
 const PROMPTS = [
+  "Fix PAY-482: a retried card capture charges the customer twice",
   "Upgrade Spring Boot to 3.3 across every payments service",
-  "Turn PAY-482 into a tested pull request",
   "Fix every critical CVE before Friday's release",
   "Build the new checkout flow from the Figma file",
   "Plan our Oracle to Postgres migration with parity checks",
@@ -123,7 +123,7 @@ function chatHTML({ sugg = true } = {}) {
         <span class="chip">${MARK.github()}<span>acme/payments</span></span>
         <span class="chip hm"><span>Workflow: auto</span></span>
         <span class="tools" aria-label="Native integrations">${MARK.jira()}${MARK.github()}${MARK.figma()}</span>
-        <button class="send" type="submit"><span>Start free</span><i>${UP}</i></button>
+        <button class="send" type="submit"><span>Start Free</span><i>${UP}</i></button>
       </div></form>
     ${sugg ? `<div class="sugg">${SUGG.map(s => `<button type="button" data-p="${s[2]}">${s[1] ? MARK[s[1]]() : ""}<span>${s[0]}</span></button>`).join("")}</div>` : ""}</div>`;
 }

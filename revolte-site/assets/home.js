@@ -1,16 +1,11 @@
 /* Home page behaviour. */
 mountSite();
 
-/* Hero: the Revolte console behind the chat, built in HTML. It takes its title from what is being typed. */
+/* Hero: the Revolte console behind the chat, built in HTML, running the PAY-482 story. */
 (() => {
   const hero = document.getElementById("hero"), chat = document.getElementById("heroChat"), host = document.getElementById("heroCon");
   if (!host) return;
   const root = mountConsole(host, "run");
-  const titles = () => root.querySelectorAll("[data-title]");
-  const setTitle = t => titles().forEach((n, k) => n.textContent = k === 0 && t.length > 34 ? t.slice(0, 32) + "..." : t);
-  let typed = false;
-  chat.addEventListener("ghost", e => { if (!typed && e.detail) setTitle(e.detail); });
-  chat.addEventListener("prompt", e => { typed = !!e.detail; if (e.detail) setTitle(e.detail); });
   chat.addEventListener("send", () => hero.classList.add("sent"));
   if (REDUCE) { consoleProgress(root, 0.62); return; }
   let t = 0.1, vis = true;
@@ -19,24 +14,21 @@ mountSite();
   setInterval(() => { if (!vis || document.hidden) return; t += 0.01; if (t > 1.2) t = 0.1; consoleProgress(root, Math.min(t, 0.99)); }, 400);
 })();
 
-/* Steps: small console panels. */
-document.querySelectorAll("[data-console]").forEach(el => { const r = mountConsole(el, el.dataset.console); consoleProgress(r, 0.55); });
-
 /* Product tour: real console screens, one per tab. */
 (() => {
   const T = [
-    ["Describe", "home", "Say what to build or fix. Pick the repository, the environment and the model."],
-    ["Answer", "run", "Revolte asks only what changes the build, with the recommended answer already selected."],
-    ["Read the code", "code", "Every change lands on a branch you can read file by file, with a terminal beside it."],
-    ["Preview", "preview", "A live preview runs in its own sandbox before anything reaches main."],
-    ["Make it a workflow", "canvas", "Turn a run that worked into a workflow: a trigger, agents and actions you can edit node by node."],
-    ["Start from a template", "templates", "Tested templates for build, review, test, security and ops."],
+    ["Ticket", "home", "Paste the ticket, or let a Jira trigger start the run. Pick the repository and the environment."],
+    ["Question", "run", "Revolte reads the ticket and the code, then asks only what changes the fix. The recommended answer is selected."],
+    ["Fix", "code", "It reproduces the bug as a failing test, then fixes it on a branch in a sandbox scoped to this run."],
+    ["Sign-off", "gate", "The run stops. A named approver sees the diff, the tests and the scan, then approves or sends it back."],
+    ["Evidence", "evidence", "Red before, green after, a clean re-scan and the ticket closed. The record is attached to the pull request."],
+    ["Workflow", "canvas", "Save the run as a workflow: a Jira trigger, two agents, a sign-off gate and a pull request."],
   ];
   const tabs = document.getElementById("tourTabs"), frame = document.getElementById("tourFrame"), cap = document.getElementById("tourCap");
   if (!tabs) return;
   tabs.innerHTML = T.map((t, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${t[0]}</button>`).join("");
   frame.innerHTML = T.map((t, i) => `<div class="tsc${i === 0 ? " on" : ""}" role="img" aria-label="Revolte console: ${t[0].toLowerCase()}"></div>`).join("");
-  [...frame.children].forEach((d, k) => { const r = mountConsole(d, T[k][1]); if (T[k][1] === "run") consoleProgress(r, 0.25); if (T[k][1] === "preview") consoleProgress(r, 0.8); });
+  [...frame.children].forEach((d, k) => { const r = mountConsole(d, T[k][1]); consoleProgress(r, 0.25); d.removeAttribute("aria-hidden"); });
   const bt = [...tabs.children], im = [...frame.children];
   let cur = 0, auto = true, vis = false;
   const go = i => { cur = i; bt.forEach((b, k) => b.setAttribute("aria-selected", k === i)); im.forEach((m, k) => m.classList.toggle("on", k === i)); cap.textContent = T[i][2]; };
@@ -90,23 +82,4 @@ document.querySelectorAll("[data-console]").forEach(el => { const r = mountConso
   bt.forEach(b => b.addEventListener("click", () => { auto = false; go(+b.dataset.i); }));
   new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(panel);
   if (!REDUCE) setInterval(() => { if (auto && vis && !document.hidden) go((cur + 1) % UC.length); }, 4200);
-})();
-
-/* Pinned run: one scene per step. */
-(() => {
-  const track = document.getElementById("runTrack"), steps = [...document.querySelectorAll("#runSteps .stp")], sc = [...document.querySelectorAll("#runStage .sc")];
-  if (REDUCE || matchMedia("(max-width:760px)").matches) return;
-  let cur = -1, tick = false;
-  const up = () => {
-    tick = false;
-    const r = track.getBoundingClientRect(), span = r.height - innerHeight;
-    const k = Math.max(0, Math.min(0.999, -r.top / span));
-    const i = Math.floor(k * sc.length);
-    if (i === cur) return; cur = i;
-    steps.forEach((s, n) => s.classList.toggle("on", n === i));
-    sc.forEach((s, n) => s.classList.toggle("on", n === i));
-  };
-  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(up); } }, { passive: true });
-  steps.forEach((s, n) => s.addEventListener("click", () => { const r = track.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * ((n + 0.5) / sc.length), behavior: "smooth" }); }));
-  up();
 })();

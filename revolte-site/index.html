@@ -7,14 +7,21 @@
 <meta name="description" content="Revolte is the AI SDLC Platform for engineering teams. Your always-on Software Factory.">
 <link rel="preload" as="image" href="img/field-hero.jpg">
 <link rel="preload" as="font" type="font/woff2" href="fonts/host-normal.woff2" crossorigin>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Revolte: your always-on Software Factory">
+<meta property="og:description" content="The AI SDLC Platform for engineering teams. Up to 8x faster release cycles.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
 <link rel="stylesheet" href="assets/console.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div data-nav></div>
 
-<main>
+<main id="main">
 <!-- 1. Hero: the chat is the way in. The console behind it is a live run; swap in a recording via data-slot="hero-run". -->
 <section class="hero" data-hero id="hero">
   <div class="field drift grain"><img src="img/field-hero.jpg" alt=""></div>
@@ -55,13 +62,14 @@
 <!-- 3b. Product tour: real screens from the Revolte console. -->
 <section class="tour" id="product" data-tone="dark">
   <div class="wrap">
-    <div class="sechd"><h2 class="h2 rv">The product, as it runs</h2><p class="mut rv d1">Describe the work in chat. Revolte asks what it needs, builds in a sandbox, tests it and hands you something to review.</p></div>
+    <div class="sechd stack"><h2 class="h2 rv">One bug, from ticket to evidence</h2><p class="lead mut rv d1">PAY-482: a retried card capture charges the customer twice. Follow it through Revolte.</p></div>
     <div class="ttabs rv d1" role="tablist" id="tourTabs"></div>
     <div class="tstage rv d2">
       <div class="field grain"><img src="img/field-steel.jpg" alt="" loading="lazy" style="object-position:50% 70%"></div>
       <div class="tframe" id="tourFrame"></div>
     </div>
     <p class="tcap mut" id="tourCap" aria-live="polite"></p>
+    <div class="after rv"><a class="pill lg" href="https://console.revolte.ai/auth/signup">Start Free</a><a class="pill lg out" href="workflows/index.html">Browse the workflow library</a></div>
   </div>
 </section>
 
@@ -82,37 +90,37 @@
     <div class="cards6">
       <a class="pc lt rv" href="platform/workflows-and-agents/index.html">
         <div class="field"><img src="img/field-sand.jpg" alt="" loading="lazy" style="object-position:20% 50%"></div>
-        <div class="tg"><span>Compose</span><img src="logos/rv-agentic-workflow.svg" alt=""></div>
+        <div class="tg"><span></span><img src="logos/rv-agentic-workflow.svg" alt=""></div>
         <div class="ui" data-slot="card-workflows"><b>Jira story to PR, with QA</b><div class="chain"><span>Trigger</span><i></i><span>QA agent</span><i></i><span>Draft PR</span><i></i><span class="co">Sign-off</span></div></div>
         <div class="bt"><h3 class="h3">Workflows, agents and templates</h3><p>Compose, fork and run workflows. Designed to be edited node by node.</p></div>
       </a>
       <a class="pc rv d1" href="platform/harness/index.html">
         <div class="field"><img src="img/field-steel.jpg" alt="" loading="lazy" style="object-position:60% 80%"></div>
-        <div class="tg"><span>Execute</span><img src="logos/rv-harness.svg" alt=""></div>
+        <div class="tg"><span></span><img src="logos/rv-harness.svg" alt=""></div>
         <div class="ui" data-slot="card-harness"><div class="ln"><b>sandbox r-3214-02</b><span>running</span></div><div class="ln"><span>repo</span><span>branch scope</span></div><div class="ln"><span>secrets</span><span>none mounted</span></div><div class="ln"><span>on exit</span><span>torn down</span></div></div>
         <div class="bt"><h3 class="h3">Harness</h3><p>Sandboxed, permissioned execution scoped to each run.</p></div>
       </a>
       <a class="pc rv d2" href="platform/context-management/index.html">
         <div class="field"><img src="img/field-amber.jpg" alt="" loading="lazy" style="object-position:40% 100%"></div>
-        <div class="tg"><span>Understand</span><img src="logos/rv-context.svg" alt=""></div>
+        <div class="tg"><span></span><img src="logos/rv-context.svg" alt=""></div>
         <div class="ui" data-slot="card-context"><div class="ln"><b>payments-core</b><span>component</span></div><div class="ln"><span>depends on</span><span>ledger, risk, auth</span></div><div class="ln"><span>owner</span><span>team payments</span></div><div class="ln"><span>findings</span><span>written back</span></div></div>
         <div class="bt"><h3 class="h3">Context Management</h3><p>Components, dependencies and ownership as a graph that findings are written back to.</p></div>
       </a>
       <a class="pc rv" href="platform/idp-platform/index.html">
         <div class="field"><img src="img/field-steel.jpg" alt="" loading="lazy" style="object-position:30% 55%"></div>
-        <div class="tg"><span>Surface</span><img src="logos/rv-idp.svg" alt=""></div>
+        <div class="tg"><span></span><img src="logos/rv-idp.svg" alt=""></div>
         <div class="ui" data-slot="card-idp"><div class="ln"><b>Workflow templates</b><span>16</span></div><div class="ln"><span>Chat to PR, with QA</span><span>Build</span></div><div class="ln"><span>Review every PR</span><span>Review</span></div><div class="ln"><span>Secret scan on PRs</span><span>Security</span></div></div>
         <div class="bt"><h3 class="h3">IDP and Platform</h3><p>A portal for browsing workflows, running them and reading evidence.</p></div>
       </a>
       <a class="pc rv d1" href="platform/delivery-intelligence/index.html">
         <div class="field"><img src="img/field-amber.jpg" alt="" loading="lazy" style="object-position:70% 8%"></div>
-        <div class="tg"><span>Measure</span><img src="logos/rv-delivery-intelligence.svg" alt=""></div>
+        <div class="tg"><span></span><img src="logos/rv-delivery-intelligence.svg" alt=""></div>
         <div class="ui" data-slot="card-delivery"><div class="ln"><b>Cycle time</b><span>by workflow</span></div><div class="bars"><i style="height:92%"></i><i style="height:74%"></i><i style="height:66%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:30%"></i><i style="height:24%"></i><i style="height:20%"></i></div></div>
         <div class="bt"><h3 class="h3">Delivery Intelligence</h3><p>Outcome, cost and cycle time for every run, by workflow and team.</p></div>
       </a>
       <a class="pc rv d2" href="platform/governance/index.html">
         <div class="field"><img src="img/field-hero.jpg" alt="" loading="lazy" style="object-position:22% 80%"></div>
-        <div class="tg"><span>Govern</span><img src="logos/rv-human-icon.svg" alt=""></div>
+        <div class="tg"><span></span><img src="logos/rv-human-icon.svg" alt=""></div>
         <div class="ui" data-slot="card-governance"><div class="ln"><b>Sign-off required</b><span>gate 1 of 1</span></div><div class="ln"><span>approver</span><span>Platform lead</span></div><div class="ln"><span>shown</span><span>diff, tests, scan</span></div><span class="mini">Approve</span></div>
         <div class="bt"><h3 class="h3">Governance</h3><p>Human sign-off gates, scoped permissions and an audit record.</p></div>
       </a>
@@ -132,102 +140,6 @@
     <div class="tabs rv d2" role="tablist" id="ucTabs"></div>
     <div class="panel rv d2" id="ucPanel"></div>
     <div class="foot2 rv"><a class="pill out" href="use-cases/index.html">See all use cases</a></div>
-  </div>
-</section>
-
-<!-- 6. How every run works: pinned. Each scene is a console screen; swap for captures via data-slot. -->
-<section class="run" id="run" data-tone="dark">
-  <div class="track" id="runTrack">
-    <div class="stick">
-      <div>
-        <div class="mono mut" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:20px">How every run works</div>
-        <h2 class="h2">A trigger, a gate, an exit path, an evidence step</h2>
-        <div class="steps" id="runSteps">
-          <div class="stp on"><div class="t"><i>01</i>Trigger</div><p><span>A ticket, an alert or a schedule starts the run. The filter decides what qualifies.</span></p></div>
-          <div class="stp"><div class="t"><i>02</i>Agents work</div><p><span>In the Harness sandbox, with permissions scoped to this run and nothing else.</span></p></div>
-          <div class="stp gate"><div class="t"><i>03</i>Human sign-off</div><p><span>The run stops. A named role reads what it is shown, then approves or sends it back.</span></p></div>
-          <div class="stp"><div class="t"><i>04</i>Evidence step</div><p><span>A re-scan, a parity check, a test that was red before and is green after.</span></p></div>
-          <div class="stp"><div class="t"><i>05</i>Artefact set</div><p><span>Recorded on every exit. Gaps are listed, never inferred.</span></p></div>
-        </div>
-      </div>
-      <div class="stage" id="runStage">
-        <div class="sc on" data-t="01 Trigger" data-slot="run-trigger"><div class="cx">
-          <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>Triggers</span><span>/</span><b>Jira · label = revolte</b></span><span class="st">Matched</span></div>
-          <div class="main">
-            <div class="jt"><img src="logos/jira.svg" alt="Jira"><div><div class="k">PAY-482 · Bug · High</div><div class="ti">Retry creates duplicate charges on card capture</div></div></div>
-            <div class="card"><dl class="kv"><dt>Reporter</dt><dd>Support escalation</dd><dt>Component</dt><dd>payments-api, ledger-service</dd><dt>Workflow</dt><dd>Triage and defect resolution</dd><dt>Gate</dt><dd>Platform lead signs off</dd></dl></div>
-            <div class="card" style="margin-top:auto"><div class="row"><span>Trigger filter matched</span><span class="ok">label, project, severity</span></div><div class="row"><span>Run created</span><span>R-3214</span></div><div class="row"><span>Context read</span><span>2,184 files · 3 owners</span></div></div>
-          </div></div></div>
-
-        <div class="sc" data-t="02 Agents work" data-slot="run-harness"><div class="cx">
-          <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>R-3214</span><span>/</span><b>Harness</b></span><span class="st">Running</span></div>
-          <div class="main">
-            <div class="lbl">3 sandboxes · permissions scoped to this run</div>
-            <div class="card"><div class="lane"><span>reproduce</span><span class="bar"><i style="--p:1"></i></span><span>done</span></div><div class="lane"><span>fix payments-api</span><span class="bar"><i style="--p:.78"></i></span><span>78%</span></div><div class="lane"><span>tests ledger</span><span class="bar"><i style="--p:.52"></i></span><span>52%</span></div></div>
-            <div class="cols" style="flex:1">
-              <div class="card"><h5><b>Scope</b></h5><dl class="kv"><dt>Repository</dt><dd>read, branch write</dd><dt>Production</dt><dd>no access</dd><dt>Secrets</dt><dd>none mounted</dd><dt>On exit</dt><dd>torn down</dd></dl></div>
-              <div class="card"><h5><b>Activity</b></h5><div class="log"><div><b>reproduced</b> duplicate capture on retry</div><div>wrote failing test <b>capture_is_idempotent</b></div><div>patched <b>CaptureService.retry()</b></div><div>running ledger suite</div><div class="ok">test now green</div></div></div>
-            </div>
-          </div></div></div>
-
-        <div class="sc gate" data-t="03 Human sign-off" data-slot="run-gate"><div class="cx">
-          <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>R-3214</span><span>/</span><b>Gate</b></span><span class="st wait">Waiting for sign-off</span></div>
-          <div class="main">
-            <div class="gatehd">The run has stopped.<br><span class="g">It needs a person.</span></div>
-            <div class="card"><div class="who"><span class="av">PL</span><span><b>Platform lead</b><small>Named approver for payments-api</small></span></div></div>
-            <div class="card"><h5><b>What the approver is shown</b></h5><div class="row"><span>Diff</span><span>3 files · +41 −12</span></div><div class="row"><span>Tests</span><span class="ok">248 passed · 0 failed</span></div><div class="row"><span>Security scan</span><span class="ok">clean</span></div><div class="row"><span>Reproduction</span><span>red before, green after</span></div></div>
-            <div class="acts"><span class="btn co">Approve</span><span class="btn">Send back with a note</span><span class="btn">View evidence</span></div>
-          </div></div></div>
-
-        <div class="sc" data-t="04 Evidence step" data-slot="run-evidence"><div class="cx">
-          <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>R-3214</span><span>/</span><b>Evidence</b></span><span class="st">Verified</span></div>
-          <div class="main">
-            <div class="cols">
-              <div class="card"><h5><b>Reproduction test</b></h5><div class="rg"><span class="t r">red before</span><span class="t gr">green after</span></div><div class="log" style="margin-top:12px"><div>capture_is_idempotent</div><div>failed on main at 9f2c1a</div><div class="ok">passes on the fix branch</div></div></div>
-              <div class="card"><h5><b>Suite</b></h5><div class="bign">248</div><div class="log" style="margin-top:8px"><div>passed · 0 failed · 0 skipped</div></div></div>
-            </div>
-            <div class="card" style="flex:1"><div class="row"><span>Re-scan after fix</span><span class="ok">0 findings</span></div><div class="row"><span>Parity on ledger entries</span><span class="ok">match</span></div><div class="row"><span>Gaps</span><span>none listed</span></div><div class="row"><span>Closed on</span><span>evidence, not a claim</span></div></div>
-          </div></div></div>
-
-        <div class="sc" data-t="05 Artefact set" data-slot="run-artefacts"><div class="cx">
-          <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>R-3214</span><span>/</span><b>Artefacts</b></span><span class="st">Complete</span></div>
-          <div class="main">
-            <div class="card"><div class="row"><span class="tag"><img src="logos/github.svg" alt="" style="filter:invert(1)">Pull request #3172</span><span class="ok">merged</span></div><div class="row"><span>Test report</span><span>248 cases</span></div><div class="row"><span>Scan report</span><span>before and after</span></div><div class="row"><span>Run record</span><span>every action and approval</span></div><div class="row"><span class="tag"><img src="logos/jira.svg" alt="">PAY-482</span><span>updated and closed</span></div></div>
-            <div class="lbl" style="margin-top:6px">Exit paths, declared by the workflow</div>
-            <div class="exits"><div><b>Approved</b>Merged, record filed.</div><div><b>Sent back</b>Returned with its context.</div><div><b>Retries exhausted</b>Stopped and escalated.</div></div>
-          </div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. Choose your path -->
-<section class="sec light paths" id="paths">
-  <div class="wrap">
-    <div class="sechd"><h2 class="h2 rv">Where do you want to start?</h2></div>
-    <div class="grid3">
-      <a class="pt rv" href="for/developers/index.html"><div class="im"><div class="field"><img src="img/field-steel.jpg" alt="" loading="lazy" style="object-position:80% 60%"></div><span class="tr">D track</span><span class="w">Developers</span></div><div class="tx"><p>Start free, run a workflow, review the pull request it raises.</p><span class="pill out">Open</span></div></a>
-      <a class="pt rv d1" href="for/engineering-leaders/index.html"><div class="im"><div class="field"><img src="img/field-amber.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div><span class="tr">L track</span><span class="w">Engineering leaders</span></div><div class="tx"><p>Set intent, govern outcomes, see what the work cost and produced.</p><span class="pill out">Open</span></div></a>
-      <a class="pt rv d2" href="for/security-compliance/index.html"><div class="im"><div class="field"><img src="img/field-sea.jpg" alt="" loading="lazy" style="object-position:50% 60%"></div><span class="tr">S track</span><span class="w">Security and compliance</span></div><div class="tx"><p>Review how agent actions are permissioned, approved and recorded.</p><span class="pill out">Open</span></div></a>
-    </div>
-  </div>
-</section>
-
-<!-- 8. Three steps -->
-<section class="sec dark steps" id="start" data-tone="dark">
-  <div class="wrap">
-    <div class="sechd"><h2 class="h2 rv">From a ticket to evidence<br><span class="g">in three steps</span></h2><p class="mut rv d1">The developer path. No setup project required.</p></div>
-    <div class="steps3">
-      <div class="s3 rv"><div class="shotcx" data-slot="step-connect" data-fixed data-console="panel-trigger" role="img" aria-label="Trigger settings: start on a Jira event"></div>
-        <div class="n">Step 1</div><h3 class="h3">Connect</h3><p>Link your repository and tracker. Register one service so work resolves to an owner.</p></div>
-      <div class="s3 rv d1"><div class="shotcx" data-slot="step-run" data-fixed data-console="panel-progress" role="img" aria-label="Run progress across four sandboxes"></div>
-        <div class="n">Step 2</div><h3 class="h3">Run</h3><p>Trigger a workflow on a ticket. It runs in its own sandbox with scoped permissions.</p></div>
-      <div class="s3 rv d2"><div class="cx" data-slot="step-review" style="box-shadow:inset 0 0 0 1px rgba(255,71,58,.5)"><div class="top"><span class="crumb"><b>Pull request #3172</b></span><span class="st wait">Your sign-off</span></div><div class="main">
-        <div class="row"><span>Tests</span><span class="ok">248 passed</span></div><div class="row"><span>Scan</span><span class="ok">clean</span></div><div class="row"><span>Run record</span><span>attached</span></div>
-        <div style="display:flex;gap:8px;margin-top:18px"><span class="btn co">Approve</span><span class="btn">Send back</span></div></div></div>
-        <div class="n">Step 3</div><h3 class="h3">Review</h3><p>Read the pull request, the tests and the run record. Approve at the gate.</p></div>
-    </div>
-    <div class="after rv"><a class="pill lg" href="https://console.revolte.ai/auth/signup">Start Free</a><a class="pill lg out" href="workflows/index.html">Browse the workflow library</a></div>
   </div>
 </section>
 
@@ -260,19 +172,6 @@
       <div><img src="logos/lucid.svg" alt="Lucid"></div><div><img src="logos/indium-1.svg" alt="Indium"></div><div><img src="logos/hedge-legal-1.svg" alt="Hedge Legal"></div><div><img src="logos/carbon-one.svg" alt="Carbon One"></div>
       <div><img src="logos/PAMS-logo.svg" alt="PAMS"></div><div><span class="txt">Fieldpro</span></div><div><img src="logos/swimlab-2.svg" alt="Swimlab"></div><div><img src="logos/hr-opal.svg" alt="HR Opal"></div>
     </div>
-  </div>
-</section>
-
-<!-- Point of view -->
-<section class="sec dark pov" id="pov" data-tone="dark">
-  <div class="wrap">
-    <div class="sechd"><h2 class="h2 rv">Why we build it this way</h2><p class="mut rv d1">Each golden workflow is a set of decisions. We write down why.</p></div>
-    <div class="grid3">
-      <a class="pv rv" href="blog/why-every-workflow-gets-its-own-sandbox/index.html"><span class="k">Security and compliance</span><div><h3 class="h3">Why every workflow gets its own sandbox</h3><p>Shared environments are where agent mistakes become incidents. Why we provision per run, and tear down on every exit path.</p></div></a>
-      <a class="pv rv d1" href="blog/why-the-reproduction-gate-cannot-be-configured-away/index.html"><span class="k">Developer</span><div><h3 class="h3">Why the reproduction gate cannot be configured away</h3><p>A fix to a defect nobody has reproduced is a guess. Why triage puts the gate on the bug, not on the fix.</p></div></a>
-      <a class="pv rv d2" href="blog/why-a-test-that-passes-twice-is-discarded/index.html"><span class="k">QE lead</span><div><h3 class="h3">Why a test that passes before and after is discarded</h3><p>A test that never failed proves nothing. The directional-assertion rule behind regression automation.</p></div></a>
-    </div>
-    <div class="after rv"><a class="pill out" href="blog/category/why-we-build-it-this-way/index.html">Read the flagship series</a></div>
   </div>
 </section>
 
