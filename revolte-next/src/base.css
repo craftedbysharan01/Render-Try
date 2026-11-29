@@ -24,7 +24,7 @@ h1,h2,h3,p{margin:0}
 .switch a b{font:500 11px/1 "Geist Mono",monospace;opacity:.6}
 .switch a[aria-current="page"]{background:#fff;color:#0d0d0e}
 @media (hover:hover){.switch a:hover:not([aria-current="page"]){color:#fff;background:rgba(255,255,255,.08)}}
-@media (max-width:760px){.switch{left:10px;right:10px;transform:none;overflow-x:auto;justify-content:flex-start}.switch a{padding:0 11px}.switch a span{display:none}}
+@media (max-width:760px){.switch{left:10px;right:10px;transform:none;overflow-x:auto;justify-content:flex-start}.switch a{padding:0 11px}}
 
 /* Chat box base: each direction restyles through variables */
 .chatbox{--cb-bg:#141416;--cb-fg:#f5f4f1;--cb-mut:rgba(245,244,241,.55);--cb-bd:rgba(255,255,255,.14);--cb-r:14px;--cb-go-bg:#fff;--cb-go-fg:#0d0d0e;--cb-go-r:999px;
