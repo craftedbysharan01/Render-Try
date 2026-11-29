@@ -41,3 +41,11 @@ Also available: `work-while-away` (works through the project and leaves a report
 - Never call it a coding assistant, code generator, copilot, IDE or vibe-coding tool.
 - Sentence case, no em dashes, no emoji, no "seamless", "unleash" or "elevate".
 - No Stack Notch font. No heavy 3D scenes; small 3D-style icons are fine.
+
+## Direction decisions (November 2026)
+
+- Approved base: "Fields" (`revolte-next/src/v4`). Its pinned six-part scroll is the pattern to keep.
+- Rejected, keep for reference only and never reuse their look or quality: v1 Live run, v2 Edition, v3 Telemetry, v5 Conversation, and `revolte-basalt`. Only two ideas carry forward: the 33-workflow wall and enterprise layout from v3, and the page-as-a-thread idea from v5.
+- Wanted from older work: the Daylight line wireframes and Salt's platform architecture diagram (IDP band, Context, Workflows, Delivery Intelligence, Harness, inside a Governance frame), rebuilt with better type.
+- Imagery: photoreal machined-metal macro shots (`public/img/m-b-*`, `m-w-*`) set the quality bar.
+- Fonts: premium free-for-commercial faces only, self-hosted from Fontshare (`public/fonts`: Zodiak, Switzer, Clash Grotesk, Satoshi) plus Geist Mono. No basic defaults.

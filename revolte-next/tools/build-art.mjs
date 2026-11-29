@@ -10,7 +10,7 @@ for (const vn of list) {
   execSync('npx vite build --config vite.art.config.js --logLevel warn', { cwd: root, stdio: 'inherit', env: { ...process.env, VN: vn } })
   const out = path.join(root, 'art', vn)
   fs.renameSync(path.join(out, `${vn}.html`), path.join(out, 'index.html'))
-  for (const d of ['img', 'logos']) fs.cpSync(path.join(root, 'public', d), path.join(out, d), { recursive: true })
+  for (const d of ['img', 'logos', 'fonts']) fs.cpSync(path.join(root, 'public', d), path.join(out, d), { recursive: true })
   const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8')
   const head = (html.match(/<head>([\s\S]*?)<\/head>/) || [, ''])[1]
     .replace(/<meta charset[^>]*>/i, '').replace(/<meta name="viewport"[^>]*>/i, '')
