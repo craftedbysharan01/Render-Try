@@ -45,7 +45,7 @@ function Statement() {
     if (REDUCE) return;
     const ctx = gsap.context(() => {
       const words = gsap.utils.toArray('.st-w');
-      gsap.fromTo(words, { color: '#2b2a29' }, {
+      gsap.fromTo(words, { color: '#62615d' }, {
         color: i => FINAL[words[i].dataset.k], ease: 'none', stagger: 0.12,
         scrollTrigger: { trigger: '.st-p', start: 'top 82%', end: 'top 30%', scrub: 0.6 },
       });

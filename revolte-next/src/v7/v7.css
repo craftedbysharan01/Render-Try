@@ -74,7 +74,7 @@ h2{font:500 var(--t-h2)/1 var(--display);letter-spacing:-.032em;color:var(--fg);
 .hero-spec{position:absolute;right:var(--gut);bottom:28px;display:flex;gap:20px;font:400 .6875rem/1 var(--mono);color:var(--fg3);letter-spacing:.02em}
 @media (max-width:760px){
   .hero{min-height:max(100svh,700px)}
-  .hero-img,.hero-sweep{width:280vw;translate:-38% 0}
+  .hero-img,.hero-sweep{width:330vw;translate:-36% 0;bottom:9%}
   .hero-spec{display:none}
 }
 
