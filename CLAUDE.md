@@ -22,7 +22,13 @@ Project skills are installed in `.claude/skills/`. For any work on the site's lo
 | Every state of one component | `component-states` |
 | Several variants of one component | `component-variants` |
 | Stress test one component | `stress-test-component` |
+| Anti-generic direction, AI-tell checklist | `design-taste-frontend-v1` |
+| Agency-level surfaces, spacing and motion | `high-end-visual-design` |
+| GSAP scroll work (pinning, scrubbing, stacking), AIDA page flow | `gpt-taste` |
+| Long code output, no truncation or placeholders | `full-output-enforcement` |
 | How a site or effect was built | `explain-interface` |
+
+When a taste skill conflicts with the brand rules below or with the user's direction (for example the centred hero, pure white and pure black pages), the brand rules and the user win.
 
 Also available: `work-while-away` (works through the project and leaves a report) and `suggest-automations` (proposes skills and hooks from past sessions).
 
