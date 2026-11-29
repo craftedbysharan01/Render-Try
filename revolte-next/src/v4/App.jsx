@@ -24,7 +24,6 @@ function Nav() {
         <a href="#platform">Platform</a><a href="#use-cases">Use cases</a><a href="#trust">Enterprise</a><a href="https://revolte.ai/pricing">Pricing</a><a href="https://revolte.ai/docs">Docs</a>
       </nav>
       <div className="nav-acts">
-        <a href={SIGNUP} className="nav-signin">Sign in</a>
         <a href={DEMO} className="nav-demo">Book a demo</a>
         <a href={SIGNUP} className="btn btn-s">Start free</a>
       </div>
