@@ -102,7 +102,6 @@ export function Hero({ value, onChange, inputRef }) {
           <div className="hero-mid">
             <p className="hero-cat">The AI SDLC Platform for engineering teams</p>
             <Words as="h1" id="h1" text="Your always-on Software Factory" lead />
-            <p className="hero-sub">Describe the work. Revolte plans, builds, tests and ships it, then stops for your sign-off.</p>
             <div className="pc-wrap"><Prompt id="p-hero" value={value} onChange={onChange} ref={inputRef} /></div>
             <a className="hero-demo" href={DEMO}>Book a demo</a>
           </div>
