@@ -6,8 +6,10 @@
 <title>Revolte Home</title>
 <meta name="description" content="Revolte is the AI SDLC Platform for engineering teams. Your always-on Software Factory.">
 <link rel="preload" as="image" href="img/field-hero.jpg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/host-normal.woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/console.css">
 </head>
 <body>
 <div data-nav></div>
@@ -24,7 +26,7 @@
     <p class="demo rv d3">Rolling out to a team? <a href="https://revolte.ai/contact">Book a demo</a></p>
   </div>
   <div class="rise rv d4" data-slot="hero-run" aria-hidden="true">
-    <div class="shot"><img src="img/product/run.webp" alt="" width="2400" height="1500" fetchpriority="high"></div>
+    <div class="shot" id="heroCon"></div>
   </div>
 </section>
 
@@ -216,9 +218,9 @@
   <div class="wrap">
     <div class="sechd"><h2 class="h2 rv">From a ticket to evidence<br><span class="g">in three steps</span></h2><p class="mut rv d1">The developer path. No setup project required.</p></div>
     <div class="steps3">
-      <div class="s3 rv"><div class="cx shotcx" data-slot="step-connect"><img src="img/product/crop-trigger.webp" alt="Trigger settings: start on a Jira event, GitHub connected" loading="lazy"></div>
+      <div class="s3 rv"><div class="shotcx" data-slot="step-connect" data-fixed data-console="panel-trigger" role="img" aria-label="Trigger settings: start on a Jira event"></div>
         <div class="n">Step 1</div><h3 class="h3">Connect</h3><p>Link your repository and tracker. Register one service so work resolves to an owner.</p></div>
-      <div class="s3 rv d1"><div class="cx shotcx" data-slot="step-run"><img src="img/product/crop-progress.webp" alt="Run progress: understand, answer, plan, verify" loading="lazy"></div>
+      <div class="s3 rv d1"><div class="shotcx" data-slot="step-run" data-fixed data-console="panel-progress" role="img" aria-label="Run progress across four sandboxes"></div>
         <div class="n">Step 2</div><h3 class="h3">Run</h3><p>Trigger a workflow on a ticket. It runs in its own sandbox with scoped permissions.</p></div>
       <div class="s3 rv d2"><div class="cx" data-slot="step-review" style="box-shadow:inset 0 0 0 1px rgba(255,71,58,.5)"><div class="top"><span class="crumb"><b>Pull request #3172</b></span><span class="st wait">Your sign-off</span></div><div class="main">
         <div class="row"><span>Tests</span><span class="ok">248 passed</span></div><div class="row"><span>Scan</span><span class="ok">clean</span></div><div class="row"><span>Run record</span><span>attached</span></div>
@@ -302,6 +304,7 @@
 <div data-foot></div>
 
 <script src="assets/site.js"></script>
+<script src="assets/console.js"></script>
 <script src="assets/home.js"></script>
 </body>
 </html>

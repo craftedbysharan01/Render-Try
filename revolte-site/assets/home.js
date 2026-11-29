@@ -1,52 +1,42 @@
 /* Home page behaviour. */
 mountSite();
 
-/* Hero: a live run behind the chat. It takes its title from whatever is being typed. */
+/* Hero: the Revolte console behind the chat, built in HTML. It takes its title from what is being typed. */
 (() => {
-  const hero = document.getElementById("hero"), title = document.getElementById("hxTitle"), st = document.getElementById("hxSt");
-  const rail = [...document.querySelectorAll("#hxRail div")], lanes = [...document.querySelectorAll("#hxLanes .lane")], log = document.getElementById("hxLog");
-  const chat = document.getElementById("heroChat");
-  if (!title) { chat.addEventListener("send", () => hero.classList.add("sent")); return; }
-  const LOG = [
-    ["read", "PAY-482 and 2,184 files of context"], ["plan", "4 services, 14 modules affected"], ["sandbox", "r-3214-01 to 04 created"],
-    ["build", "javax to jakarta in payments-api"], ["build", "spring-boot 2.7.18 to 3.3.4"], ["test", "ledger-service 62 of 62 passed"],
-    ["test", "risk-engine 91 of 91 passed"], ["scan", "0 critical, 0 high"], ["gate", "waiting for Platform lead"],
-  ];
+  const hero = document.getElementById("hero"), chat = document.getElementById("heroChat"), host = document.getElementById("heroCon");
+  if (!host) return;
+  const root = mountConsole(host, "run");
+  const titles = () => root.querySelectorAll("[data-title]");
+  const setTitle = t => titles().forEach((n, k) => n.textContent = k === 0 && t.length > 34 ? t.slice(0, 32) + "..." : t);
   let typed = false;
-  chat.addEventListener("ghost", e => { if (!typed) title.textContent = e.detail || "New run"; });
-  chat.addEventListener("prompt", e => { typed = !!e.detail; title.textContent = e.detail || "New run"; });
+  chat.addEventListener("ghost", e => { if (!typed && e.detail) setTitle(e.detail); });
+  chat.addEventListener("prompt", e => { typed = !!e.detail; if (e.detail) setTitle(e.detail); });
   chat.addEventListener("send", () => hero.classList.add("sent"));
-  const set = t => {
-    // t: 0..1 through the run, holding at the gate
-    const stage = Math.min(5, Math.floor(t * 6));
-    rail.forEach((d, i) => { d.classList.toggle("done", i < stage); d.classList.toggle("now", i === stage); d.style.setProperty("--p", i === stage ? (t * 6 - stage).toFixed(2) : 0); });
-    lanes.forEach((l, i) => { const p = Math.max(0, Math.min(1, (t * 6 - 1.6 - i * 0.35) / 2.6)); l.querySelector("i").style.setProperty("--p", p.toFixed(2)); l.lastElementChild.textContent = p >= 1 ? "done" : Math.round(p * 100) + "%"; });
-    const n = Math.min(LOG.length, Math.floor(t * (LOG.length + 0.5)) + 1);
-    log.innerHTML = LOG.slice(Math.max(0, n - 6), n).map(([a, b]) => `<div><b${a === "gate" ? ' class="co"' : ""}>${a}</b> ${b}</div>`).join("");
-    const gate = stage === 5;
-    st.textContent = gate ? "Waiting for sign-off" : "Running"; st.classList.toggle("wait", gate);
-  };
-  if (REDUCE) { set(0.62); return; }
-  let t = 0.34, vis = true;
+  if (REDUCE) { consoleProgress(root, 0.62); return; }
+  let t = 0.1, vis = true;
   new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(hero);
-  set(t);
-  setInterval(() => { if (!vis || document.hidden) return; t += 0.012; if (t > 1.25) t = 0.02; set(Math.min(t, 0.99)); }, 400);
+  consoleProgress(root, t);
+  setInterval(() => { if (!vis || document.hidden) return; t += 0.01; if (t > 1.2) t = 0.1; consoleProgress(root, Math.min(t, 0.99)); }, 400);
 })();
+
+/* Steps: small console panels. */
+document.querySelectorAll("[data-console]").forEach(el => { const r = mountConsole(el, el.dataset.console); consoleProgress(r, 0.55); });
 
 /* Product tour: real console screens, one per tab. */
 (() => {
   const T = [
-    ["Describe", "chat", "Say what to build or fix. Pick the repository, the environment and the model."],
+    ["Describe", "home", "Say what to build or fix. Pick the repository, the environment and the model."],
     ["Answer", "run", "Revolte asks only what changes the build, with the recommended answer already selected."],
-    ["Read the code", "run-code", "Every change lands on a branch you can read file by file, with a terminal beside it."],
-    ["Preview", "run-preview", "A live preview runs in its own sandbox before anything reaches main."],
+    ["Read the code", "code", "Every change lands on a branch you can read file by file, with a terminal beside it."],
+    ["Preview", "preview", "A live preview runs in its own sandbox before anything reaches main."],
     ["Make it a workflow", "canvas", "Turn a run that worked into a workflow: a trigger, agents and actions you can edit node by node."],
     ["Start from a template", "templates", "Tested templates for build, review, test, security and ops."],
   ];
   const tabs = document.getElementById("tourTabs"), frame = document.getElementById("tourFrame"), cap = document.getElementById("tourCap");
   if (!tabs) return;
   tabs.innerHTML = T.map((t, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${t[0]}</button>`).join("");
-  frame.innerHTML = T.map((t, i) => `<img src="img/product/${t[1]}.webp" alt="Revolte console: ${t[0].toLowerCase()}" loading="lazy"${i === 0 ? ' class="on"' : ""}>`).join("");
+  frame.innerHTML = T.map((t, i) => `<div class="tsc${i === 0 ? " on" : ""}" role="img" aria-label="Revolte console: ${t[0].toLowerCase()}"></div>`).join("");
+  [...frame.children].forEach((d, k) => { const r = mountConsole(d, T[k][1]); if (T[k][1] === "run") consoleProgress(r, 0.25); if (T[k][1] === "preview") consoleProgress(r, 0.8); });
   const bt = [...tabs.children], im = [...frame.children];
   let cur = 0, auto = true, vis = false;
   const go = i => { cur = i; bt.forEach((b, k) => b.setAttribute("aria-selected", k === i)); im.forEach((m, k) => m.classList.toggle("on", k === i)); cap.textContent = T[i][2]; };

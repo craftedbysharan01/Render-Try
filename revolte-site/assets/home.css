@@ -292,7 +292,7 @@
 /* v2: real product screens from the Revolte console */
 .hero .rise{top:calc(100% - 250px)}
 .hero .rise .shot{border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 -30px 80px rgba(0,0,0,.35);background:#0b0b0b}
-.hero .rise .shot img{width:100%;height:auto}
+
 
 .tour{background:var(--d);padding:var(--sec) 0}
 .tour .sechd{margin-bottom:40px}
@@ -303,14 +303,14 @@
 .tstage .field{position:absolute;inset:0;z-index:0}
 .tstage .field img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;max-width:none}
 .tframe{position:relative;z-index:2;aspect-ratio:16/10;border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 90px rgba(0,0,0,.4);background:#0b0b0b}
-.tframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .6s var(--ease)}
-.tframe img.on{opacity:1}
+.tframe .tsc{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease)}
+.tframe .tsc.on{opacity:1}
 .tcap{margin-top:20px;font-size:15px;max-width:640px;min-height:2.6em}
 
 .pc .ui.img{padding:0;min-width:0;width:94%;max-width:94%;overflow:hidden;background:#0b0b0b}
 .pc .ui.img img{width:100%;height:auto}
-.s3 .cx.shotcx{overflow:hidden;padding:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.s3 .cx.shotcx img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.s3 .shotcx{height:300px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.s3 .shotcx{background:#0c0c0d}
 
 @media (max-width:760px){
   .hero .rise{top:calc(100% - 150px)}
