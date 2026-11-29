@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" data-base="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revolte Home</title>
+<meta name="description" content="Revolte is the AI SDLC Platform for engineering teams. Your always-on Software Factory.">
+<link rel="preload" as="image" href="img/field-hero.jpg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+<div data-nav></div>
+
+<main>
+<!-- 1. Hero: the chat is the way in. The console behind it is a live run; swap in a recording via data-slot="hero-run". -->
+<section class="hero" data-hero id="hero">
+  <div class="field drift grain"><img src="img/field-hero.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="hd">
+    <div class="lockup rv"><span data-logo></span><i>The AI SDLC Platform for engineering teams</i></div>
+    <h1 class="h1 rv d1">Your always-on<br>Software Factory</h1>
+    <div class="rv d2" style="width:100%" data-chat id="heroChat"></div>
+    <p class="demo rv d3">Rolling out to a team? <a href="https://revolte.ai/contact">Book a demo</a></p>
+  </div>
+  <div class="rise rv d4" data-slot="hero-run" aria-hidden="true">
+    <div class="cx" id="heroCx">
+      <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>Runs</span><span>/</span><span>R-3214</span><span>/</span><b id="hxTitle">Upgrade Spring Boot to 3.3 across every payments service</b></span><span class="st" id="hxSt">Running</span></div>
+      <div class="body">
+        <div class="side"><em>Workspace</em><span class="on"><i></i>Runs</span><span><i></i>Workflows</span><span><i></i>Context</span><span><i></i>Evidence</span><span><i></i>Governance</span><em>Recent</em><span>R-3213 · merged</span><span>R-3212 · merged</span><span>R-3211 · returned</span></div>
+        <div class="main">
+          <div class="lbl">Framework upgrades · acme/payments · 4 services</div>
+          <div class="rail" id="hxRail"><div>Trigger</div><div>Plan</div><div>Build</div><div>Test</div><div>Scan</div><div class="gate">Sign-off</div><div>Evidence</div></div>
+          <div class="cols">
+            <div class="card"><h5><b>Harness</b><span>4 sandboxes · scoped to this run</span></h5>
+              <div id="hxLanes">
+                <div class="lane"><span>payments-api</span><span class="bar"><i></i></span><span>0%</span></div>
+                <div class="lane"><span>ledger-service</span><span class="bar"><i></i></span><span>0%</span></div>
+                <div class="lane"><span>risk-engine</span><span class="bar"><i></i></span><span>0%</span></div>
+                <div class="lane"><span>refunds-worker</span><span class="bar"><i></i></span><span>0%</span></div>
+              </div></div>
+            <div class="card"><h5><b>Activity</b><span>live</span></h5><div class="log" id="hxLog"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Customers strip -->
+<section class="strip" data-tone="dark">
+  <div class="wrap in">
+    <div class="lab">Trusted by engineering teams at</div>
+    <div class="lg"><img src="logos/fiserv.svg" alt="Fiserv"><img src="logos/kaseya.svg" alt="Kaseya" style="height:30px"><img class="dcb" src="logos/dcb-white.png" alt="DCB Bank"><img src="logos/mohawk.svg" alt="Mohawk"><img src="logos/lucid.svg" alt="Lucid"></div>
+    <div class="lab">Up to 8x faster release cycles</div>
+  </div>
+</section>
+
+<!-- 3. Statement -->
+<section class="sec light state" id="definition">
+  <div class="wrap">
+    <p class="big" id="statement">An AI SDLC platform carries work across the software development lifecycle with AI agents, inside workflows that declare a trigger, a gate and an exit path. Humans define intent. Revolte executes, and evidence closes the work.</p>
+    <div class="three">
+      <div class="rv"><b>Humans define intent</b><p>Set the goal, the constraints and the role that signs off at each gate.</p></div>
+      <div class="rv d1"><b>Revolte executes</b><p>Triages, drafts, implements, tests and assembles the record inside a sandboxed run.</p></div>
+      <div class="rv d2"><b>Evidence closes the work</b><p>A re-scan, a red-before and green-after test, a parity check. Not a claim in a ticket.</p></div>
+    </div>
+    <div class="more rv"><a class="pill out" href="manifesto/index.html">Read the manifesto</a></div>
+  </div>
+</section>
+
+<!-- 4. Platform -->
+<section class="plat" id="platform" data-tone="dark">
+  <div class="band">
+    <div class="field drift grain"><img src="img/field-sea.jpg" alt="" loading="lazy"></div>
+    <div class="shade"></div>
+    <span class="fl" style="left:9%;top:24%"><img src="logos/jira.svg" alt="">PAY-482 matched a trigger</span>
+    <span class="fl" style="right:8%;top:30%"><i></i>sandbox r-3214-02 ready</span>
+    <span class="fl" style="left:14%;bottom:20%"><i></i>248 tests passed</span>
+    <span class="fl" style="right:13%;bottom:24%"><i class="co"></i>Waiting for sign-off</span>
+    <div class="lockup rv"><span data-logo></span><i>Platform</i></div>
+    <h2 class="h2 rv d1">One platform, six components and the connections between them</h2>
+    <a class="pill lg rv d2" href="platform/index.html">Explore the platform</a>
+  </div>
+  <div class="wrap">
+    <div class="cards6">
+      <a class="pc lt rv" href="platform/workflows-and-agents/index.html">
+        <div class="field"><img src="img/field-sand.jpg" alt="" loading="lazy" style="object-position:20% 50%"></div>
+        <div class="tg"><span>Compose</span><img src="logos/rv-agentic-workflow.svg" alt=""></div>
+        <div class="ui" data-slot="card-workflows"><b>Triage and defect resolution</b><div class="chain"><span>Trigger</span><i></i><span>Plan</span><i></i><span>Build</span><i></i><span>Test</span><i></i><span class="co">Sign-off</span></div></div>
+        <div class="bt"><h3 class="h3">Workflows, agents and templates</h3><p>Compose, fork and run workflows. Designed to be edited node by node.</p></div>
+      </a>
+      <a class="pc rv d1" href="platform/harness/index.html">
+        <div class="field"><img src="img/field-steel.jpg" alt="" loading="lazy" style="object-position:60% 80%"></div>
+        <div class="tg"><span>Execute</span><img src="logos/rv-harness.svg" alt=""></div>
+        <div class="ui" data-slot="card-harness"><div class="ln"><b>sandbox r-3214-02</b><span>running</span></div><div class="ln"><span>repo</span><span>branch scope</span></div><div class="ln"><span>secrets</span><span>none mounted</span></div><div class="ln"><span>on exit</span><span>torn down</span></div></div>
+        <div class="bt"><h3 class="h3">Harness</h3><p>Sandboxed, permissioned execution scoped to each run.</p></div>
+      </a>
+      <a class="pc rv d2" href="platform/context-management/index.html">
+        <div class="field"><img src="img/field-amber.jpg" alt="" loading="lazy" style="object-position:40% 100%"></div>
+        <div class="tg"><span>Understand</span><img src="logos/rv-context.svg" alt=""></div>
+        <div class="ui" data-slot="card-context"><div class="ln"><b>payments-core</b><span>component</span></div><div class="ln"><span>depends on</span><span>ledger, risk, auth</span></div><div class="ln"><span>owner</span><span>team payments</span></div><div class="ln"><span>findings</span><span>written back</span></div></div>
+        <div class="bt"><h3 class="h3">Context Management</h3><p>Components, dependencies and ownership as a graph that findings are written back to.</p></div>
+      </a>
+      <a class="pc rv" href="platform/idp-platform/index.html">
+        <div class="field"><img src="img/field-steel.jpg" alt="" loading="lazy" style="object-position:30% 55%"></div>
+        <div class="tg"><span>Surface</span><img src="logos/rv-idp.svg" alt=""></div>
+        <div class="ui" data-slot="card-idp"><div class="ln"><b>Golden paths</b><span>33</span></div><div class="ln"><span>Framework upgrades</span><span>Run</span></div><div class="ln"><span>Vulnerability remediation</span><span>Run</span></div><div class="ln"><span>Regression test automation</span><span>Run</span></div></div>
+        <div class="bt"><h3 class="h3">IDP and Platform</h3><p>A portal for browsing workflows, running them and reading evidence.</p></div>
+      </a>
+      <a class="pc rv d1" href="platform/delivery-intelligence/index.html">
+        <div class="field"><img src="img/field-amber.jpg" alt="" loading="lazy" style="object-position:70% 8%"></div>
+        <div class="tg"><span>Measure</span><img src="logos/rv-delivery-intelligence.svg" alt=""></div>
+        <div class="ui" data-slot="card-delivery"><div class="ln"><b>Cycle time</b><span>by workflow</span></div><div class="bars"><i style="height:92%"></i><i style="height:74%"></i><i style="height:66%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:30%"></i><i style="height:24%"></i><i style="height:20%"></i></div></div>
+        <div class="bt"><h3 class="h3">Delivery Intelligence</h3><p>Outcome, cost and cycle time for every run, by workflow and team.</p></div>
+      </a>
+      <a class="pc rv d2" href="platform/governance/index.html">
+        <div class="field"><img src="img/field-hero.jpg" alt="" loading="lazy" style="object-position:22% 80%"></div>
+        <div class="tg"><span>Govern</span><img src="logos/rv-human-icon.svg" alt=""></div>
+        <div class="ui" data-slot="card-governance"><div class="ln"><b>Sign-off required</b><span>gate 1 of 1</span></div><div class="ln"><span>approver</span><span>Platform lead</span></div><div class="ln"><span>shown</span><span>diff, tests, scan</span></div><span class="mini">Approve</span></div>
+        <div class="bt"><h3 class="h3">Governance</h3><p>Human sign-off gates, scoped permissions and an audit record.</p></div>
+      </a>
+    </div>
+    <a class="integ rv" href="platform/integrations/index.html">
+      <div class="l"><h3 class="h4">Integrations</h3><span>Source, trackers, observability, cloud and design.</span></div>
+      <div class="r"><em>Native</em><span><img src="logos/jira.svg" alt="">Jira</span><span><img class="w" src="logos/github.svg" alt="">GitHub</span><span><img src="logos/figma.svg" alt="">Figma</span><em>Everything else</em><span><img class="w" src="logos/mcp.svg" alt="">MCP</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- 5. Use cases -->
+<section class="sec light uc" id="use-cases">
+  <div class="wrap">
+    <h2 class="h2 rv" style="text-align:center">8 use cases across the lifecycle</h2>
+    <p class="lead mut rv d1" style="text-align:center;max-width:520px;margin:18px auto 0">Each is delivered by a set of composable workflows with defined gates.</p>
+    <div class="tabs rv d2" role="tablist" id="ucTabs"></div>
+    <div class="panel rv d2" id="ucPanel"></div>
+    <div class="foot2 rv"><a class="pill out" href="use-cases/index.html">See all use cases</a></div>
+  </div>
+</section>
+
+<!-- 6. How every run works: pinned. Each scene is a console screen; swap for captures via data-slot. -->
+<section class="run" id="run" data-tone="dark">
+  <div class="track" id="runTrack">
+    <div class="stick">
+      <div>
+        <div class="mono mut" style="text-transform:uppercase;letter-spacing:.06em;margin-bottom:20px">How every run works</div>
+        <h2 class="h2">A trigger, a gate, an exit path, an evidence step</h2>
+        <div class="steps" id="runSteps">
+          <div class="stp on"><div class="t"><i>01</i>Trigger</div><p><span>A ticket, an alert or a schedule starts the run. The filter decides what qualifies.</span></p></div>
+          <div class="stp"><div class="t"><i>02</i>Agents work</div><p><span>In the Harness sandbox, with permissions scoped to this run and nothing else.</span></p></div>
+          <div class="stp gate"><div class="t"><i>03</i>Human sign-off</div><p><span>The run stops. A named role reads what it is shown, then approves or sends it back.</span></p></div>
+          <div class="stp"><div class="t"><i>04</i>Evidence step</div><p><span>A re-scan, a parity check, a test that was red before and is green after.</span></p></div>
+          <div class="stp"><div class="t"><i>05</i>Artefact set</div><p><span>Recorded on every exit. Gaps are listed, never inferred.</span></p></div>
+        </div>
+      </div>
+      <div class="stage" id="runStage">
+        <div class="sc on" data-t="01 Trigger" data-slot="run-trigger"><div class="cx">
+          <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>Triggers</span><span>/</span><b>Jira · label = revolte</b></span><span class="st">Matched</span></div>
+          <div class="main">
+            <div class="jt"><img src="logos/jira.svg" alt="Jira"><div><div class="k">PAY-482 · Bug · High</div><div class="ti">Retry creates duplicate charges on card capture</div></div></div>
+            <div class="card"><dl class="kv"><dt>Reporter</dt><dd>Support escalation</dd><dt>Component</dt><dd>payments-api, ledger-service</dd><dt>Workflow</dt><dd>Triage and defect resolution</dd><dt>Gate</dt><dd>Platform lead signs off</dd></dl></div>
+            <div class="card" style="margin-top:auto"><div class="row"><span>Trigger filter matched</span><span class="ok">label, project, severity</span></div><div class="row"><span>Run created</span><span>R-3214</span></div><div class="row"><span>Context read</span><span>2,184 files · 3 owners</span></div></div>
+          </div></div></div>
+
+        <div class="sc" data-t="02 Agents work" data-slot="run-harness"><div class="cx">
+          <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>R-3214</span><span>/</span><b>Harness</b></span><span class="st">Running</span></div>
+          <div class="main">
+            <div class="lbl">3 sandboxes · permissions scoped to this run</div>
+            <div class="card"><div class="lane"><span>reproduce</span><span class="bar"><i style="--p:1"></i></span><span>done</span></div><div class="lane"><span>fix payments-api</span><span class="bar"><i style="--p:.78"></i></span><span>78%</span></div><div class="lane"><span>tests ledger</span><span class="bar"><i style="--p:.52"></i></span><span>52%</span></div></div>
+            <div class="cols" style="flex:1">
+              <div class="card"><h5><b>Scope</b></h5><dl class="kv"><dt>Repository</dt><dd>read, branch write</dd><dt>Production</dt><dd>no access</dd><dt>Secrets</dt><dd>none mounted</dd><dt>On exit</dt><dd>torn down</dd></dl></div>
+              <div class="card"><h5><b>Activity</b></h5><div class="log"><div><b>reproduced</b> duplicate capture on retry</div><div>wrote failing test <b>capture_is_idempotent</b></div><div>patched <b>CaptureService.retry()</b></div><div>running ledger suite</div><div class="ok">test now green</div></div></div>
+            </div>
+          </div></div></div>
+
+        <div class="sc gate" data-t="03 Human sign-off" data-slot="run-gate"><div class="cx">
+          <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>R-3214</span><span>/</span><b>Gate</b></span><span class="st wait">Waiting for sign-off</span></div>
+          <div class="main">
+            <div class="gatehd">The run has stopped.<br><span class="g">It needs a person.</span></div>
+            <div class="card"><div class="who"><span class="av">PL</span><span><b>Platform lead</b><small>Named approver for payments-api</small></span></div></div>
+            <div class="card"><h5><b>What the approver is shown</b></h5><div class="row"><span>Diff</span><span>3 files · +41 −12</span></div><div class="row"><span>Tests</span><span class="ok">248 passed · 0 failed</span></div><div class="row"><span>Security scan</span><span class="ok">clean</span></div><div class="row"><span>Reproduction</span><span>red before, green after</span></div></div>
+            <div class="acts"><span class="btn co">Approve</span><span class="btn">Send back with a note</span><span class="btn">View evidence</span></div>
+          </div></div></div>
+
+        <div class="sc" data-t="04 Evidence step" data-slot="run-evidence"><div class="cx">
+          <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>R-3214</span><span>/</span><b>Evidence</b></span><span class="st">Verified</span></div>
+          <div class="main">
+            <div class="cols">
+              <div class="card"><h5><b>Reproduction test</b></h5><div class="rg"><span class="t r">red before</span><span class="t gr">green after</span></div><div class="log" style="margin-top:12px"><div>capture_is_idempotent</div><div>failed on main at 9f2c1a</div><div class="ok">passes on the fix branch</div></div></div>
+              <div class="card"><h5><b>Suite</b></h5><div class="bign">248</div><div class="log" style="margin-top:8px"><div>passed · 0 failed · 0 skipped</div></div></div>
+            </div>
+            <div class="card" style="flex:1"><div class="row"><span>Re-scan after fix</span><span class="ok">0 findings</span></div><div class="row"><span>Parity on ledger entries</span><span class="ok">match</span></div><div class="row"><span>Gaps</span><span>none listed</span></div><div class="row"><span>Closed on</span><span>evidence, not a claim</span></div></div>
+          </div></div></div>
+
+        <div class="sc" data-t="05 Artefact set" data-slot="run-artefacts"><div class="cx">
+          <div class="top"><span class="mk" data-logo></span><span class="crumb"><span>R-3214</span><span>/</span><b>Artefacts</b></span><span class="st">Complete</span></div>
+          <div class="main">
+            <div class="card"><div class="row"><span class="tag"><img src="logos/github.svg" alt="" style="filter:invert(1)">Pull request #3172</span><span class="ok">merged</span></div><div class="row"><span>Test report</span><span>248 cases</span></div><div class="row"><span>Scan report</span><span>before and after</span></div><div class="row"><span>Run record</span><span>every action and approval</span></div><div class="row"><span class="tag"><img src="logos/jira.svg" alt="">PAY-482</span><span>updated and closed</span></div></div>
+            <div class="lbl" style="margin-top:6px">Exit paths, declared by the workflow</div>
+            <div class="exits"><div><b>Approved</b>Merged, record filed.</div><div><b>Sent back</b>Returned with its context.</div><div><b>Retries exhausted</b>Stopped and escalated.</div></div>
+          </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Choose your path -->
+<section class="sec light paths" id="paths">
+  <div class="wrap">
+    <div class="sechd"><h2 class="h2 rv">Where do you want to start?</h2></div>
+    <div class="grid3">
+      <a class="pt rv" href="for/developers/index.html"><div class="im"><div class="field"><img src="img/field-steel.jpg" alt="" loading="lazy" style="object-position:80% 60%"></div><span class="tr">D track</span><span class="w">Developers</span></div><div class="tx"><p>Start free, run a workflow, review the pull request it raises.</p><span class="pill out">Open</span></div></a>
+      <a class="pt rv d1" href="for/engineering-leaders/index.html"><div class="im"><div class="field"><img src="img/field-amber.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div><span class="tr">L track</span><span class="w">Engineering leaders</span></div><div class="tx"><p>Set intent, govern outcomes, see what the work cost and produced.</p><span class="pill out">Open</span></div></a>
+      <a class="pt rv d2" href="for/security-compliance/index.html"><div class="im"><div class="field"><img src="img/field-sea.jpg" alt="" loading="lazy" style="object-position:50% 60%"></div><span class="tr">S track</span><span class="w">Security and compliance</span></div><div class="tx"><p>Review how agent actions are permissioned, approved and recorded.</p><span class="pill out">Open</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Three steps -->
+<section class="sec dark steps" id="start" data-tone="dark">
+  <div class="wrap">
+    <div class="sechd"><h2 class="h2 rv">From a ticket to evidence<br><span class="g">in three steps</span></h2><p class="mut rv d1">The developer path. No setup project required.</p></div>
+    <div class="steps3">
+      <div class="s3 rv"><div class="cx" data-slot="step-connect"><div class="top"><span class="crumb"><b>Connections</b></span></div><div class="main">
+        <div class="cn"><img class="w" src="logos/github.svg" alt="GitHub"><b style="font-weight:400">acme/payments</b><span class="ok">connected</span></div>
+        <div class="cn"><img src="logos/jira.svg" alt="Jira"><b style="font-weight:400">Project PAY</b><span class="ok">connected</span></div>
+        <div class="cn"><img src="logos/figma.svg" alt="Figma"><b style="font-weight:400">Checkout redesign</b><span>optional</span></div>
+        <div class="cn"><b style="font-weight:400">payments-core</b><span>owner: team payments</span></div></div></div>
+        <div class="n">Step 1</div><h3 class="h3">Connect</h3><p>Link your repository and tracker. Register one service so work resolves to an owner.</p></div>
+      <div class="s3 rv d1"><div class="cx" data-slot="step-run"><div class="top"><span class="crumb"><b>R-3214</b></span><span class="st">Running</span></div><div class="main">
+        <div class="lane" style="grid-template-columns:90px 1fr 40px"><span>plan</span><span class="bar"><i style="--p:1"></i></span><span>done</span></div>
+        <div class="lane" style="grid-template-columns:90px 1fr 40px"><span>build</span><span class="bar"><i style="--p:.7"></i></span><span>70%</span></div>
+        <div class="lane" style="grid-template-columns:90px 1fr 40px"><span>test</span><span class="bar"><i style="--p:.35"></i></span><span>35%</span></div>
+        <div class="log" style="margin-top:14px"><div>trigger <b>PAY-482</b></div><div>sandbox <b>r-3214-01</b> created</div><div>permissions scoped to branch</div></div></div></div>
+        <div class="n">Step 2</div><h3 class="h3">Run</h3><p>Trigger a workflow on a ticket. It runs in its own sandbox with scoped permissions.</p></div>
+      <div class="s3 rv d2"><div class="cx" data-slot="step-review" style="box-shadow:inset 0 0 0 1px rgba(255,71,58,.5)"><div class="top"><span class="crumb"><b>Pull request #3172</b></span><span class="st wait">Your sign-off</span></div><div class="main">
+        <div class="row"><span>Tests</span><span class="ok">248 passed</span></div><div class="row"><span>Scan</span><span class="ok">clean</span></div><div class="row"><span>Run record</span><span>attached</span></div>
+        <div style="display:flex;gap:8px;margin-top:18px"><span class="btn co">Approve</span><span class="btn">Send back</span></div></div></div>
+        <div class="n">Step 3</div><h3 class="h3">Review</h3><p>Read the pull request, the tests and the run record. Approve at the gate.</p></div>
+    </div>
+    <div class="after rv"><a class="pill lg" href="https://console.revolte.ai/auth/signup">Start Free</a><a class="pill lg out" href="workflows/index.html">Browse the workflow library</a></div>
+  </div>
+</section>
+
+<!-- 9. Trust -->
+<section class="sec light trust" id="trust">
+  <div class="wrap">
+    <h2 class="h2 hd rv" style="font-size:clamp(38px,4.6vw,68px)">Built to be reviewed. <span class="g">The questions security and compliance ask have answers on the platform.</span></h2>
+    <div class="rows">
+      <a class="trow rv" href="platform/governance/index.html"><h3 class="h3">Governance</h3><p>Named approvers, scoped permissions and an audit record.</p><span class="o">Open</span></a>
+      <a class="trow rv" href="trust-center/index.html"><h3 class="h3">Trust Center</h3><p>Policies, data handling and the integration registry.</p><span class="o">Open</span></a>
+      <a class="trow rv" href="for/security-compliance/index.html"><h3 class="h3">For security teams</h3><p>What to review before you approve a rollout.</p><span class="o">Open</span></a>
+      <a class="trow rv" href="enterprise/index.html"><h3 class="h3">Enterprise</h3><p>Deployment options and a rollout path.</p><span class="o">Open</span></a>
+    </div>
+    <div class="badges">
+      <div class="bd rv"><div class="ic"><img src="logos/aicpa.svg" alt="AICPA SOC"></div><div><b>SOC 2 Type 2</b><p>Independently audited controls.</p></div></div>
+      <div class="bd rv d1"><div class="ic"><img src="logos/gdpr-1.svg" alt="GDPR"></div><div><b>GDPR</b><p>Data handling published in the Trust Center.</p></div></div>
+      <div class="bd rv d2"><div class="ic"><img class="sm" src="logos/security-batch.svg" alt="" style="height:34px"></div><div><b>Zero code retention</b><p>Your code is read to do the work, then not kept.</p></div></div>
+      <div class="bd rv d3"><div class="ic"><img class="sm" src="logos/aws-runon.svg" alt="AWS"><img class="sm" src="logos/gcloud.svg" alt="Google Cloud"></div><div><b>Bring your own cloud</b><p>Run agents in your cloud, close to your code.</p></div></div>
+    </div>
+    <div class="awards rv"><span><b>TiE50</b> Global Finalist 2026</span><span><img src="logos/producthunt.svg" alt="Product Hunt"><b>#4</b> Product of the Day</span></div>
+  </div>
+</section>
+
+<!-- Customers -->
+<section class="sec panel cust" id="customers">
+  <div class="wrap grid">
+    <div><div class="big8 rv">8<small>x</small></div><p class="lead cap rv d1">Up to 8x faster release cycles, for the engineering teams that run on Revolte.</p></div>
+    <div class="wall rv d1">
+      <div><img src="logos/fiserv.svg" alt="Fiserv"></div><div><img src="logos/kaseya.svg" alt="Kaseya" style="max-height:36px"></div><div><img src="logos/DCB.svg" alt="DCB Bank" style="filter:grayscale(1) contrast(1.2);opacity:.9;max-height:16px"></div><div><img src="logos/mohawk.svg" alt="Mohawk"></div>
+      <div><img src="logos/lucid.svg" alt="Lucid"></div><div><img src="logos/indium-1.svg" alt="Indium"></div><div><img src="logos/hedge-legal-1.svg" alt="Hedge Legal"></div><div><img src="logos/carbon-one.svg" alt="Carbon One"></div>
+      <div><img src="logos/PAMS-logo.svg" alt="PAMS"></div><div><span class="txt">Fieldpro</span></div><div><img src="logos/swimlab-2.svg" alt="Swimlab"></div><div><img src="logos/hr-opal.svg" alt="HR Opal"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Point of view -->
+<section class="sec dark pov" id="pov" data-tone="dark">
+  <div class="wrap">
+    <div class="sechd"><h2 class="h2 rv">Why we build it this way</h2><p class="mut rv d1">Each golden workflow is a set of decisions. We write down why.</p></div>
+    <div class="grid3">
+      <a class="pv rv" href="blog/why-every-workflow-gets-its-own-sandbox/index.html"><span class="k">Security and compliance</span><div><h3 class="h3">Why every workflow gets its own sandbox</h3><p>Shared environments are where agent mistakes become incidents. Why we provision per run, and tear down on every exit path.</p></div></a>
+      <a class="pv rv d1" href="blog/why-the-reproduction-gate-cannot-be-configured-away/index.html"><span class="k">Developer</span><div><h3 class="h3">Why the reproduction gate cannot be configured away</h3><p>A fix to a defect nobody has reproduced is a guess. Why triage puts the gate on the bug, not on the fix.</p></div></a>
+      <a class="pv rv d2" href="blog/why-a-test-that-passes-twice-is-discarded/index.html"><span class="k">QE lead</span><div><h3 class="h3">Why a test that passes before and after is discarded</h3><p>A test that never failed proves nothing. The directional-assertion rule behind regression automation.</p></div></a>
+    </div>
+    <div class="after rv"><a class="pill out" href="blog/category/why-we-build-it-this-way/index.html">Read the flagship series</a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec light faq" id="faq">
+  <div class="wrap grid">
+    <h2 class="h2 rv">Frequently asked questions</h2>
+    <div class="rv d1">
+      <details open><summary>What is an AI SDLC platform?</summary><p>A platform that carries work across the software development lifecycle with AI agents, inside workflows that declare a trigger, a gate and an exit path, while humans define intent and govern outcomes.</p></details>
+      <details><summary>How is Revolte different from an AI coding assistant?</summary><p>An assistant helps one developer write code. Revolte executes whole workflows across the lifecycle, with gates, evidence and an audit record. <a class="link" href="compare/ai-coding-assistants-vs-ai-sdlc-platform/index.html">See the comparison</a></p></details>
+      <details><summary>Who approves the work?</summary><p>Named human roles at declared gates. Each workflow states who signs and what they are shown.</p></details>
+      <details><summary>How many workflows are there?</summary><p>The catalogue has 33 workflows in 8 groups. Each belongs to one primary use case, and a few are cross-linked to a second.</p></details>
+      <details><summary>What does a run produce?</summary><p>An artefact set declared by the workflow, plus a record of every action, approval and exit.</p></details>
+      <details><summary>Can I try it before talking to anyone?</summary><p>Yes. Start Free, connect one repository and run a workflow.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta" id="cta" data-tone="dark">
+  <div class="field drift grain"><img src="img/field-amber.jpg" alt="" loading="lazy"></div>
+  <div class="shade"></div>
+  <h2 class="h2 rv">Bring AI execution to your engineering team</h2>
+  <div class="rv d1" data-chat="bare"></div>
+  <p class="demo rv d2">Or <a href="https://revolte.ai/contact">book a demo</a> for your team</p>
+</section>
+</main>
+
+<div data-foot></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

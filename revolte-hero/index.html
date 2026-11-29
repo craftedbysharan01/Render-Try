@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revolte Hero Directions</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{--bg:#F2F0EB;--ink:#111110;--mid:#5E5C57;--dim:#9A978F;--line:rgba(17,17,16,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0F0E;--ink:#F2F0EB;--mid:#A9A69F;--dim:#6E6C66;--line:rgba(242,240,235,.1)}}
+:root[data-theme="dark"]{--bg:#0F0F0E;--ink:#F2F0EB;--mid:#A9A69F;--dim:#6E6C66;--line:rgba(242,240,235,.1)}
+body{background:var(--bg);color:var(--ink);font-family:"Geist",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:56px 40px 96px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+header .logo svg{height:22px;width:auto;display:block;margin-bottom:28px}
+h1{font:400 clamp(34px,4.4vw,56px)/1 "Geist";letter-spacing:-.045em;margin:0}
+h1 span{color:var(--dim)}
+header p{max-width:360px;margin:0;color:var(--mid);font-size:14.5px;line-height:1.55}
+.dir{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px;padding:48px 0;border-bottom:1px solid var(--line);align-items:center}
+.shot{display:block;position:relative;aspect-ratio:1440/900;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(0,0,0,.4);transition:transform .7s var(--ease)}
+.shot:hover{transform:translateY(-3px)}
+.shot iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.num{font:500 12px/1 "Geist Mono",monospace;color:var(--dim);letter-spacing:.06em}
+.dir h2{font:400 32px/1.05 "Geist";letter-spacing:-.035em;margin:12px 0 16px}
+.dir p{color:var(--mid);font-size:15px;line-height:1.55;margin:0 0 14px}
+.dir dl{margin:20px 0 22px;display:grid;grid-template-columns:96px 1fr;gap:8px 12px;font-size:13px}
+.dir dt{font:400 12px/1.5 "Geist Mono",monospace;color:var(--dim)}
+.dir dd{margin:0;color:var(--ink)}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:3px}
+.board{padding-top:56px}
+.board h3{font:400 24px/1.1 "Geist";letter-spacing:-.03em;margin:0 0 8px}
+.board > p{color:var(--mid);font-size:14.5px;margin:0 0 28px;max-width:640px;line-height:1.55}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.groups div{background:var(--bg);padding:22px 22px 24px}
+.groups b{display:block;font-weight:500;font-size:15px;margin-bottom:6px;letter-spacing:-.01em}
+.groups span{display:block;color:var(--mid);font-size:13.5px;line-height:1.5}
+.groups i{display:block;font:normal 400 11.5px/1 "Geist Mono",monospace;color:var(--dim);margin-top:12px}
+@media (max-width:900px){
+  .wrap{padding:32px 16px 64px}
+  header{flex-direction:column;align-items:flex-start}
+  .dir{grid-template-columns:1fr;gap:24px;padding:36px 0}
+  .groups{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><a class="logo" href="#" id="logo"></a><h1>Homepages.<br><span>Chat first.</span></h1></div>
+    <p>Eight homepages, newest first. In each one, the centred chat box is the hero and the way in. Open one and scroll the whole page. The strip on the right edge moves between them. The 3D pages load a moment after the others.</p>
+  </header>
+
+  <section class="dir">
+    <a class="shot" href="G-bench.html"><iframe src="G-bench.html" loading="lazy" title="Bench preview" tabindex="-1"></iframe></a>
+    <div>
+      <div class="num">G · New, light studio 3D</div>
+      <h2>Bench</h2>
+      <p>Real-time 3D under studio light. Matte blocks of work move along a rail: intake, the Revolte Harness, a scanner, a gate that holds each one until sign-off, then a finished stack. In the run section the camera glides from station to station as you scroll. The boldest of the three, and the closest to a factory picture.</p>
+      <dl><dt>Look</dt><dd>Off-white, graphite, one coral lamp, live three.js</dd></dl>
+      <a class="open" href="G-bench.html">Open the full page ↗</a>
+    </div>
+  </section>
+
+  <section class="dir">
+    <a class="shot" href="H-atrium.html"><iframe src="H-atrium.html" loading="lazy" title="Atrium preview" tabindex="-1"></iframe></a>
+    <div>
+      <div class="num">H · New, dark cinematic 3D</div>
+      <h2>Atrium</h2>
+      <p>The page is one continuous camera move down a dark corridor. Each chamber is a stage of a run: plan, build and test in parallel lanes, checks, then a coral gate that waits for your sign-off. Approve and the doors open, the corridor floods with light, and the rest of the page stays light.</p>
+      <dl><dt>Look</dt><dd>Charcoal plaster, thin light lines, coral gate, live three.js</dd></dl>
+      <a class="open" href="H-atrium.html">Open the full page ↗</a>
+    </div>
+  </section>
+
+  <section class="dir">
+    <a class="shot" href="I-strata.html"><iframe src="I-strata.html" loading="lazy" title="Strata preview" tabindex="-1"></iframe></a>
+    <div>
+      <div class="num">I · New, editorial 3D</div>
+      <h2>Strata</h2>
+      <p>A Swiss print layout on warm grey paper with oversized type. A live 3D stack of seven stone plates sits under the chat, one plate per step from intent to evidence, sign-off in coral. In the run section each plate lifts out of the stack as you scroll.</p>
+      <dl><dt>Look</dt><dd>Warm grey, ink, bone stone, coral, Geist and Geist Mono</dd></dl>
+      <a class="open" href="I-strata.html">Open the full page ↗</a>
+    </div>
+  </section>
+
+  <section class="dir">
+    <a class="shot" href="https://claude.ai/artifact/6frWjAgmaKrsnsPnZ7J8Fh" target="_blank" rel="noopener"><img src="img/e-basalt-shot.jpg" alt="Basalt hero" style="width:100%;height:100%;object-fit:cover;display:block"></a>
+    <div>
+      <div class="num">E · Basalt, separate page</div>
+      <h2>Basalt</h2>
+      <p>The river photo is gone. The hero is now a live 3D scene: a stream of work flows under the chat and narrows through five thin frames, Plan, Build, Test, Scan and a coral You sign off gate, where it slows and waits. Two rendered loops of the gates return in the enterprise section and the final call to action. It lives as its own page.</p>
+      <dl><dt>Look</dt><dd>Black, particles, thin frames, one coral gate</dd></dl>
+      <a class="open" href="https://claude.ai/artifact/6frWjAgmaKrsnsPnZ7J8Fh" target="_blank" rel="noopener">Open Basalt ↗</a>
+    </div>
+  </section>
+
+  <section class="dir">
+    <a class="shot" href="A-signal.html"><iframe src="A-signal.html" loading="lazy" title="Signal preview" tabindex="-1"></iframe></a>
+    <div>
+      <div class="num">A · Signal, full site</div>
+      <h2>Signal</h2>
+      <p>Iteration 2. Lighter headline, no description, a sharper chat box with a single coral send button. Anatomy of a run is now a live run moving across five stages and waiting at the gate. The platform is one system drawing driven by a list of Revolte's own icons. Use cases are compact, 8x compares release cycles, and every customer, tool and certification uses its real logo.</p>
+      <dl><dt>Look</dt><dd>Black, off-white, coral</dd></dl>
+      <a class="open" href="A-signal.html">Open the full page ↗</a>
+    </div>
+  </section>
+
+  <section class="dir">
+    <a class="shot" href="B-plain.html"><iframe src="B-plain.html" loading="lazy" title="Plain preview" tabindex="-1"></iframe></a>
+    <div>
+      <div class="num">B · Enterprise plain, updated</div>
+      <h2>Plain</h2>
+      <p>The wonderful.ai register with soft pastel washes. Four small product cards sit around the chat. How it works is a pinned black section where the sentence lights up as you scroll. The SDLC is drawn as a connected workflow into a sign-off gate, the run is one live record, 8x is a quarter of releases, and enterprise uses the Salt layout.</p>
+      <dl><dt>Look</dt><dd>White, black, pastel washes, Geist</dd></dl>
+      <a class="open" href="B-plain.html">Open the full page ↗</a>
+    </div>
+  </section>
+
+  <section class="dir">
+    <a class="shot" href="C-daylight.html"><iframe src="C-daylight.html" loading="lazy" title="Daylight preview" tabindex="-1"></iframe></a>
+    <div>
+      <div class="num">C · Daylight, updated</div>
+      <h2>Daylight</h2>
+      <p>Pale dunes under a soft haze behind a clean chat, with a full-width nav and real customer logos. Then dark sections with slowly rotating wireframe drawings, and back to the dunes for the final call to action.</p>
+      <dl><dt>Look</dt><dd>Pale sand, then black</dd></dl>
+      <a class="open" href="C-daylight.html">Open the full page ↗</a>
+    </div>
+  </section>
+
+  <section class="dir">
+    <a class="shot" href="D-run.html"><iframe src="D-run.html" loading="lazy" title="Run preview" tabindex="-1"></iframe></a>
+    <div>
+      <div class="num">D · The page is a run</div>
+      <h2>Run</h2>
+      <p>The wild one. The hero prompt sends itself, and scrolling down the homepage unfolds as that run: plan, context, build, test, secure, review, deliver. A sticky progress bar follows you. It ends at "waiting for your sign-off" with the chat again.</p>
+      <dl><dt>Look</dt><dd>Black, column grid, Geist Mono</dd></dl>
+      <a class="open" href="D-run.html">Open the full page ↗</a>
+    </div>
+  </section>
+
+</div>
+<script src="shared.js"></script>
+<script>
+document.getElementById('logo').innerHTML = LOGO;
+mount();
+function fit() { document.querySelectorAll('.shot').forEach(s => { s.querySelector('iframe').style.transform = `scale(${s.clientWidth / 1440})`; }); }
+fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>

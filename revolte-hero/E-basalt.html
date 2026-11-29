@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revolte · E Basalt</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{--bg:#0A0A0A;--bg2:#101010;--ink:#EEEDEA;--mid:#A3A19B;--dim:#6B6A66;--faint:#3A3936;--line:rgba(238,237,234,.08);--line2:rgba(238,237,234,.14);--coral:#FF473A;--max:1240px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Geist",sans-serif}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 48px;position:relative}
+.mono{font-family:"Geist Mono",monospace}
+.logo svg{display:block;height:21px;width:auto}
+
+/* Nav */
+.topnav{position:absolute;z-index:6;left:0;right:0;top:0}
+.topnav .in{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:40px;height:76px;padding:0 40px}
+.links{display:flex;gap:28px;font-size:14px}
+.links a{opacity:.72;transition:opacity .4s var(--ease)}
+.links a:hover{opacity:1}
+.navr{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14px}
+.navr .si{opacity:.72}
+.btn2{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:4px;font:500 13.5px/1 "Geist";white-space:nowrap;transition:background .4s var(--ease),transform .5s var(--ease)}
+.btn2:active{transform:scale(.97)}
+.btn2.ghost{box-shadow:inset 0 0 0 1px rgba(238,237,234,.22);background:rgba(10,10,10,.25)}
+.btn2.solid{background:var(--ink);color:#0A0A0A}
+.burger{display:none;margin-left:auto;width:40px;height:40px;border:0;background:none;position:relative;color:var(--ink)}
+.burger i{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor}
+.burger i:first-child{top:16px}.burger i:last-child{top:23px}
+.floatnav{position:fixed;z-index:20;top:14px;left:50%;transform:translate(-50%,-150%);opacity:0;transition:transform .7s var(--ease),opacity .5s var(--ease);display:flex;align-items:center;gap:24px;padding:6px 6px 6px 18px;border-radius:6px;background:rgba(16,16,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line2),0 20px 40px -20px #000}
+.floatnav.on{transform:translate(-50%,0);opacity:1}
+.floatnav .logo svg{height:17px}
+.floatnav .links{gap:20px;font-size:13px}
+
+/* Hero */
+.hero{position:relative;height:100dvh;min-height:760px;overflow:hidden;background:#0B0B0B}
+.photo{position:absolute;inset:0}
+.photo{transform-origin:50% 50%;animation:kb 40s var(--ease) infinite alternate}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes kb{to{transform:scale(1.06)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.72) 0%,rgba(8,8,8,.28) 26%,rgba(8,8,8,.18) 55%,rgba(8,8,8,.55) 88%,rgba(8,8,8,.86) 100%)}
+.flowsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flowsvg .trail{fill:none;stroke:rgba(255,255,255,.0);stroke-width:2}
+.flowsvg .glow{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;opacity:.9}
+.flowsvg .glow2{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;opacity:.12}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;opacity:.38;transition:opacity .6s var(--ease)}
+.pin i{width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px rgba(238,237,234,.12);flex:none}
+.pin span{font:400 10.5px/1 "Geist Mono";letter-spacing:.06em;color:var(--ink);background:rgba(10,10,10,.62);padding:5px 7px;border-radius:3px;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line2)}
+.pin.on{opacity:1}
+.pin.me i{background:var(--coral);box-shadow:0 0 0 4px rgba(255,71,58,.2)}
+.pin.r span{order:-1}
+
+.stage{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;padding:150px 24px 0;text-align:center}
+.eyebrow{font:400 11px/1 "Geist Mono";letter-spacing:.16em;text-transform:uppercase;color:rgba(238,237,234,.7);margin-bottom:24px}
+h1{font:300 clamp(42px,5.4vw,78px)/1 "Geist";letter-spacing:-.045em;margin:0 0 42px}
+h1 span{display:block}
+h1 .g{color:rgba(238,237,234,.52)}
+
+.chat{width:100%;max-width:820px;border-radius:6px;background:#121211;box-shadow:inset 0 0 0 1px rgba(238,237,234,.16),0 50px 120px -30px rgba(0,0,0,.9);text-align:left;position:relative}
+.chat .core{padding:22px 22px 14px;position:relative}
+.chat textarea{display:block;width:100%;min-height:92px;resize:none;border:0;outline:0;background:transparent;color:var(--ink);font:400 18.5px/1.5 "Host Grotesk",sans-serif;padding:0}
+.chat .ph{position:absolute;left:22px;right:22px;top:22px;font:400 18.5px/1.5 "Host Grotesk";color:#75736D;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat .ph .caret{display:inline-block;width:1.5px;height:1.05em;vertical-align:-3px;margin-left:1px;background:var(--ink);animation:blink 1.1s steps(1) infinite}
+.chat textarea:focus+.ph,.chat textarea:not(:placeholder-shown)+.ph{display:none}
+.chat .bar{display:flex;align-items:center;gap:8px;margin-top:12px;font:500 12.5px/1 "Host Grotesk"}
+.chat .ib{width:34px;height:34px;border-radius:4px;border:0;background:rgba(238,237,234,.06);color:#C6C4BE;display:grid;place-items:center}
+.chat .ib svg{width:15px;height:15px}
+.chat .chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:4px;background:rgba(238,237,234,.06);color:#C6C4BE;white-space:nowrap}
+.chat .chip svg{width:13px;height:13px}
+.chat .chip .car{opacity:.5}
+.chat .send{margin-left:auto;width:42px;height:42px;border-radius:4px;border:0;display:grid;place-items:center;background:var(--coral);color:#fff;transition:transform .5s var(--ease),background .4s}
+.chat .send:hover{background:#FF5C50}
+.chat .send:active{transform:scale(.96)}
+.chat .send svg{width:16px;height:16px;transition:transform .6s var(--ease)}
+.chat .send:hover svg{transform:translateY(-2px)}
+.tpl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;max-width:920px}
+.tpl button{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border-radius:4px;border:0;background:rgba(14,14,14,.62);box-shadow:inset 0 0 0 1px rgba(238,237,234,.14);color:#C9C7C1;font:400 13px/1 "Host Grotesk";backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .4s var(--ease),color .4s}
+.tpl button:hover{background:rgba(30,30,30,.8);color:var(--ink)}
+.tpl button svg{width:13px;height:13px}
+.tpl .dot{width:5px;height:5px;border-radius:50%;background:#8E8B84}
+
+.hbar{position:absolute;z-index:3;left:0;right:0;bottom:0;border-top:1px solid rgba(238,237,234,.1)}
+.hbar .in{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 40px}
+.cust{display:flex;align-items:center;gap:36px}
+.cust img{display:block;width:auto;filter:brightness(0) invert(1);opacity:.66;transition:opacity .4s}
+.cust img.raw{filter:none}
+.cust img:hover{opacity:1}
+.badges{display:flex;align-items:center;gap:22px;font:400 11.5px/1 "Geist Mono";color:var(--mid);letter-spacing:.02em}
+.badges span{display:inline-flex;align-items:center;gap:9px}
+.badges img{width:26px;height:26px;border-radius:50%}
+
+/* Sections */
+section.s{padding:150px 0;position:relative}
+.kick{font:400 11px/1 "Geist Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:30px;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:22px;height:1px;background:var(--dim)}
+h2{font:300 clamp(34px,4vw,58px)/1.02 "Geist";letter-spacing:-.045em;margin:0;max-width:900px}
+h2 .g{color:var(--dim)}
+.lead{font:400 17px/1.6 "Geist";color:var(--mid);max-width:480px;margin:26px 0 0}
+
+/* Operating model */
+.model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:start}
+.rows3{border-top:1px solid var(--line2)}
+.rows3 > div{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.rows3 .n{font:400 11px/1.7 "Geist Mono";color:var(--dim)}
+.rows3 h3{margin:0 0 8px;font:400 21px/1.2 "Geist";letter-spacing:-.02em}
+.rows3 p{margin:0;color:var(--mid);font-size:15px;line-height:1.55}
+.band{margin-top:110px;height:clamp(280px,34vw,440px);border-radius:4px;position:relative;overflow:hidden;background:#111 url(img/dark-river.png) no-repeat;background-size:230%;background-position:58% 70%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.55),rgba(10,10,10,.05) 40%,rgba(10,10,10,.05) 70%,rgba(10,10,10,.5))}
+.band .cap{position:absolute;z-index:2;font:400 11px/1 "Geist Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:10px}
+.band .cap i{width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.band .c1{left:28px;top:28px}.band .c2{left:42%;bottom:30px}.band .c3{right:28px;top:28px}
+.band .c3 i{background:var(--coral)}
+
+/* Run card: product UI */
+.runhead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.app{margin-top:72px;border-radius:8px;background:#0F0F0F;box-shadow:inset 0 0 0 1px var(--line2),0 60px 120px -50px #000;overflow:hidden}
+.app .chrome{display:flex;align-items:center;gap:14px;height:46px;padding:0 18px;border-bottom:1px solid var(--line);font:400 12.5px/1 "Host Grotesk";color:var(--mid)}
+.app .chrome .dots{display:flex;gap:6px}.app .chrome .dots i{width:9px;height:9px;border-radius:50%;background:#2A2927}
+.app .chrome .crumb b{color:var(--ink);font-weight:500}
+.app .chrome .crumb span{opacity:.45;margin:0 8px}
+.app .chrome .st{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:400 11.5px/1 "Geist Mono";color:var(--mid)}
+.app .chrome .st i{width:6px;height:6px;border-radius:50%;background:#E9B949}
+.app .chrome .st.ok i{background:#4FBF7F}
+.app .body{display:grid;grid-template-columns:300px minmax(0,1fr)}
+.tl{border-right:1px solid var(--line);padding:20px 0}
+.tl .h{padding:0 22px 14px;font:400 10.5px/1 "Geist Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.stg{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:13px 22px;position:relative;font:400 14px/1.2 "Host Grotesk";color:var(--dim);transition:color .4s,background .4s}
+.stg .ic{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #3A3936;display:grid;place-items:center;transition:box-shadow .4s,background .4s}
+.stg .ic svg{width:10px;height:10px;opacity:0;transition:opacity .3s}
+.stg .t{font:400 11px/1 "Geist Mono";color:var(--faint)}
+.stg.done{color:var(--mid)}
+.stg.done .ic{background:#EEEDEA;box-shadow:none}.stg.done .ic svg{opacity:1}
+.stg.on{color:var(--ink);background:rgba(238,237,234,.035)}
+.stg.on .ic{box-shadow:inset 0 0 0 1.5px var(--ink);animation:ring 1.2s var(--ease) infinite alternate}
+.stg.gate.on .ic{box-shadow:inset 0 0 0 1.5px var(--coral)}
+@keyframes ring{to{transform:scale(.82)}}
+.stg.on .t{color:var(--mid)}
+.stg::before{content:"";position:absolute;left:31px;top:-6px;height:12px;width:1px;background:#2A2927}
+.stg:first-of-type::before{display:none}
+.pane{position:relative;min-height:440px}
+.pv{position:absolute;inset:0;padding:26px 30px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease);pointer-events:none}
+.pv.on{opacity:1;transform:none;pointer-events:auto}
+.pv .k{font:400 10.5px/1 "Geist Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.pv h4{margin:12px 0 6px;font:400 22px/1.25 "Geist";letter-spacing:-.02em}
+.pv .sub2{color:var(--mid);font-size:14px;margin:0 0 22px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.kv div{background:#121211;padding:16px}
+.kv b{display:block;font:400 22px/1 "Geist";letter-spacing:-.02em;margin-bottom:8px}
+.kv span{font:400 11px/1 "Geist Mono";color:var(--dim)}
+.logl{margin-top:18px;font:400 12px/1.9 "Geist Mono";color:var(--mid)}
+.logl em{font-style:normal;color:var(--ink)}
+.diff{margin-top:18px;border-radius:6px;background:#121211;box-shadow:inset 0 0 0 1px var(--line);font:400 12.5px/1.8 "Geist Mono";padding:12px 16px;color:var(--mid)}
+.diff .a{color:#9FE0B5}.diff .d{color:#FF8A80}
+.gatebox{margin-top:8px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,71,58,.45);background:rgba(255,71,58,.04);padding:18px}
+.gatebox .who{display:flex;align-items:center;gap:12px}
+.gatebox .av{width:34px;height:34px;border-radius:50%;background:#262522;display:grid;place-items:center;font:500 12px/1 "Host Grotesk"}
+.gatebox .who b{display:block;font:500 14px/1.3 "Host Grotesk"}
+.gatebox .who span{font:400 11.5px/1.4 "Geist Mono";color:var(--dim)}
+.gatebox .acts{display:flex;gap:10px;margin-top:18px}
+.gb{height:36px;padding:0 16px;border-radius:4px;display:inline-flex;align-items:center;gap:8px;font:500 13px/1 "Host Grotesk";box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);transition:background .4s,color .4s,transform .3s}
+.gb.ap{background:var(--ink);color:#0A0A0A;box-shadow:none}
+.gb.ap.press{transform:scale(.96)}
+.gb svg{width:13px;height:13px}
+.arts{display:grid;gap:8px;margin-top:6px}
+.arts div{display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;border-radius:6px;background:#121211;box-shadow:inset 0 0 0 1px var(--line);font:400 14px/1 "Host Grotesk"}
+.arts img{width:16px;height:16px;filter:brightness(0) invert(1)}
+.arts span{margin-left:auto;font:400 11px/1 "Geist Mono";color:var(--dim)}
+
+/* Platform tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:72px}
+.tile{position:relative;height:340px;border-radius:6px;overflow:hidden;background:#111;isolation:isolate}
+.tile .ph2{position:absolute;inset:-2px;background:url(img/dark-river.png) no-repeat;background-size:var(--bs,420%);background-position:var(--bp,50% 50%);filter:grayscale(.2) brightness(.62);transition:transform 1.4s var(--ease),filter .8s var(--ease);z-index:-1}
+.tile:hover .ph2{transform:scale(1.06);filter:grayscale(0) brightness(.78)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 30%,rgba(10,10,10,.86));z-index:-1}
+.tile .in{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column}
+.tile img.i{width:24px;height:24px;filter:brightness(0) invert(1)}
+.tile .tg{margin-left:auto;font:400 10.5px/1 "Geist Mono";letter-spacing:.1em;text-transform:uppercase;color:rgba(238,237,234,.6)}
+.tile .top{display:flex;align-items:center}
+.tile h3{margin:auto 0 8px;font:400 23px/1.15 "Geist";letter-spacing:-.025em}
+.tile p{margin:0;font-size:14px;line-height:1.5;color:rgba(238,237,234,.72);max-width:300px}
+.integ{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:14px;padding:22px 26px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line2)}
+.integ .grp{display:flex;align-items:center;gap:18px;font-size:13.5px;color:var(--mid)}
+.integ .lg{display:flex;align-items:center;gap:20px}
+.integ .lg span{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:13.5px}
+.integ .lg img{height:18px;width:auto}
+.integ img.inv{filter:brightness(0) invert(1)}
+
+/* Use cases compact */
+.ucl{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.ucl a{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 18px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2);font:400 15px/1 "Geist";transition:background .4s var(--ease)}
+.ucl a span{font:400 11px/1 "Geist Mono";color:var(--dim)}
+.ucl a:hover{background:rgba(238,237,234,.05)}
+.ucl a i{font-style:normal;color:var(--dim);transition:transform .5s var(--ease)}
+.ucl a:hover i{transform:translateX(3px);color:var(--ink)}
+
+/* 8x: a quarter of releases */
+.qt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:80px;align-items:center}
+.qt .n8{color:var(--ink);font:200 clamp(140px,16vw,240px)/.8 "Geist";letter-spacing:-.07em;margin:0}
+.qt .n8 small{display:block;font:400 11px/1 "Geist Mono";letter-spacing:.14em;color:var(--dim);margin:0 0 22px 6px}
+.qt h3{font:300 28px/1.15 "Geist";letter-spacing:-.03em;margin:30px 0 12px}
+.qt p{color:var(--mid);font-size:15px;line-height:1.6;margin:0;max-width:380px}
+.cal{border-radius:6px;box-shadow:inset 0 0 0 1px var(--line2);padding:28px}
+.cal .row{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center}
+.cal .row+.row{margin-top:26px}
+.cal .lab{font:400 11px/1.5 "Geist Mono";color:var(--dim)}
+.cal .lab b{display:block;font-weight:400;color:var(--ink)}
+.wk{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
+.wk i{aspect-ratio:1;border-radius:2px;background:rgba(238,237,234,.05);position:relative}
+.wk i.rel::after{content:"";position:absolute;inset:22%;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .5s var(--ease)}
+.wk.me i.rel::after{background:var(--ink)}
+.cal.go .wk i.rel::after{transform:scale(1)}
+.wk i.work{background:rgba(238,237,234,.12)}
+.cal .axis{display:grid;grid-template-columns:110px 1fr;gap:20px;margin-top:16px}
+.cal .axis div{display:flex;justify-content:space-between;font:400 10px/1 "Geist Mono";color:var(--faint);border-top:1px solid var(--line);padding-top:10px}
+
+/* Enterprise */
+.ent{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:stretch}
+.ent .pic{border-radius:6px;min-height:560px;background:#111 url(img/dark-river.png) no-repeat;background-size:420%;background-position:2% 18%;position:relative;overflow:hidden}
+.ent .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.1),rgba(10,10,10,.6))}
+.ent .pic .cap{position:absolute;z-index:2;left:24px;bottom:24px;font:400 11px/1.6 "Geist Mono";color:var(--ink);letter-spacing:.06em}
+.erow{display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.erows{margin-top:44px;border-top:1px solid var(--line2)}
+.erow .mk{display:flex;justify-content:center}
+.erow .mk img{height:40px;width:40px;border-radius:50%}
+.erow .mk img.inv{filter:brightness(0) invert(1);width:24px;height:24px;border-radius:0}
+.erow h4{margin:0 0 4px;font:400 19px/1.2 "Geist";letter-spacing:-.015em}
+.erow p{margin:0;color:var(--mid);font-size:14px;line-height:1.5}
+.erow .clouds{display:inline-flex;gap:14px;align-items:center;margin-left:10px;vertical-align:middle}
+.erow .clouds img{height:15px;filter:brightness(0) invert(1);opacity:.8}
+.aw{display:flex;gap:28px;margin-top:26px;font:400 12px/1 "Geist Mono";color:var(--mid);flex-wrap:wrap;align-items:center}
+.aw span{display:inline-flex;align-items:center;gap:10px}
+.aw img{height:20px;filter:brightness(0) invert(1)}
+.aw b{font-weight:400;color:var(--ink)}
+
+/* Final */
+.final{position:relative;padding:180px 0 170px;overflow:hidden;text-align:center}
+.final .bgp{position:absolute;inset:0;background:#0B0B0B url(img/dark-river.png) no-repeat;background-size:cover;background-position:70% 80%;opacity:.55}
+.final .bgp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(10,10,10,.35) 35%,rgba(10,10,10,.5) 75%,var(--bg))}
+.final .wrap{display:flex;flex-direction:column;align-items:center}
+.final h2{margin:0 auto 44px;text-align:center;max-width:1100px}
+
+footer{border-top:1px solid var(--line);padding:68px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+.fgrid h5{font:400 11px "Geist Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 18px;font-weight:400}
+.fgrid a{display:block;font-size:14px;color:var(--mid);margin-bottom:10px}
+.fgrid a:hover{color:var(--ink)}
+.fgrid .tag{color:var(--mid);font-size:14px;line-height:1.5;margin:18px 0 0;max-width:260px}
+.legal{display:flex;justify-content:space-between;align-items:center;margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font:400 11.5px "Geist Mono";color:var(--dim)}
+.legal .bd{display:flex;gap:14px;align-items:center}
+.legal .bd img{width:22px;height:22px;border-radius:50%}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media (max-width:900px){
+  .wrap{padding:0 16px}
+  .topnav .in{padding:0 16px;height:60px}
+  .links,.navr{display:none}
+  .burger{display:block}
+  .floatnav{display:none}
+  .hero{height:auto;min-height:100dvh}
+  .photo img{object-position:20% 50%}
+  .flowsvg,.pins{display:none}
+  .stage{padding:110px 16px 190px;height:auto}
+  .eyebrow{font-size:10px;letter-spacing:.08em}
+  h1{margin-bottom:28px}
+  .chat .core{padding:18px 16px 12px}
+  .chat textarea,.chat .ph{font-size:16.5px}
+  .chat .ph{left:16px;right:16px;top:18px}
+  .chat .hide-m{display:none}
+  .tpl{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100vw;max-width:100vw;padding:0 16px;scrollbar-width:none}
+  .tpl::-webkit-scrollbar{display:none}
+  .tpl button{flex:none}
+  .hbar .in{flex-direction:column;align-items:flex-start;padding:16px;gap:14px}
+  .cust{gap:18px;flex-wrap:wrap}
+  .badges{flex-wrap:wrap;gap:10px 16px}
+  section.s{padding:100px 0}
+  .model{grid-template-columns:1fr;gap:40px}
+  .band{margin-top:64px;background-size:520%}
+  .band .c2{left:28px}
+  .app .body{grid-template-columns:1fr}
+  .tl{border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:10px 6px}
+  .tl .h{display:none}
+  .stg{grid-template-columns:18px auto;padding:10px 12px;white-space:nowrap}
+  .stg .t,.stg::before{display:none}
+  .pane{min-height:470px}
+  .pv{padding:20px 16px}
+  .kv{grid-template-columns:1fr 1fr 1fr}
+  .kv b{font-size:18px}
+  .tiles{grid-template-columns:1fr}
+  .tile{height:260px}
+  .qt{grid-template-columns:1fr;gap:36px}
+  .qt .n8{font-size:44vw}
+  .cal{padding:18px}
+  .cal .row,.cal .axis{grid-template-columns:1fr;gap:10px}
+  .ent{grid-template-columns:1fr;gap:40px}
+  .ent .pic{min-height:280px}
+  .final{padding:120px 0}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid > div:first-child{grid-column:1/-1}
+  .legal{flex-direction:column;gap:12px;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .photo,.stg.on .ic{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topnav"><div class="in">
+  <a class="logo" href="#" aria-label="Revolte home" data-logo></a>
+  <nav class="links"><a href="#platform">Platform</a><a href="#usecases">Solutions</a><a href="#run">Workflows</a><a href="#enterprise">Enterprise</a><a href="#">Pricing</a><a href="#">Docs</a></nav>
+  <div class="navr"><a class="si" href="https://console.revolte.ai/auth/signup">Sign in</a><a class="btn2 ghost" href="https://revolte.ai/contact">Book a demo</a></div>
+  <button class="burger" aria-label="Menu"><i></i><i></i></button>
+</div></header>
+
+<div class="floatnav" id="floatnav">
+  <a class="logo" href="#" aria-label="Revolte home" data-logo></a>
+  <nav class="links"><a href="#platform">Platform</a><a href="#usecases">Solutions</a><a href="#run">Workflows</a><a href="#enterprise">Enterprise</a><a href="#">Pricing</a></nav>
+  <a class="btn2 solid" href="#top">Start free</a>
+</div>
+
+<main>
+<section class="hero" id="top">
+  <div class="photo"><img src="img/dark-river.png" alt="" id="heroimg"><div class="shade"></div><svg class="flowsvg" id="flowsvg" aria-hidden="true"></svg><div class="pins" id="pins" aria-hidden="true"></div></div>
+  <div class="stage">
+    <div class="eyebrow rise d1">The AI SDLC Platform for engineering teams</div>
+    <h1 class="rise d2"><span>Your always-on</span><span class="g">Software Factory.</span></h1>
+    <div class="rise d3" style="width:100%;display:flex;flex-direction:column;align-items:center"><div data-chat="hero"></div></div>
+  </div>
+  <div class="hbar rise d4"><div class="in">
+    <div class="cust"><img src="logos/fiserv.svg" alt="Fiserv" style="height:17px"><img src="logos/kaseya.svg" alt="Kaseya" style="height:22px"><img class="raw" src="logos/dcb-white.png" alt="DCB Bank" style="height:14px;opacity:.7"><img src="logos/mohawk.svg" alt="Mohawk" style="height:20px"><img src="logos/lucid.svg" alt="Lucid" style="height:20px"></div>
+    <div class="badges"><span><img src="logos/aicpa.svg" alt="">SOC 2 Type 2</span><span><img src="logos/gdpr-1.svg" alt="">GDPR</span><span>Zero code retention</span><span>BYOC</span></div>
+  </div></div>
+</section>
+
+<!-- Operating model -->
+<section class="s">
+  <div class="wrap">
+    <div class="model">
+      <div>
+        <div class="kick rv">How Revolte works</div>
+        <h2 class="rv d1">One intent. <span class="g">Many branches. One sign-off.</span></h2>
+        <p class="lead rv d2">Revolte runs the SDLC as AI workflows on long-running agents. Work splits across parallel agents and comes back together at the gate you declare.</p>
+      </div>
+      <div class="rows3">
+        <div class="rv"><span class="n">01</span><div><h3>Humans define intent</h3><p>The goal, the constraints, the standards that apply and the role that signs off.</p></div></div>
+        <div class="rv d1"><span class="n">02</span><div><h3>Revolte executes</h3><p>Agents read, plan, build, test and scan in a sandbox scoped to the run, around the clock.</p></div></div>
+        <div class="rv d2"><span class="n">03</span><div><h3>Evidence closes the work</h3><p>A re-scan, a red-before and green-after test, a parity check. Not a claim in a ticket.</p></div></div>
+      </div>
+    </div>
+    <div class="band rv" role="img" aria-label="A braided river splitting and rejoining">
+      <span class="cap c1"><i></i>Intent</span>
+      <span class="cap c2"><i></i>Parallel agents</span>
+      <span class="cap c3"><i></i>Signed off</span>
+    </div>
+  </div>
+</section>
+
+<!-- Run -->
+<section class="s" id="run" style="padding-top:40px">
+  <div class="wrap">
+    <div class="runhead">
+      <div><div class="kick rv">Anatomy of a run</div><h2 class="rv d1">Every run has a trigger, a gate and an exit. <span class="g">Nothing ships on a guess.</span></h2></div>
+    </div>
+    <div class="app rv d2" id="app">
+      <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="crumb">acme<span>/</span>payments<span>/</span>Runs<span>/</span><b>R-3214</b></span><span class="st" id="appst"><i></i><span>Running</span></span></div>
+      <div class="body">
+        <div class="tl" id="tl">
+          <div class="h">Triage and defect resolution</div>
+        </div>
+        <div class="pane" id="pane">
+          <div class="pv"><span class="k">01 · Trigger</span><h4>PAY-482 · Retry idempotency on card capture</h4><p class="sub2">Picked up from Jira at 02:14. Scope resolved to 3 services owned by payments-core.</p>
+            <div class="kv"><div><b>3</b><span>services</span></div><div><b>14</b><span>files in scope</span></div><div><b>P1</b><span>priority</span></div></div>
+            <div class="logl"><em>›</em> read ticket and linked incident INC-2291<br><em>›</em> resolved owners from Context Studio<br><em>›</em> declared gate: Platform lead</div></div>
+          <div class="pv"><span class="k">02 · Agents work · Harness sandbox hx-7f2a</span><h4>Three agents, one sandbox</h4><p class="sub2">Scoped permissions. Torn down on every exit path.</p>
+            <div class="kv"><div><b>9</b><span>plan steps</span></div><div><b>+18 −4</b><span>lines changed</span></div><div><b>41s</b><span>test run</span></div></div>
+            <div class="diff">payments-api/src/capture.ts<br><span class="d">- const res = await gateway.capture(intent.id)</span><br><span class="a">+ const res = await retry(() => gateway.capture(intent.id, {</span><br><span class="a">+   idempotencyKey: intent.captureKey }), { attempts: 3 })</span></div></div>
+          <div class="pv"><span class="k">03 · Gate</span><h4>Waiting for your sign-off</h4><p class="sub2">Nothing merges or ships until a named approver signs.</p>
+            <div class="gatebox"><div class="who"><span class="av">PL</span><div><b>Platform lead</b><span>required approver · payments-core</span></div></div>
+              <div class="acts"><span class="gb ap" id="apbtn"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Approve</span><span class="gb">Request changes</span></div></div>
+            <div class="arts" style="margin-top:14px"><div><img src="logos/github.svg" alt="">PR #3172 · retry idempotency on capture<span>+18 −4</span></div><div><img src="logos/github.svg" alt="">Checks<span>248 passed · scan clean</span></div></div></div>
+          <div class="pv"><span class="k">04 · Evidence</span><h4>Proven, not claimed</h4><p class="sub2">The new test fails on main and passes on the branch.</p>
+            <div class="kv"><div><b style="color:#FF8A80">fail</b><span>on main</span></div><div><b style="color:#9FE0B5">pass</b><span>on branch</span></div><div><b>0</b><span>critical findings</span></div></div>
+            <div class="logl"><em>›</em> 248 passed, 0 failed · coverage 87.2%<br><em>›</em> semgrep and dependency re-scan clean<br><em>›</em> parity check on capture flow passed</div></div>
+          <div class="pv"><span class="k">05 · Artefact set</span><h4>Recorded on every exit</h4><p class="sub2">Everything the run produced, kept together.</p>
+            <div class="arts"><div><img src="logos/github.svg" alt="">Pull request #3172<span>merged</span></div><div><img src="logos/github.svg" alt="">Test report<span>248 passed</span></div><div><img src="logos/security-batch.svg" alt="">Run record<span>signed by Platform lead</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Platform -->
+<section class="s" id="platform">
+  <div class="wrap">
+    <div class="kick rv">Platform</div>
+    <h2 class="rv d1">One platform behind every workflow. <span class="g">Built so engineers stay in control.</span></h2>
+    <div class="tiles">
+      <div class="tile rv" style="--bp:6% 10%;--bs:380%"><div class="ph2"></div><div class="in"><div class="top"><img class="i" src="logos/rv-agentic-workflow.svg" alt=""><span class="tg">Compose</span></div><h3>Workflows and agents</h3><p>Workflow Studio and Saved Agents. Compose, fork and run, node by node.</p></div></div>
+      <div class="tile rv d1" style="--bp:30% 46%;--bs:420%"><div class="ph2"></div><div class="in"><div class="top"><img class="i" src="logos/rv-context.svg" alt=""><span class="tg">Understand</span></div><h3>Context Studio</h3><p>Your codebase, standards and owners as a graph every run reads first.</p></div></div>
+      <div class="tile rv d2" style="--bp:52% 72%;--bs:440%"><div class="ph2"></div><div class="in"><div class="top"><img class="i" src="logos/rv-harness.svg" alt=""><span class="tg">Execute</span></div><h3>Revolte Harness</h3><p>A sandbox per run with scoped permissions, in the cloud or locally.</p></div></div>
+      <div class="tile rv" style="--bp:72% 76%;--bs:420%"><div class="ph2"></div><div class="in"><div class="top"><img class="i" src="logos/rv-idp.svg" alt=""><span class="tg">Surface</span></div><h3>IDP and Platform</h3><p>A portal for golden paths: browse workflows, run them, read the evidence.</p></div></div>
+      <div class="tile rv d1" style="--bp:92% 88%;--bs:400%"><div class="ph2"></div><div class="in"><div class="top"><img class="i" src="logos/rv-delivery-intelligence.svg" alt=""><span class="tg">Measure</span></div><h3>Delivery Intelligence</h3><p>Outcome, cost and cycle time for every run, by workflow and team.</p></div></div>
+      <div class="tile rv d2" style="--bp:96% 40%;--bs:400%"><div class="ph2"></div><div class="in"><div class="top"><img class="i" src="logos/security-batch.svg" alt=""><span class="tg">Govern</span></div><h3>Governance</h3><p>Approval gates, named approvers, scoped permissions and an audit record.</p></div></div>
+    </div>
+    <div class="integ rv">
+      <div class="grp">Native<div class="lg"><span><img src="logos/jira.svg" alt="">Jira</span><span><img src="logos/github.svg" alt="" class="inv">GitHub</span><span><img src="logos/figma.svg" alt="">Figma</span></div></div>
+      <div class="grp">Everything else<div class="lg"><span><img src="logos/mcp.svg" alt="" class="inv">MCP</span></div></div>
+      <div class="grp">Runs in<div class="lg"><img src="logos/aws-runon.svg" alt="AWS" class="inv" style="height:20px"><img src="logos/gcloud.svg" alt="Google Cloud" class="inv" style="height:17px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Use cases -->
+<section class="s" id="usecases" style="padding:90px 0">
+  <div class="wrap">
+    <div class="kick rv">Use cases</div>
+    <h2 class="rv d1" style="font-size:clamp(28px,2.8vw,40px)">Eight jobs across the lifecycle. <span class="g">Each a set of workflows.</span></h2>
+    <div class="ucl rv d2" id="ucl"></div>
+  </div>
+</section>
+
+<!-- 8x -->
+<section class="s">
+  <div class="wrap">
+    <div class="qt">
+      <div class="rv">
+        <div class="kick">Delivery Intelligence</div>
+        <p class="n8"><small>UP TO</small>8x</p>
+        <h3>Faster release cycles.</h3>
+        <p>One quarter, the same team. Agents keep working between reviews, so releases move at the speed of sign-off, not hand-offs.</p>
+      </div>
+      <div class="cal rv d1" id="cal">
+        <div class="row"><div class="lab"><b>Hand-offs</b>1 release</div><div class="wk" id="wk1"></div></div>
+        <div class="row"><div class="lab"><b>With Revolte</b>up to 8 releases</div><div class="wk me" id="wk2"></div></div>
+        <div class="axis"><span></span><div><span>Week 1</span><span>Week 7</span><span>Week 13</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Enterprise -->
+<section class="s" id="enterprise">
+  <div class="wrap">
+    <div class="ent">
+      <div class="pic rv" role="img" aria-label="Detail of the river"><span class="cap">EVERY ACTION PERMISSIONED,<br>APPROVED AND RECORDED</span></div>
+      <div>
+        <div class="kick rv">Enterprise</div>
+        <h2 class="rv d1" style="font-size:clamp(32px,3.4vw,48px)">Built for the enterprise. <span class="g">From where agents run to who signs off.</span></h2>
+        <div class="erows">
+          <div class="erow rv"><span class="mk"><img src="logos/aicpa.svg" alt="AICPA SOC"></span><div><h4>SOC 2 Type 2</h4><p>Independently audited controls across the platform.</p></div></div>
+          <div class="erow rv"><span class="mk"><img src="logos/gdpr-1.svg" alt="GDPR"></span><div><h4>GDPR</h4><p>Data handling that meets GDPR, with a published Trust Center.</p></div></div>
+          <div class="erow rv"><span class="mk"><img class="inv" src="logos/security-batch.svg" alt=""></span><div><h4>Zero code retention</h4><p>Your code is read to do the work and is not kept afterwards.</p></div></div>
+          <div class="erow rv"><span class="mk"><img class="inv" src="logos/rv-harness.svg" alt=""></span><div><h4>Bring your own cloud <span class="clouds"><img src="logos/aws-runon.svg" alt="AWS"><img src="logos/gcloud.svg" alt="Google Cloud" style="height:12px"></span></h4><p>Run agents in your cloud, or locally, close to your code.</p></div></div>
+          <div class="erow rv"><span class="mk"><img class="inv" src="logos/rv-human-icon.svg" alt=""></span><div><h4>Governance</h4><p>Named approvers, scoped permissions and an audit record for every run.</p></div></div>
+        </div>
+        <div class="aw rv"><span><b>TiE50</b> Global Finalist 2026</span><span><img src="logos/producthunt.svg" alt="Product Hunt"><b>#4</b> Product of the Day</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final -->
+<section class="final">
+  <div class="bgp"></div>
+  <div class="wrap">
+    <h2 class="rv">Describe the work. <span class="g">Sign off on the result.</span></h2>
+    <div class="rv d1" style="width:100%;display:flex;flex-direction:column;align-items:center"><div data-chat="final"></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#" data-logo></a><p class="tag">Your always-on Software Factory. The AI SDLC Platform for engineering teams.</p></div>
+      <div><h5>Platform</h5><a href="#">Overview</a><a href="#">Workflows and agents</a><a href="#">Harness</a><a href="#">Context Studio</a><a href="#">Governance</a></div>
+      <div><h5>Solutions</h5><a href="#">Forward engineering</a><a href="#">Quality engineering</a><a href="#">Modernisation</a><a href="#">Fleet operations</a><a href="#">All use cases</a></div>
+      <div><h5>Resources</h5><a href="#">Docs</a><a href="#">Guides</a><a href="#">Changelog</a><a href="#">Trust Center</a><a href="#">Blog</a></div>
+      <div><h5>Company</h5><a href="#">Customers</a><a href="#">Pricing</a><a href="https://revolte.ai/contact">Contact</a><a href="https://revolte.ai/contact">Book a demo</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Revolte. London, United Kingdom.</span><span class="bd"><img src="logos/aicpa.svg" alt="SOC 2 Type 2"><img src="logos/gdpr-1.svg" alt="GDPR">SOC 2 Type 2 · GDPR · Zero code retention · BYOC</span></div>
+  </div>
+</footer>
+</main>
+
+<script src="shared.js"></script>
+<script>
+document.querySelectorAll('[data-logo]').forEach(n => n.innerHTML = LOGO);
+const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Chat */
+const PLUS = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const WF = '<svg viewBox="0 0 14 14" fill="none"><rect x="1.5" y="1.5" width="4" height="4" rx="1" stroke="currentColor"/><rect x="8.5" y="8.5" width="4" height="4" rx="1" stroke="currentColor"/><path d="M5.5 3.5h3a2 2 0 0 1 2 2v3" stroke="currentColor"/></svg>';
+const SENDI = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 13V3M8 3L3.5 7.5M8 3l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TPL = [
+  ['jira', 'Jira ticket to pull request', 'Turn PAY-482 into a tested pull request'],
+  ['figma', 'Figma to feature', 'Build the new checkout flow from the Figma file'],
+  [null, 'Fix critical CVEs', "Fix every critical CVE across acme before Friday's release"],
+  [null, 'Upgrade a framework', 'Upgrade Spring Boot to 3.3 across every payments service'],
+  [null, 'Write missing tests', 'Write regression tests for the ledger-service settlement path'],
+];
+function chatHTML(id) {
+  return `<form class="chat" action="${SIGNUP}" method="get" id="chat-${id}">
+    <div class="core">
+      <textarea name="prompt" rows="3" placeholder=" " aria-label="Describe the engineering work"></textarea>
+      <div class="ph"><span class="t"></span><span class="caret"></span></div>
+      <div class="bar">
+        <button type="button" class="ib" aria-label="Attach">${PLUS}</button>
+        <span class="chip">${MARK.github()}<span>acme/payments</span></span>
+        <span class="chip hide-m">${WF}<span>Workflow: Auto</span><span class="car">▾</span></span>
+        <button class="send" type="submit" aria-label="Start free" title="Start free">${SENDI}</button>
+      </div>
+    </div>
+  </form>
+  <div class="tpl">${TPL.map(([m, l, p]) => `<button type="button" data-p="${p.replace(/"/g, '&quot;')}">${m ? MARK[m](false) : '<span class="dot"></span>'}${l}</button>`).join('')}</div>`;
+}
+document.querySelectorAll('[data-chat]').forEach(n => n.outerHTML = chatHTML(n.dataset.chat));
+document.querySelectorAll('form.chat').forEach(form => {
+  const ta = form.querySelector('textarea'), t = form.querySelector('.ph .t');
+  let stopped = false;
+  ta.addEventListener('focus', () => stopped = true);
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.submit(); } });
+  form.parentElement.querySelectorAll('.tpl button').forEach(b => b.addEventListener('click', () => { stopped = true; ta.value = b.dataset.p; ta.focus(); }));
+  if (reduceM) { t.textContent = PROMPTS[0]; return; }
+  (async () => {
+    let i = form.id === 'chat-final' ? 2 : 0;
+    for (;;) {
+      if (stopped) return;
+      const s = PROMPTS[i++ % PROMPTS.length];
+      for (let k = 1; k <= s.length; k++) { if (stopped) return; t.textContent = s.slice(0, k); await wait(26 + Math.random() * 38); }
+      await wait(2600);
+      for (let k = s.length; k >= 0 && !stopped; k -= 3) { t.textContent = s.slice(0, k); await wait(10); }
+      await wait(300);
+    }
+  })();
+});
+
+/* River overlay: points measured on the 1280x720 photo, mapped with the same cover math as the image. */
+(() => {
+  const IW = 1280, IH = 720;
+  const MAIN = [[168,0],[176,60],[150,140],[112,228],[160,282],[258,300],[330,336],[398,404],[452,442],[520,494],[620,510],[760,512],[860,505],[950,505],[1010,538],[1062,590],[1150,615],[1280,652]];
+  const BR = [[860,505],[882,566],[940,604],[1000,600],[1062,590]];
+  const PINS = [[150,140,'PAY-482',0.06],[112,228,'plan',0.17],[258,300,'build',0.28],[940,604,'test · 2 agents',0.68],[1010,538,'scan',0.7],[1150,615,'signed off',0.86,'me']];
+  const svg = document.getElementById('flowsvg'), pinsEl = document.getElementById('pins'), img = document.getElementById('heroimg');
+  pinsEl.innerHTML = PINS.map(p => `<div class="pin${p[4] ? ' ' + p[4] : ''}"><i></i><span>${p[2]}</span></div>`).join('');
+  const pins = [...pinsEl.children];
+  const NS = 'http://www.w3.org/2000/svg';
+  let pathMain, pathBr, glowA, glowB, haloA, len, lenB;
+  function mk(tag, cls) { const e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; }
+  function map() {
+    const W = svg.clientWidth, H = svg.clientHeight, s = Math.max(W / IW, H / IH), ox = (W - IW * s) / 2, oy = (H - IH * s) / 2;
+    const f = ([x, y]) => [ox + x * s, oy + y * s];
+    const d = pts => { const p = pts.map(f); let str = `M${p[0][0]},${p[0][1]}`; for (let i = 1; i < p.length - 1; i++) { const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; str += ` Q${p[i][0]},${p[i][1]} ${mx},${my}`; } const l = p[p.length - 1]; return str + ` L${l[0]},${l[1]}`; };
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    pathMain.setAttribute('d', d(MAIN)); pathBr.setAttribute('d', d(BR));
+    [glowA, haloA].forEach(g => g.setAttribute('d', d(MAIN))); glowB.setAttribute('d', d(BR));
+    len = pathMain.getTotalLength(); lenB = pathBr.getTotalLength();
+    PINS.forEach((p, i) => { const [x, y] = f(p); pins[i].style.left = x + 'px'; pins[i].style.top = y + 'px'; });
+  }
+  pathMain = mk('path', 'trail'); pathBr = mk('path', 'trail');
+  haloA = mk('path', 'glow2'); glowA = mk('path', 'glow'); glowB = mk('path', 'glow');
+  map(); addEventListener('resize', map);
+  const SEG = 0.07, CYC = 11000;
+  function frame(now) {
+    const p = (now % CYC) / CYC;
+    const set = (el, L, a) => { const seg = L * SEG; el.style.strokeDasharray = `${seg} ${L}`; el.style.strokeDashoffset = `${-(a * (L + seg)) + seg}`; };
+    set(glowA, len, p); set(haloA, len, p);
+    // the branch runs while the main light crosses the braid
+    const b0 = 0.62, b1 = 0.8, pb = Math.min(1, Math.max(0, (p - b0) / (b1 - b0)));
+    glowB.style.opacity = pb > 0 && pb < 1 ? .9 : 0; set(glowB, lenB, pb);
+    pins.forEach((el, i) => el.classList.toggle('on', p >= PINS[i][3] && p < 0.97));
+  }
+  if (reduceM) { pins.forEach(el => el.classList.add('on')); glowA.style.opacity = 0; haloA.style.opacity = 0; return; }
+  let vis = true; new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(svg);
+  (function loop(now) { requestAnimationFrame(loop); if (vis) frame(now); })(performance.now());
+})();
+
+/* Run card */
+(() => {
+  const STG = [['Trigger', '02:14'], ['Agents work', '02:15'], ['Gate · Platform lead', '02:58'], ['Evidence', '07:41'], ['Artefact set', '07:42']];
+  const CHK = '<svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.2 4.8-5" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const tl = document.getElementById('tl');
+  tl.insertAdjacentHTML('beforeend', STG.map((s, i) => `<div class="stg${i === 2 ? ' gate' : ''}"><span class="ic">${CHK}</span><span>${s[0]}</span><span class="t">${s[1]}</span></div>`).join(''));
+  const stgs = [...tl.querySelectorAll('.stg')], pvs = [...document.querySelectorAll('#pane .pv')], st = document.getElementById('appst'), ap = document.getElementById('apbtn');
+  const set = k => { stgs.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('done', i < k); }); pvs.forEach((p, i) => p.classList.toggle('on', i === k)); };
+  const stat = (txt, ok) => { st.querySelector('span').textContent = txt; st.classList.toggle('ok', !!ok); };
+  stgs.forEach((s, i) => s.addEventListener('click', () => set(i)));
+  if (reduceM) { set(2); stat('Waiting for sign-off'); return; }
+  let running = false;
+  async function loop() {
+    running = true;
+    for (;;) {
+      stat('Running'); set(0); await wait(2600);
+      set(1); await wait(3600);
+      set(2); stat('Waiting for sign-off'); await wait(2600);
+      ap.classList.add('press'); await wait(260); ap.classList.remove('press'); await wait(500);
+      stat('Running'); set(3); await wait(3000);
+      set(4); stat('Completed', true); stgs[4].classList.add('done'); await wait(3400);
+    }
+  }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !running) loop(); }, { threshold: .3 }).observe(document.getElementById('app'));
+  set(0);
+})();
+
+/* Use cases */
+const UC = [['Plan and specify', 2], ['Forward engineering', 6], ['Quality engineering', 5], ['Non-functional assurance', 6], ['Modernisation and migration', 3], ['Fleet operations', 5], ['Run and operate', 4], ['One-off assessments', 2]];
+document.getElementById('ucl').innerHTML = UC.map(u => `<a href="#">${u[0]}<span>${u[1]}</span><i>→</i></a>`).join('');
+
+/* 8x: a quarter of weeks, releases appear */
+(() => {
+  const wk1 = document.getElementById('wk1'), wk2 = document.getElementById('wk2'), cal = document.getElementById('cal');
+  const N = 13;
+  wk1.innerHTML = Array.from({ length: N }, (_, i) => `<i class="${i === 12 ? 'rel' : 'work'}" style="--i:${i}"></i>`).join('');
+  const R2 = [1, 3, 4, 6, 7, 9, 10, 12];
+  wk2.innerHTML = Array.from({ length: N }, (_, i) => `<i class="${R2.includes(i) ? 'rel work' : 'work'}"></i>`).join('');
+  const rels = [...wk2.querySelectorAll('.rel'), ...wk1.querySelectorAll('.rel')];
+  if (reduceM) { cal.classList.add('go'); return; }
+  rels.forEach((r, i) => r.style.setProperty('transition-delay', (i < 8 ? i * 0.32 : 2.6) + 's'));
+  const run = () => { cal.classList.remove('go'); void cal.offsetWidth; requestAnimationFrame(() => cal.classList.add('go')); };
+  let iv;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { run(); clearInterval(iv); iv = setInterval(run, 7000); } else clearInterval(iv); }, { threshold: .4 }).observe(cal);
+})();
+
+/* Reveal, floating nav */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+new IntersectionObserver(([e]) => document.getElementById('floatnav').classList.toggle('on', !e.isIntersecting), { rootMargin: '-40% 0px 0px 0px' }).observe(document.querySelector('.hero'));
+</script>
+</body>
+</html>

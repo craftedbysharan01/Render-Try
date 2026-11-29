@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revolte · Daylight</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{
+  --ink:#1C1E1D;--ink2:#4A4D49;--paper:#FBF9F4;
+  --night:#0B0B0A;--lt:#ECEAE4;--dimd:#8A8882;--hair:rgba(236,234,228,.09);
+  --ease:cubic-bezier(.32,.72,0,1);--out:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--lt);font-family:"Geist",sans-serif}
+.mono{font-family:"Geist Mono",monospace}
+
+/* Full-width top bar */
+.pill{position:fixed;z-index:40;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:36px;padding:0 40px;color:var(--ink);
+  background:transparent;box-shadow:inset 0 -1px 0 rgba(28,30,29,0);transition:background .6s var(--ease),color .6s var(--ease),box-shadow .6s var(--ease),backdrop-filter .6s}
+.pill.solid{background:rgba(247,245,240,.86);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);box-shadow:inset 0 -1px 0 rgba(28,30,29,.08)}
+.pill.dark{color:var(--lt)}
+.pill.dark.solid{background:rgba(11,11,10,.8);box-shadow:inset 0 -1px 0 rgba(236,234,228,.08)}
+.pill .lg svg{height:20px;width:auto;display:block}
+.pill nav{display:flex;gap:26px;font-size:14px}
+.pill nav a{opacity:.68;transition:opacity .3s}
+.pill nav a:hover{opacity:1}
+.pill .si{font-size:14px;opacity:.75;white-space:nowrap;margin-left:auto}
+.pill .go{white-space:nowrap;height:38px;padding:0 16px;border-radius:8px;background:var(--ink);color:#FBF9F4;display:inline-flex;align-items:center;font-size:14px;font-weight:500;margin-left:-12px;transition:background .6s var(--ease),color .6s var(--ease)}
+.pill.dark .go{background:var(--lt);color:var(--night)}
+.pill .bg{display:none;width:38px;height:38px;border:0;background:none;position:relative;color:inherit}
+.pill .bg i{position:absolute;left:11px;right:11px;height:1.4px;background:currentColor}
+.pill .bg i:first-child{top:15px}.pill .bg i:last-child{top:22px}
+
+/* Daylight hero */
+.day{position:relative;min-height:max(100dvh,780px);overflow:hidden;color:var(--ink);background:#E9E7E1}
+.day .photo{position:absolute;inset:-2%;background:url(img/c-day.jpg) center 78%/cover no-repeat;transform-origin:50% 80%;animation:drift 38s var(--ease) infinite alternate}
+.day .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(240,238,233,.35),rgba(240,238,233,0) 40%,rgba(240,238,233,0) 72%,rgba(236,233,226,.6))}
+@keyframes drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1%,-.6%,0)}}
+.day .foot{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 40px;font:500 11px/1.4 "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(28,30,29,.78)}
+.day .foot .tr{display:flex;gap:22px}
+.day .foot{animation:fin 1.4s .6s var(--out) both}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}}
+.day .wrap{position:relative;z-index:2;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:112px 20px 150px}
+.eyebrow{font:500 11.5px/1 "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:22px;display:inline-flex;align-items:center;gap:10px}
+.eyebrow i{width:6px;height:6px;background:var(--ink)}
+.day h1{font:400 clamp(40px,5.2vw,74px)/1 "Geist",sans-serif;letter-spacing:-.045em;margin:0;max-width:980px;color:#171918}
+.day h1 span{display:block}
+.day .sub{font:400 17px/1.5 "Geist";color:var(--ink2);margin:20px 0 34px;max-width:560px;letter-spacing:-.01em}
+
+/* Chat */
+.chat{width:100%;max-width:840px;text-align:left;border-radius:26px;padding:6px;background:rgba(251,249,244,.62);box-shadow:inset 0 0 0 1px rgba(28,30,29,.10),0 50px 90px -40px rgba(30,36,32,.55),0 18px 30px -22px rgba(30,36,32,.35)}
+.chat .in{background:var(--paper);border-radius:20px;padding:22px 22px 14px;position:relative;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(28,30,29,.06)}
+.chat textarea{display:block;width:100%;min-height:92px;border:0;outline:0;resize:none;background:transparent;font:400 19px/1.5 "Host Grotesk",sans-serif;color:var(--ink);padding:0}
+.chat .ph{position:absolute;left:22px;right:22px;top:22px;font:400 19px/1.5 "Host Grotesk",sans-serif;color:#9A9A92;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat .ph b{display:inline-block;width:1.5px;height:1.05em;vertical-align:-3px;margin-left:1px;background:var(--ink);animation:blink 1.1s steps(1) infinite}
+.chat.has .ph,.chat.focus .ph{display:none}
+@keyframes blink{50%{opacity:0}}
+.chat .bar{display:flex;align-items:center;gap:8px;margin-top:12px;font:500 12.5px/1 "Host Grotesk",sans-serif;color:#3D403C}
+.chat .ib{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(28,30,29,.12);background:none;color:#3D403C;border:0}
+.chat .cp{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;background:#F0ECE3;white-space:nowrap;border:0;color:#3D403C}
+.chat .cp svg{width:13px;height:13px}
+.chat .cp .chev{width:9px;height:9px;opacity:.55}
+.chat .send{margin-left:auto;height:40px;padding:0 6px 0 16px;border-radius:999px;border:0;background:var(--ink);color:#FBF9F4;display:inline-flex;align-items:center;gap:10px;font:500 14px/1 "Host Grotesk";transition:transform .5s var(--ease)}
+.chat .send:active{transform:scale(.97)}
+.chat .send span.c{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;transition:transform .6s var(--ease)}
+.chat .send:hover span.c{transform:translate(2px,-1px)}
+.demo{margin-top:20px;font:400 13.5px/1 "Geist";color:var(--ink2)}
+.demo a{color:var(--ink);border-bottom:1px solid rgba(28,30,29,.3);padding-bottom:2px}
+
+/* Dark sections */
+.sec{padding:120px 40px;max-width:1360px;margin:0 auto}
+.kick{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dimd);display:inline-block;padding:6px 8px;box-shadow:inset 0 0 0 1px var(--hair);margin-bottom:28px}
+h2{font:400 clamp(32px,3.4vw,48px)/1.06 "Geist";letter-spacing:-.04em;margin:0}
+h2 .g{color:#75736D}
+.lede{color:var(--dimd);font-size:15.5px;line-height:1.55;max-width:460px;margin:18px 0 0}
+
+.strip{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.strip .row{max-width:1360px;margin:0 auto;padding:34px 40px;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.strip .lab{font:400 11.5px/1.5 "Geist Mono";color:var(--dimd);max-width:170px}
+.strip .names{display:flex;gap:48px;flex:1;flex-wrap:wrap;align-items:center}
+.strip .names img{display:block;width:auto;filter:brightness(0) invert(1);opacity:.72}
+.strip .names img.raw{filter:none;opacity:.7}
+.strip .aw{font:400 11.5px/1.6 "Geist Mono";color:var(--dimd);text-align:right}
+
+.cells{display:grid;grid-template-columns:1fr 1fr;margin-top:56px;box-shadow:0 0 0 1px var(--hair);border-radius:4px;overflow:hidden}
+.cell{position:relative;padding:28px;box-shadow:inset -1px -1px 0 var(--hair);display:flex;flex-direction:column}
+.cell canvas{width:100%;height:300px;display:block}
+.cell .lb{position:absolute;top:20px;left:24px;font:400 10.5px/1 "Geist Mono";letter-spacing:.1em;color:var(--dimd)}
+.cell h3{font:400 21px/1.2 "Geist";letter-spacing:-.02em;margin:18px 0 8px}
+.cell p{margin:0;color:var(--dimd);font-size:14.5px;line-height:1.55;max-width:420px}
+.more{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap;font:400 12px/1 "Geist Mono";color:var(--dimd);align-items:center}
+.more b{color:var(--lt);font-weight:400}
+.more .mk{display:inline-flex;gap:14px;align-items:center}
+.more .mk svg{width:14px;height:14px;color:#BDBAB3}
+
+.anat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:56px;align-items:stretch}
+.steps{margin-top:44px;border-top:1px solid var(--hair)}
+.steps button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--hair);padding:18px 0;color:#5F5D58;transition:color .5s var(--ease)}
+.steps button .n{font:400 11px "Geist Mono";margin-right:14px;opacity:.7}
+.steps button .h{font:400 17px "Geist";letter-spacing:-.01em}
+.steps button .d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease),opacity .6s;opacity:0;font-size:14px;line-height:1.5;color:var(--dimd)}
+.steps button .d > span{overflow:hidden;padding-left:32px}
+.steps button.on{color:var(--lt)}
+.steps button.on .d{grid-template-rows:1fr;opacity:1;margin-top:8px}
+.stage{position:relative;box-shadow:0 0 0 1px var(--hair);border-radius:4px;min-height:520px;background:radial-gradient(80% 60% at 50% 60%,rgba(236,234,228,.035),transparent)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .cap{position:absolute;left:20px;bottom:18px;font:400 10.5px "Geist Mono";letter-spacing:.08em;color:var(--dimd)}
+
+.uc{margin-top:52px;border-top:1px solid var(--hair)}
+.uc a{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr) 110px;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--hair);transition:background .5s var(--ease)}
+.uc a:hover{background:rgba(236,234,228,.025)}
+.uc .t{font:400 11px "Geist Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--dimd)}
+.uc .h{font:400 20px/1.2 "Geist";letter-spacing:-.02em}
+.uc .d{color:var(--dimd);font-size:14.5px;line-height:1.5}
+.uc .w{font:400 11.5px "Geist Mono";color:var(--dimd);text-align:right}
+.uc .w em{font-style:normal;display:inline-block;transition:transform .5s var(--ease)}
+.uc a:hover .w em{transform:translate(3px,-2px);color:var(--lt)}
+
+.eight{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);box-shadow:0 0 0 1px var(--hair);border-radius:4px;overflow:hidden}
+.eight .l{padding:44px;box-shadow:inset -1px 0 0 var(--hair);display:flex;flex-direction:column;justify-content:space-between;min-height:440px}
+.eight .big{font:300 clamp(120px,15vw,210px)/.85 "Geist";letter-spacing:-.07em}
+.eight .big small{font-size:.42em;letter-spacing:-.03em;color:#75736D;margin-left:6px}
+.eight .l p{color:var(--dimd);font-size:15px;line-height:1.55;max-width:340px;margin:16px 0 0}
+.eight .r{position:relative;min-height:440px}
+.eight canvas{position:absolute;inset:0;width:100%;height:100%}
+
+.ent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px}
+.rows{border-top:1px solid var(--hair)}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--hair)}
+.rows b{font:400 18px "Geist";letter-spacing:-.015em}
+.rows span{color:var(--dimd);font-size:14.5px;line-height:1.5}
+.ent .tc{display:inline-flex;margin-top:32px;font-size:14px;border-bottom:1px solid rgba(236,234,228,.3);padding-bottom:3px}
+
+.dev{display:grid;grid-template-columns:repeat(3,1fr);margin-top:52px;box-shadow:0 0 0 1px var(--hair);border-radius:4px}
+.dev div{padding:30px 28px 34px;box-shadow:inset -1px 0 0 var(--hair)}
+.dev .n{font:400 11px "Geist Mono";color:var(--dimd);letter-spacing:.1em}
+.dev h3{font:400 22px "Geist";letter-spacing:-.02em;margin:40px 0 10px}
+.dev p{margin:0;color:var(--dimd);font-size:14.5px;line-height:1.55}
+
+.day.end{min-height:760px}
+.day.end .photo{background-position:center 92%;animation-duration:44s}
+.day.end .wrap{padding:120px 20px 120px}
+
+footer{padding:72px 40px 40px;max-width:1360px;margin:0 auto}
+footer .top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+footer .lg svg{height:20px;width:auto;color:var(--lt)}
+footer .top p{color:var(--dimd);font-size:13.5px;line-height:1.55;max-width:260px;margin:18px 0 0}
+footer h4{font:400 11px "Geist Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--dimd);margin:4px 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;color:#BDBAB3}
+footer .bot{margin-top:64px;padding-top:22px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 11.5px "Geist Mono";color:var(--dimd)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--out),transform 1.1s var(--out)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.26s}.rv.d4{transition-delay:.38s}
+
+@media (max-width:980px){
+  .pill{gap:12px;padding:0 8px 0 16px;height:58px}
+  .pill nav,.pill .si{display:none}
+  .pill .bg{display:block}
+  .pill .go{margin-left:auto;height:36px;padding:0 14px}
+  .day .photo{background-image:url(img/c-day-m.jpg);background-position:42% 80%}
+  .day .wrap{padding:96px 16px 120px}
+  .day .foot{flex-direction:column;gap:8px;padding:16px;letter-spacing:.06em;font-size:10px}
+  .day .foot .tr{gap:12px;flex-wrap:wrap;justify-content:center}
+  .day .sub{font-size:15.5px;margin:16px 0 26px}
+  .chat{border-radius:22px}
+  .chat .in{padding:18px 16px 12px}
+  .chat textarea,.chat .ph{font-size:16.5px}
+  .chat .ph{left:16px;right:16px;top:18px}
+  .chat textarea{min-height:78px}
+  .chat .ib{display:none}
+  .sec{padding:84px 16px}
+  .strip .row{padding:26px 16px;gap:18px}
+  .strip .names{gap:20px 28px}
+  .strip .names img{transform:scale(.85);transform-origin:left center}
+  .strip .aw{text-align:left}
+  .cells,.anat,.eight,.ent,.dev{grid-template-columns:1fr}
+  .cell{padding:20px}
+  .cell canvas{height:240px}
+  .stage{min-height:360px}
+  .uc a{grid-template-columns:1fr;gap:6px}
+  .uc .w{text-align:left}
+  .eight .l{min-height:auto;padding:28px;box-shadow:inset 0 -1px 0 var(--hair)}
+  .eight .r{min-height:300px}
+  .rows div{grid-template-columns:1fr;gap:6px}
+  .dev div{box-shadow:inset 0 -1px 0 var(--hair)}
+  footer{padding:56px 16px 32px}
+  footer .top{grid-template-columns:1fr 1fr}
+  footer .top > div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.day .photo{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="pill" id="pill">
+  <a class="lg" href="#" aria-label="Revolte home" id="lg"></a>
+  <nav><a href="#platform">Platform</a><a href="#usecases">Solutions</a><a href="#anatomy">Workflows</a><a href="#enterprise">Enterprise</a><a href="#">Pricing</a><a href="#">Docs</a></nav>
+  <a class="si" href="https://console.revolte.ai/auth/signup">Sign in</a>
+  <a class="go" href="https://console.revolte.ai/auth/signup">Start free</a>
+  <button class="bg" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="day" id="hero" data-theme="light">
+  <div class="photo" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="rv d1"><span>Your always-on</span><span>Software Factory.</span></h1>
+    <p class="sub rv d2">Describe the engineering work. AI workflows and long-running agents deliver it, and you sign off.</p>
+    <div class="rv d3" style="width:100%;display:flex;flex-direction:column;align-items:center" data-chat="full"></div>
+  </div>
+  <div class="foot"><span>The AI SDLC Platform for engineering teams</span><span class="tr"><span>SOC 2 Type 2</span><span>GDPR</span><span>Zero code retention</span><span>BYOC</span></span></div>
+</section>
+
+<!-- Customers -->
+<section class="strip" data-theme="dark">
+  <div class="row">
+    <div class="lab rv">Trusted by engineering teams at</div>
+    <div class="names rv d1"><img src="logos/fiserv.svg" alt="Fiserv" style="height:18px"><img src="logos/kaseya.svg" alt="Kaseya" style="height:23px"><img class="raw" src="logos/dcb-white.png" alt="DCB Bank" style="height:15px"><img src="logos/mohawk.svg" alt="Mohawk" style="height:21px"><img src="logos/lucid.svg" alt="Lucid" style="height:21px"></div>
+    <div class="aw rv d2">TiE50 Global Finalist 2026<br>Product Hunt #4 Product of the Day</div>
+  </div>
+</section>
+
+<!-- Platform -->
+<section class="sec" id="platform" data-theme="dark">
+  <div class="kick rv">Platform</div>
+  <h2 class="rv d1">The whole SDLC, run as workflows.<br><span class="g">Engineers stay in control.</span></h2>
+  <div class="cells">
+    <div class="cell rv"><span class="lb">WORKFLOWS AND AGENTS</span><canvas data-wire="torus"></canvas><h3>Always-on workflows</h3><p>Workflow Studio composes the SDLC as AI workflows that run around the clock, on a ticket, an alert or a schedule.</p></div>
+    <div class="cell rv d1"><span class="lb">SAVED AGENTS</span><canvas data-wire="orbit"></canvas><h3>Long-running agents</h3><p>Agents carry work for hours, in the cloud or locally, grounded in your codebase and standards, and report back at every gate.</p></div>
+    <div class="cell rv"><span class="lb">REVOLTE HARNESS</span><canvas data-wire="dome"></canvas><h3>A sandbox for every run</h3><p>Each run gets its own permissioned sandbox, scoped to the work and torn down on every exit path.</p></div>
+    <div class="cell rv d1"><span class="lb">GOVERNANCE</span><canvas data-wire="rings"></canvas><h3>Gates you declare</h3><p>Named approvers, scoped permissions and an audit record for every agent action. Nothing ships without sign-off.</p></div>
+  </div>
+  <div class="more rv"><span><b>Context Studio</b> · your codebase as a graph</span><span><b>IDP and Platform</b> · golden paths, evidence</span><span><b>Delivery Intelligence</b> · outcome, cost, cycle time</span><span class="mk" id="marks"></span></div>
+</section>
+
+<!-- Anatomy -->
+<section class="sec" id="anatomy" data-theme="dark" style="padding-top:40px">
+  <div class="anat">
+    <div>
+      <div class="kick rv">How every run works</div>
+      <h2 class="rv d1">A trigger, a gate,<br><span class="g">an exit path, evidence.</span></h2>
+      <div class="steps rv d2" id="steps">
+        <button class="on"><span class="n">01</span><span class="h">Trigger</span><span class="d"><span>A ticket, an alert or a schedule starts the workflow. Or a sentence in the chat.</span></span></button>
+        <button><span class="n">02</span><span class="h">Agents work</span><span class="d"><span>Long-running agents plan, build and test inside the Harness sandbox, with scoped permissions.</span></span></button>
+        <button><span class="n">03</span><span class="h">Human sign-off</span><span class="d"><span>The run stops at the gate. A named role reads the work and approves it, or asks for changes.</span></span></button>
+        <button><span class="n">04</span><span class="h">Evidence step</span><span class="d"><span>A re-scan, a parity check, a test that fails before and passes after. Not a claim in a ticket.</span></span></button>
+        <button><span class="n">05</span><span class="h">Artefact set</span><span class="d"><span>The pull request, tests and run record are kept on every exit, ready for audit.</span></span></button>
+      </div>
+    </div>
+    <div class="stage rv d2"><canvas id="anatomy-cv"></canvas><div class="cap" id="anat-cap">RUN 3,214 · PAY-482</div></div>
+  </div>
+</section>
+
+<!-- Use cases -->
+<section class="sec" id="usecases" data-theme="dark" style="padding-top:40px">
+  <div class="kick rv">Use cases</div>
+  <h2 class="rv d1">Eight use cases across the lifecycle.<br><span class="g">Each one a set of workflows with gates.</span></h2>
+  <div class="uc rv d2" id="uc"></div>
+</section>
+
+<!-- 8x -->
+<section class="sec" data-theme="dark" style="padding-top:40px">
+  <div class="eight rv">
+    <div class="l">
+      <div class="kick" style="align-self:flex-start">Delivery Intelligence</div>
+      <div><div class="big">8x</div><p>Up to 8x faster release cycles, measured per workflow and per team, with outcome, cost and cycle time on every run.</p></div>
+    </div>
+    <div class="r"><canvas id="eight-cv"></canvas></div>
+  </div>
+</section>
+
+<!-- Enterprise -->
+<section class="sec" id="enterprise" data-theme="dark" style="padding-top:40px">
+  <div class="ent">
+    <div>
+      <div class="kick rv">Enterprise</div>
+      <h2 class="rv d1">Built for the enterprise.<br><span class="g">Answers live on the platform.</span></h2>
+      <a class="tc rv d2" href="#">Visit the Trust Center</a>
+    </div>
+    <div class="rows rv d2">
+      <div><b>Data protection</b><span>Zero code retention.</span></div>
+      <div><b>Flexible deployment</b><span>Run Revolte in your own cloud with BYOC, or ours.</span></div>
+      <div><b>Compliance</b><span>SOC 2 Type 2 and GDPR.</span></div>
+      <div><b>Governance</b><span>Named approvers, scoped permissions and an audit record on every run.</span></div>
+      <div><b>Sandboxed execution</b><span>Every run in its own permissioned sandbox, torn down on exit.</span></div>
+    </div>
+  </div>
+  <div class="dev">
+    <div class="rv"><span class="n">STEP 1</span><h3>Connect</h3><p>Link your repository and tracker. Register one service so work resolves to an owner.</p></div>
+    <div class="rv d1"><span class="n">STEP 2</span><h3>Run</h3><p>Describe the work or trigger a workflow on a ticket. It runs in its own sandbox.</p></div>
+    <div class="rv d2"><span class="n">STEP 3</span><h3>Review</h3><p>Read the pull request, the tests and the run record. Approve at the gate.</p></div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="day end" data-theme="light">
+  <div class="photo" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="rv" style="font-size:clamp(36px,4.4vw,62px)"><span>Describe the work.</span><span>Sign off on the result.</span></h1>
+    <p class="sub rv d1">Free to start. Your first workflow runs in minutes.</p>
+    <div class="rv d2" style="width:100%;display:flex;flex-direction:column;align-items:center" data-chat="compact"></div>
+  </div>
+</section>
+</main>
+
+<footer data-theme="dark">
+  <div class="top">
+    <div><span class="lg" id="lg2"></span><p>Your always-on Software Factory. The AI SDLC Platform for engineering teams.</p></div>
+    <div><h4>Platform</h4><ul><li>Workflows and agents</li><li>Context Studio</li><li>Revolte Harness</li><li>IDP and Platform</li><li>Governance</li><li>Delivery Intelligence</li></ul></div>
+    <div><h4>Solutions</h4><ul><li>Forward engineering</li><li>Quality engineering</li><li>Modernisation</li><li>Fleet operations</li><li>All use cases</li></ul></div>
+    <div><h4>Resources</h4><ul><li>Docs</li><li>Guides</li><li>Changelog</li><li>Customers</li><li>Trust Center</li></ul></div>
+    <div><h4>Company</h4><ul><li>Pricing</li><li>Enterprise</li><li>Book a demo</li><li>Manifesto</li><li>Contact</li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 Revolte · London, United Kingdom</span><span>SOC 2 Type 2 · GDPR · Zero code retention · BYOC</span></div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('lg').innerHTML = LOGO;
+document.getElementById('lg2').innerHTML = LOGO;
+document.getElementById('marks').innerHTML = `Integrations ${MARK.jira(true)}${MARK.github()}${MARK.figma(true)}<span>+ MCP</span>`;
+
+/* ---------- Chat ---------- */
+const CHEV = '<svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 4l2.5 2.5L7.5 4"/></svg>';
+function chatHTML(full) {
+  return `<form class="chat" action="${SIGNUP}" method="get">
+    <div class="in">
+      <textarea name="prompt" rows="3" aria-label="Describe the engineering work"></textarea>
+      <div class="ph"><span class="t"></span><b></b></div>
+      <div class="bar">
+        <button type="button" class="ib" aria-label="Attach"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 2.5v9M2.5 7h9"/></svg></button>
+        <span class="cp">${MARK.github()}<span>acme/payments</span>${CHEV}</span>
+        <button class="send" type="submit"><span>Start free</span><span class="c">${UP}</span></button>
+      </div>
+    </div>
+  </form>
+  <div class="demo">Or <a href="${DEMO}">book a demo</a> for your team</div>`;
+}
+document.querySelectorAll('[data-chat]').forEach(host => {
+  const full = host.dataset.chat === 'full';
+  host.innerHTML = chatHTML(full);
+  const form = host.querySelector('.chat'), ta = form.querySelector('textarea'), ph = form.querySelector('.ph .t');
+  const sync = () => form.classList.toggle('has', ta.value.length > 0);
+  ta.addEventListener('input', sync);
+  ta.addEventListener('focus', () => form.classList.add('focus'));
+  ta.addEventListener('blur', () => form.classList.remove('focus'));
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.submit(); } });
+  if (reduce) { ph.textContent = PROMPTS[0]; return; }
+  (async () => {
+    let i = full ? 0 : 2;
+    for (;;) {
+      const s = PROMPTS[i++ % PROMPTS.length];
+      for (let k = 1; k <= s.length; k++) { ph.textContent = s.slice(0, k); await wait(26 + Math.random() * 38); }
+      await wait(2300);
+      for (let k = s.length; k >= 0; k -= 2) { ph.textContent = s.slice(0, k); await wait(11); }
+      await wait(260);
+    }
+  })();
+});
+
+/* ---------- Reveal + nav theme ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+const pill = document.getElementById('pill');
+const themeIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pill.classList.toggle('dark', e.target.dataset.theme === 'dark'); }), { rootMargin: '-40px 0px -92% 0px' });
+document.querySelectorAll('[data-theme]').forEach(s => themeIO.observe(s));
+const solid = () => pill.classList.toggle('solid', scrollY > 24); solid(); addEventListener('scroll', solid, { passive: true });
+
+/* ---------- Wireframe drawings ---------- */
+const rY = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; };
+const rX = (p, a) => { const c = Math.cos(a), s = Math.sin(a); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; };
+const circle = (n, f) => Array.from({ length: n + 1 }, (_, i) => f((i / n) * Math.PI * 2));
+function view(cv) {
+  const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+function projector(w, h, scale, tf, cy = 0.5) {
+  const D = 4.2;
+  return p => { const q = tf(p); const k = D / (D - q[2]); return [w / 2 + q[0] * k * scale, h * cy - q[1] * k * scale, q[2]]; };
+}
+function poly(ctx, pts, P, base = .5, w = 1) {
+  const q = pts.map(P);
+  for (let i = 1; i < q.length; i++) {
+    const z = (q[i][2] + q[i - 1][2]) / 2;
+    ctx.strokeStyle = `rgba(236,234,228,${(base * (0.35 + 0.65 * (z + 1.6) / 3.2)).toFixed(3)})`;
+    ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(q[i - 1][0], q[i - 1][1]); ctx.lineTo(q[i][0], q[i][1]); ctx.stroke();
+  }
+  return q;
+}
+function dot(ctx, x, y, r = 3, a = 1) { ctx.fillStyle = `rgba(245,243,238,${a})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+function label(ctx, x, y, s, a = .75) { ctx.font = '400 10px "Geist Mono"'; ctx.fillStyle = `rgba(236,234,228,${a})`; ctx.fillText(s, x, y); }
+
+const WIRES = {
+  torus(cv, t) {
+    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * .36;
+    const P = projector(w, h, sc, p => rX(rY(p, t * .22), 1.05), .52);
+    const R = 1, r = .36, N = 30;
+    const hot = Math.floor((t * 2.2) % N);
+    for (let i = 0; i < N; i++) {
+      const u = i / N * Math.PI * 2;
+      poly(ctx, circle(28, v => [(R + r * Math.cos(v)) * Math.cos(u), r * Math.sin(v), (R + r * Math.cos(v)) * Math.sin(u)]), P, i === hot ? 1.6 : .38, i === hot ? 1.4 : 1);
+    }
+    for (const v of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) poly(ctx, circle(64, u => [(R + r * Math.cos(v)) * Math.cos(u), r * Math.sin(v), (R + r * Math.cos(v)) * Math.sin(u)]), P, .45);
+    const hu = hot / N * Math.PI * 2, q = P([(R + r) * Math.cos(hu), 0, (R + r) * Math.sin(hu)]);
+    dot(ctx, q[0], q[1], 3); label(ctx, q[0] + 10, q[1] - 8, 'RUN ' + (3200 + Math.floor(t * 2.2)));
+  },
+  orbit(cv, t) {
+    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * .34;
+    const tf = p => rX(rY(p, .3 + Math.sin(t * .15) * .2), .42);
+    const P = projector(w, h, sc, tf, .5);
+    const orbs = [[1.25, .0, .35], [.9, .5, .55], [1.5, -.35, .22]];
+    orbs.forEach(([R, tilt]) => poly(ctx, circle(90, a => rX([R * Math.cos(a), 0, R * Math.sin(a)], tilt)), P, .5));
+    for (const k of [0, 1, 2]) poly(ctx, circle(30, a => { const p = [.16 * Math.cos(a), .16 * Math.sin(a), 0]; return rY(p, k * Math.PI / 3); }), P, .8);
+    orbs.forEach(([R, tilt, sp], i) => {
+      for (let j = 0; j < 2; j++) {
+        const a = t * sp + j * Math.PI + i;
+        const q = P(rX([R * Math.cos(a), 0, R * Math.sin(a)], tilt));
+        dot(ctx, q[0], q[1], i === 0 && j === 0 ? 3.4 : 2.4, .5 + .5 * (q[2] + 1.6) / 3.2);
+        if (i === 0 && j === 0) label(ctx, q[0] + 10, q[1] - 6, 'AGENT · RUNNING ' + new Date((22000 + t * 60) * 1000).toISOString().substr(11, 8));
+      }
+    });
+  },
+  dome(cv, t) {
+    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * .38;
+    const P = projector(w, h, sc, p => rX(rY(p, t * .12), .5), .66);
+    for (let i = -7; i <= 7; i++) { poly(ctx, [[i * .2, 0, -1.4], [i * .2, 0, 1.4]], P, .22); poly(ctx, [[-1.4, 0, i * .2], [1.4, 0, i * .2]], P, .22); }
+    for (let k = 1; k <= 5; k++) { const a = k / 6 * Math.PI / 2; poly(ctx, circle(60, u => [Math.cos(a) * Math.cos(u), Math.sin(a), Math.cos(a) * Math.sin(u)]), P, .5); }
+    for (let m = 0; m < 12; m++) { const u = m / 12 * Math.PI * 2; poly(ctx, Array.from({ length: 21 }, (_, i) => { const a = i / 20 * Math.PI / 2; return [Math.cos(a) * Math.cos(u), Math.sin(a), Math.cos(a) * Math.sin(u)]; }), P, .5); }
+    const s = .22, b = [[-s, 0, -s], [s, 0, -s], [s, 0, s], [-s, 0, s]], tp = b.map(p => [p[0], s * 2, p[2]]);
+    const lift = .5 + .5 * Math.sin(t * 1.2);
+    poly(ctx, [...b, b[0]], P, 1.2); poly(ctx, [...tp, tp[0]], P, 1.2); b.forEach((p, i) => poly(ctx, [p, tp[i]], P, 1.2));
+    const top = P([0, 1, 0]); dot(ctx, top[0], top[1], 2.6); label(ctx, top[0] + 10, top[1] - 4, 'SANDBOX · SCOPED · TORN DOWN ON EXIT', .6 + .3 * lift);
+  },
+  rings(cv, t) {
+    const { ctx, w, h } = view(cv); const sc = Math.min(w, h) * .33;
+    const P = projector(w, h, sc, p => rX(rY(p, .75 + Math.sin(t * .18) * .12), .2), .52);
+    poly(ctx, [[-2, 0, 0], [2, 0, 0]], P, .7);
+    const xs = [-1.4, -.7, 0, .7, 1.4], gate = 3;
+    const cyc = (t % 6) / 6; let px;
+    if (cyc < .45) px = -2 + (cyc / .45) * (xs[gate] + 2); else if (cyc < .65) px = xs[gate]; else px = xs[gate] + ((cyc - .65) / .35) * (2 - xs[gate]);
+    xs.forEach((x, i) => {
+      const isG = i === gate, held = isG && cyc >= .45 && cyc < .65;
+      poly(ctx, circle(64, a => [x, .62 * Math.sin(a), .62 * Math.cos(a)]), P, isG ? (held ? 1.6 : 1) : .42, isG ? 1.3 : 1);
+      if (isG) { const q = P([x, .62, 0]); label(ctx, q[0] - 30, q[1] - 12, held ? 'WAITING · PLATFORM LEAD' : 'GATE · SIGN-OFF', held ? 1 : .6); }
+    });
+    const q = P([px, 0, 0]); dot(ctx, q[0], q[1], 3.6);
+  },
+};
+const wireEls = [...document.querySelectorAll('canvas[data-wire]')].map(cv => { const o = { cv, f: WIRES[cv.dataset.wire], vis: false }; new IntersectionObserver(([e]) => o.vis = e.isIntersecting).observe(cv); return o; });
+
+/* ---------- Anatomy stage ---------- */
+const steps = [...document.querySelectorAll('#steps button')];
+const STN = ['TRIGGER · PAY-482', 'AGENTS · HARNESS SANDBOX', 'SIGN-OFF · PLATFORM LEAD', 'EVIDENCE · RED BEFORE, GREEN AFTER', 'ARTEFACTS · PR, TESTS, RUN RECORD'];
+let active = 0, activeAt = 0, manual = 0;
+steps.forEach((b, i) => b.addEventListener('click', () => { setStep(i); manual = performance.now(); }));
+function setStep(i) { active = i; activeAt = performance.now(); steps.forEach((b, k) => b.classList.toggle('on', k === i)); }
+const anatCv = document.getElementById('anatomy-cv'); const anat = { vis: false, pos: 0 };
+new IntersectionObserver(([e]) => anat.vis = e.isIntersecting).observe(anatCv);
+function drawAnat(t) {
+  const { ctx, w, h } = view(anatCv); const sc = Math.min(w * .22, h * .36);
+  const P = projector(w, h, sc, p => rX(rY(p, -.35 + Math.sin(t * .1) * .05), .5), .6);
+  const R = 1.55;
+  poly(ctx, circle(120, a => [R * Math.cos(a), 0, R * Math.sin(a)]), P, .55);
+  poly(ctx, circle(120, a => [R * 1.18 * Math.cos(a), -.02, R * 1.18 * Math.sin(a)]), P, .16);
+  const ang = i => Math.PI * .5 + i / 5 * Math.PI * 2;
+  const target = active; anat.pos += ((target - anat.pos + 5) % 5 > 2.5 ? -((anat.pos - target + 5) % 5) : ((target - anat.pos + 5) % 5)) * .06;
+  anat.pos = (anat.pos + 5) % 5;
+  for (let i = 0; i < 5; i++) {
+    const a = ang(i), base = [R * Math.cos(a), 0, R * Math.sin(a)], q = P(base);
+    const on = i === active; const H = on ? .9 : .28;
+    poly(ctx, [base, [base[0], H, base[2]]], P, on ? 1.4 : .5);
+    const top = P([base[0], H, base[2]]);
+    if (on) {
+      poly(ctx, circle(40, u => [base[0] + .16 * Math.cos(u), H, base[2] + .16 * Math.sin(u)]), P, 1.4);
+      if (i === 2) for (const k of [1, 2]) poly(ctx, circle(40, u => [base[0] + .16 * k * 1.6 * Math.cos(u), 0, base[2] + .16 * k * 1.6 * Math.sin(u)]), P, .8 - .25 * k);
+      ctx.font = '400 10.5px "Geist Mono"'; ctx.fillStyle = 'rgba(236,234,228,.95)';
+      const s = STN[i], tw = ctx.measureText(s).width; const lx = Math.min(w - tw - 16, Math.max(16, top[0] - tw / 2));
+      ctx.fillText(s, lx, top[1] - 16);
+    }
+    dot(ctx, q[0], q[1], on ? 3.4 : 2.2, on ? 1 : .55);
+    label(ctx, q[0] - 6, q[1] + 20, '0' + (i + 1), on ? .9 : .4);
+  }
+  const ap = P([R * Math.cos(ang(anat.pos)), 0, R * Math.sin(ang(anat.pos))]);
+  ctx.strokeStyle = 'rgba(245,243,238,.9)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ap[0], ap[1], 8, 0, 7); ctx.stroke();
+}
+
+/* ---------- 8x drawing ---------- */
+const eightCv = document.getElementById('eight-cv'); const e8 = { vis: false };
+new IntersectionObserver(([e]) => e8.vis = e.isIntersecting).observe(eightCv);
+function drawEight(t) {
+  const { ctx, w, h } = view(eightCv); const small = w < 600;
+  const ell = (cx, cy, rx, ry, a0 = 0, a1 = 7, al = .55) => { ctx.strokeStyle = `rgba(236,234,228,${al})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, a0, a1); ctx.stroke(); };
+  const bigR = small ? w * .2 : Math.min(w * .17, h * .3), cy = h * .5;
+  const bx = small ? w * .26 : w * .24;
+  ell(bx, cy, bigR, bigR * .38);
+  ell(bx, cy, bigR * 1.12, bigR * .43, 0, 7, .14);
+  const a = (t / 8) * Math.PI * 2; dot(ctx, bx + bigR * Math.cos(a), cy + bigR * .38 * Math.sin(a), 3.2);
+  label(ctx, bx - bigR, cy + bigR * .38 + 34, 'ONE RELEASE CYCLE', .6);
+  const sx = small ? w * .55 : w * .52, ex = w * .92, n = 8, gap = (ex - sx) / n, r = gap * .38;
+  for (let i = 0; i < n; i++) {
+    const cx = sx + gap * (i + .5); ell(cx, cy, r, r * .38, 0, 7, .5);
+    const b = (t / 1 + i * .13) * Math.PI * 2; dot(ctx, cx + r * Math.cos(b), cy + r * .38 * Math.sin(b), 2.2, .95);
+  }
+  ctx.strokeStyle = 'rgba(236,234,228,.18)'; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(sx, cy + r + 18); ctx.lineTo(ex, cy + r + 18); ctx.stroke(); ctx.setLineDash([]);
+  label(ctx, sx, cy + bigR * .38 + 34, 'UP TO 8 IN THE SAME TIME', .85);
+  label(ctx, 24, 32, 'CYCLE TIME · PER WORKFLOW', .5);
+}
+
+/* ---------- Use cases ---------- */
+const UC = [
+  ['Plan', 'Plan and specify', 'Epics expanded into stories, and options papers with cost, blast radius and risk.', 2],
+  ['Build', 'Forward engineering', 'Stories implemented, tested and raised as reviewed pull requests.', 6],
+  ['Assure', 'Quality engineering', 'Test estates generated, migrated and kept current, with coverage mapped to risk.', 5],
+  ['Secure', 'Non-functional assurance', 'Findings taken to remediated and verified, with audit evidence from the record.', 6],
+  ['Modernise', 'Modernisation and migration', 'Frameworks, legacy programs and databases moved, with equivalence proven per unit.', 3],
+  ['Operate', 'Fleet operations', 'One change applied across the estate in managed waves, closed per repository.', 5],
+  ['Run', 'Run and operate', 'Incidents triaged against the live codebase under a human commander.', 4],
+  ['Assess', 'One-off assessments', 'Fixed-scope assessments that read an estate and produce a ranked, evidenced backlog.', 2],
+];
+document.getElementById('uc').innerHTML = UC.map(([t, h, d, n]) => `<a href="#"><span class="t">${t}</span><span class="h">${h}</span><span class="d">${d}</span><span class="w">${n} workflows <em>↗</em></span></a>`).join('');
+
+/* ---------- Loop ---------- */
+const t0 = performance.now(); let last = 0;
+function frame(now) {
+  const t = (now - t0) / 1000;
+  wireEls.forEach(o => { if (o.vis) o.f(o.cv, t); });
+  if (anat.vis) { if (now - activeAt > 3400 && now - manual > 9000) setStep((active + 1) % 5); drawAnat(t); }
+  if (e8.vis) drawEight(t);
+}
+function loop(now) { requestAnimationFrame(loop); if (document.hidden || now - last < 33) return; last = now; frame(now); }
+document.fonts.ready.then(() => {
+  if (reduce) { wireEls.forEach(o => o.vis = true); anat.vis = e8.vis = true; frame(t0 + 6000); return; }
+  requestAnimationFrame(loop);
+});
+})();
+</script>
+</body>
+</html>

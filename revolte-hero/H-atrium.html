@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revolte · H Atrium</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{--bg:#0A0A09;--ink:#F2F0EB;--mid:#A9A69F;--dim:#6E6C66;--line:rgba(242,240,235,.1);--coral:#FF473A;
+  --lt:#E9E6DF;--lt2:#DEDAD1;--lk:#121211;--lmid:#5E5C57;--ldim:#8F8C85;--lline:rgba(18,18,17,.12)}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:"Geist",sans-serif}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.tags{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;font:500 10.5px/1 "Geist Mono",monospace;letter-spacing:.06em;color:rgba(242,240,235,.78);white-space:nowrap;opacity:0;will-change:transform,opacity;display:flex;align-items:center;gap:7px}
+.tag i{width:5px;height:5px;background:currentColor;display:block}
+.tag.c{color:var(--coral)}
+main{position:relative;z-index:3}
+.render main,.render .top,.render .grain,.render footer{display:none}
+
+/* Top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .6s var(--ease),color .6s var(--ease),box-shadow .6s var(--ease)}
+.top .nav{color:var(--ink)}
+.top .nav .btn.ghost{background:rgba(242,240,235,.08);box-shadow:inset 0 0 0 1px var(--line)}
+.top.scrolled{background:rgba(10,10,9,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.top.light{color:var(--lk)}
+.top.light .nav{color:var(--lk)}
+.top.light.scrolled{background:rgba(233,230,223,.8);box-shadow:0 1px 0 var(--lline)}
+.top.light .nav .btn.ghost{background:rgba(18,18,17,.06);box-shadow:inset 0 0 0 1px var(--lline)}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 24px 150px;position:relative}
+.eyebrow{font:500 11.5px/1 "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:26px;display:flex;align-items:center;gap:10px}
+.eyebrow b{width:6px;height:6px;background:var(--coral)}
+h1{font:300 clamp(42px,5.8vw,86px)/.98 "Geist",sans-serif;letter-spacing:-.05em;margin:0}
+h1 span{display:block}
+h1 .g{color:#8E8B84}
+.hero .sub{font:400 17px/1.5 "Geist";color:var(--mid);margin:22px 0 34px;letter-spacing:-.01em}
+.hero .composer{max-width:820px;border-radius:16px;padding:5px;background:rgba(242,240,235,.06);box-shadow:inset 0 0 0 1px rgba(242,240,235,.12),0 40px 100px -30px rgba(0,0,0,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.composer .core{border-radius:12px;background:rgba(16,16,15,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);text-align:left}
+.composer textarea{min-height:76px;font-size:18px}
+.composer .ph{color:#77746D;font-size:18px}
+.composer .chip{background:rgba(242,240,235,.07);color:#C9C6BF}
+.composer .tools span{color:#8E8B84}
+.composer .send{background:var(--coral);color:#fff;border-radius:9px}
+.composer .send .ic{background:rgba(0,0,0,.18);border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;max-width:820px}
+.chips button{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:8px;border:0;background:rgba(242,240,235,.05);box-shadow:inset 0 0 0 1px var(--line);font:400 13px/1 "Geist";color:#C9C6BF;transition:background .4s var(--ease)}
+.chips button:hover{background:rgba(242,240,235,.1)}
+.chips svg{width:13px;height:13px}
+.alt{margin-top:22px;font-size:13px;color:var(--dim)}
+.alt a{color:var(--ink);border-bottom:1px solid rgba(242,240,235,.3);padding-bottom:2px}
+.hfoot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 40px}
+.cust{display:flex;align-items:center;gap:34px}
+.cust .ttl{font:500 10.5px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.cust img{filter:brightness(0) invert(1);opacity:.62;width:auto}
+.cust img.raw{filter:none}
+.trust{display:flex;gap:18px;font:500 10.5px/1 "Geist Mono",monospace;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust img{height:20px;width:20px;border-radius:50%}
+.cue{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);font:500 10px/1 "Geist Mono",monospace;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue i{width:1px;height:28px;background:linear-gradient(var(--dim),transparent);animation:cue 2.4s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* Chapters: the run */
+.ch{overflow-x:clip;min-height:130vh;display:flex;align-items:center;padding:0 40px;position:relative}
+.ch .box{max-width:420px;position:sticky;top:30vh}
+.ch .box::before{content:"";position:absolute;inset:-70px -90px;background:radial-gradient(closest-side,rgba(10,10,9,.82),rgba(10,10,9,.5) 60%,transparent);z-index:-1;pointer-events:none}
+.ch.r{justify-content:flex-end}
+.ch .n{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.12em;color:var(--dim);display:flex;gap:12px;align-items:center;margin-bottom:22px;text-transform:uppercase}
+.ch .n b{font-weight:500;color:var(--ink)}
+.ch .n i{flex:0 0 40px;height:1px;background:var(--line)}
+.ch h2{font:300 clamp(32px,3.4vw,48px)/1.02 "Geist";letter-spacing:-.045em;margin:0 0 18px}
+.ch p{font-size:16px;line-height:1.55;color:var(--mid);margin:0;max-width:380px}
+.ch .meta{margin-top:24px;display:flex;flex-direction:column;gap:8px;font:400 12px/1.3 "Geist Mono",monospace;color:var(--dim)}
+.ch .meta span{display:flex;gap:10px;align-items:center}
+.ch .meta img{width:14px;height:14px}
+.ch .meta .ok{color:#B9B6AE}
+.ch .box{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out)}
+.ch.in .box{opacity:1;transform:none}
+.gatecard{margin-top:26px;background:rgba(16,16,15,.86);box-shadow:inset 0 0 0 1px rgba(255,71,58,.35);border-radius:12px;padding:16px 16px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:380px}
+.gatecard .hd{display:flex;align-items:center;justify-content:space-between;font:500 11px/1 "Geist Mono",monospace;letter-spacing:.06em;color:var(--coral);text-transform:uppercase}
+.gatecard .hd span:last-child{color:var(--dim)}
+.gatecard .tt{font-size:15px;margin:12px 0 4px;color:var(--ink)}
+.gatecard .ss{font:400 12px/1.5 "Geist Mono",monospace;color:var(--dim)}
+.gatecard .ac{display:flex;gap:8px;margin-top:14px}
+.gatecard .ac a{height:32px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;font-size:13px;font-weight:500}
+.gatecard .ac .y{background:var(--coral);color:#fff}
+.gatecard .ac .v{box-shadow:inset 0 0 0 1px var(--line);color:#C9C6BF}
+
+/* Light half: after the gate opens */
+.lt{background:var(--lt);color:var(--lk);position:relative;padding-bottom:40px}
+.lt::after{content:"";position:absolute;left:0;right:0;top:100%;height:200px;background:linear-gradient(var(--lt),rgba(233,230,223,0));pointer-events:none}
+.lt .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.sec{padding:140px 0 0}
+.kick{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ldim);margin-bottom:22px}
+.lt h2{font:300 clamp(34px,4vw,58px)/1.02 "Geist";letter-spacing:-.045em;margin:0;max-width:900px}
+.lt h2 .g{color:var(--ldim)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+/* Shipped banner, the seam between dark and light */
+.shipped{min-height:120vh;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:0 24px 18vh}
+.shipped .box{opacity:0}
+.shipped .n{font:500 11px/1 "Geist Mono",monospace;letter-spacing:.12em;color:var(--lmid);text-transform:uppercase;margin-bottom:22px}
+.shipped h2{font:300 clamp(40px,5.4vw,80px)/.98 "Geist";letter-spacing:-.05em;margin:0;color:var(--lk)}
+.shipped p{font-size:17px;color:var(--lmid);margin:20px auto 0;max-width:520px;line-height:1.5}
+.shipped .eight{display:inline-flex;align-items:baseline;gap:10px;margin-top:30px;padding:12px 18px;border-radius:10px;background:rgba(18,18,17,.05);box-shadow:inset 0 0 0 1px var(--lline);font-size:14px;color:var(--lk)}
+.shipped .eight b{font:400 28px/1 "Geist";letter-spacing:-.04em}
+
+/* Platform */
+.plat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--lline)}
+.plat > div{padding:30px 28px 34px 0;border-bottom:1px solid var(--lline);position:relative}
+.plat > div + div{padding-left:28px}
+.plat > div:nth-child(3n+1){padding-left:0}
+.plat > div:not(:nth-child(3n)){border-right:1px solid var(--lline)}
+.plat img{width:22px;height:22px;display:block;padding:11px;box-sizing:content-box;margin-bottom:28px;border-radius:10px;background:#121211}
+.plat h3{font:500 17px/1.2 "Geist";letter-spacing:-.015em;margin:0 0 8px}
+.plat p{margin:0;font-size:14.5px;line-height:1.5;color:var(--lmid);max-width:330px}
+.vid{margin-top:72px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center}
+.vid .fr{position:relative;border-radius:14px;overflow:hidden;background:#0A0A09;aspect-ratio:16/9;box-shadow:0 40px 80px -50px rgba(0,0,0,.5)}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid .fr .lb{position:absolute;left:16px;top:14px;font:500 10.5px/1 "Geist Mono",monospace;letter-spacing:.08em;color:rgba(242,240,235,.7);text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.vid .fr .lb i{width:6px;height:6px;background:var(--coral)}
+.vid h3{font:300 30px/1.08 "Geist";letter-spacing:-.04em;margin:0 0 14px}
+.vid p{font-size:15px;line-height:1.55;color:var(--lmid);margin:0 0 20px}
+.vid ul{list-style:none;margin:0;padding:0;font:400 12.5px/1.4 "Geist Mono",monospace;color:var(--lmid)}
+.vid li{padding:10px 0;border-top:1px solid var(--lline);display:flex;justify-content:space-between;gap:16px}
+.vid li span:last-child{color:var(--lk)}
+
+/* Use cases */
+.uc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--lline)}
+.uc a{padding:22px 20px 24px 0;border-bottom:1px solid var(--lline);display:flex;flex-direction:column;gap:30px;transition:background .5s var(--ease)}
+.uc a + a{padding-left:20px}
+.uc a:nth-child(4n+1){padding-left:0}
+.uc a:not(:nth-child(4n)){border-right:1px solid var(--lline)}
+.uc .k{font:500 10.5px/1 "Geist Mono",monospace;letter-spacing:.1em;color:var(--ldim);text-transform:uppercase;display:flex;justify-content:space-between}
+.uc b{font:400 18px/1.2 "Geist";letter-spacing:-.02em}
+.uc a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* Enterprise */
+.ent{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;margin-top:0}
+.rows{border-top:1px solid var(--lline)}
+.rows > div{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--lline)}
+.rows img{width:34px;height:34px;display:block}
+.rows .sq{width:34px;height:34px;border-radius:50%;background:var(--lk);display:grid;place-items:center}
+.rows .sq img{width:18px;height:18px;filter:brightness(0) invert(1)}
+.rows b{font:500 16px/1.2 "Geist";letter-spacing:-.01em}
+.rows span{font-size:14px;color:var(--lmid);line-height:1.45}
+.rows .cl{display:flex;gap:16px;align-items:center}
+.rows .cl img{height:18px;width:auto}
+.wall{margin-top:120px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--lline);border-left:1px solid var(--lline)}
+.wall > div{height:108px;display:grid;place-items:center;border-right:1px solid var(--lline);border-bottom:1px solid var(--lline)}
+.wall img{max-height:24px;max-width:58%;width:auto;filter:brightness(0);opacity:.78}
+.wall .lab{font:500 10.5px/1.4 "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ldim);padding:0 18px;text-align:left;justify-self:start}
+.strip2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--lline)}
+.strip2 > div{padding:24px 24px 26px 0;border-right:1px solid var(--lline)}
+.strip2 > div + div{padding-left:24px}
+.strip2 > div:last-child{border-right:0}
+.strip2 .k{font:500 10.5px/1 "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ldim);margin-bottom:18px}
+.strip2 .lg{display:flex;flex-wrap:wrap;gap:10px}
+.strip2 .lg span{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:8px;background:rgba(18,18,17,.05);box-shadow:inset 0 0 0 1px var(--lline);font-size:13.5px}
+.strip2 .lg img{height:15px;width:auto}
+.strip2 .lg .blk{filter:brightness(0)}
+.strip2 .aw{font-size:15px;line-height:1.5}
+.strip2 .aw b{font-weight:500}
+
+/* Final */
+.final{min-height:110vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:160px 24px 120px;color:var(--lk)}
+.final h2{font:300 clamp(38px,4.8vw,72px)/1 "Geist";letter-spacing:-.05em;margin:0 0 34px}
+.final h2 .g{color:var(--ldim)}
+.final .composer{max-width:820px;border-radius:16px;padding:5px;background:rgba(18,18,17,.05);box-shadow:inset 0 0 0 1px var(--lline),0 40px 100px -40px rgba(0,0,0,.35)}
+.final .composer .core{background:#F7F5F0}
+.final .composer .ph{color:#9A978F}
+.final .composer .chip{background:rgba(18,18,17,.06);color:#3C3B38}
+.final .composer .tools span{color:#6E6C66}
+.final .alt{color:var(--lmid)}
+.final .alt a{color:var(--lk);border-color:rgba(18,18,17,.3)}
+footer{background:var(--lt);color:var(--lmid);border-top:1px solid var(--lline);position:relative;z-index:3}
+footer .wrap{max-width:1280px;margin:0 auto;padding:36px 40px 44px;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:13px}
+footer .lg svg{height:18px;width:auto;color:var(--lk);display:block}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero{padding:88px 16px 210px}
+  .hero .sub{font-size:15.5px;margin:18px 0 26px}
+  .eyebrow{font-size:10px;letter-spacing:.06em;gap:8px}
+  .composer textarea,.composer .ph{font-size:16px}
+  .composer textarea{min-height:64px}
+  .chips button:nth-child(n+4){display:none}
+  .hfoot{flex-direction:column;align-items:flex-start;padding:16px;gap:14px}
+  .cust{gap:18px;flex-wrap:wrap}
+  .cust .ttl{width:100%}
+  .trust{flex-wrap:wrap;gap:10px 14px}
+  .cue{display:none}
+  .tags{display:none}
+  .ch{padding:0 16px;min-height:120vh;align-items:flex-end;padding-bottom:12vh}
+  .ch .box{position:relative;top:auto;background:rgba(10,10,9,.72);padding:22px 20px;border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .ch.r{justify-content:flex-start}
+  .lt .wrap{padding:0 16px}
+  .sec{padding-top:96px}
+  .plat{grid-template-columns:1fr}
+  .plat > div,.plat > div + div{padding:24px 0;border-right:0 !important}
+  .vid{grid-template-columns:1fr;gap:28px}
+  .uc{grid-template-columns:1fr 1fr}
+  .uc a,.uc a + a{padding:18px 12px 20px}
+  .uc a:nth-child(odd){padding-left:0}
+  .uc a:not(:nth-child(4n)){border-right:0}
+  .uc a:nth-child(odd){border-right:1px solid var(--lline)}
+  .ent{grid-template-columns:1fr;gap:28px}
+  .rows > div{grid-template-columns:40px 1fr;gap:6px 14px}
+  .rows > div > span,.rows .cl{grid-column:2}
+  .wall{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:80px}
+  .wall .lab{grid-column:1/-1;height:auto;padding:16px;justify-self:stretch}
+  .wall > div.lab{height:56px}
+  .strip2{grid-template-columns:1fr}
+  .strip2 > div,.strip2 > div + div{padding:22px 0;border-right:0;border-bottom:1px solid var(--lline)}
+  .final{padding:120px 16px 90px}
+  footer .wrap{flex-direction:column;align-items:flex-start;padding:28px 16px 36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv,.ch .box,.shipped .box{opacity:1;transform:none;transition:none}
+  .cue i{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="tags" id="tags" aria-hidden="true"></div>
+<div class="top" id="top"><div data-nav></div></div>
+
+<main>
+<!-- Hero: the entrance -->
+<section class="hero" data-cam="6">
+  <div class="eyebrow rise d1"><b></b>The AI SDLC Platform for engineering teams</div>
+  <h1 class="rise d2"><span>Your always-on</span><span class="g">Software Factory.</span></h1>
+  <p class="sub rise d3">Describe the engineering work. Revolte runs it end to end, and you sign off.</p>
+  <div class="rise d4" style="width:100%;display:flex;justify-content:center"><div data-composer data-send-label="Start free"></div></div>
+  <div class="chips rise d5" id="chips"></div>
+  <div class="alt rise d5">Or <a href="https://revolte.ai/contact">book a demo</a> for your team</div>
+  <div class="cue rise d5"><i></i>Follow a run</div>
+  <div class="hfoot rise d5">
+    <div class="cust"><span class="ttl">Trusted by</span><img src="logos/fiserv.svg" alt="Fiserv" style="height:16px"><img src="logos/kaseya.svg" alt="Kaseya" style="height:21px"><img class="raw" src="logos/dcb-white.png" alt="DCB Bank" style="height:13px;opacity:.62"><img src="logos/mohawk.svg" alt="Mohawk" style="height:19px"><img src="logos/lucid.svg" alt="Lucid" style="height:19px"></div>
+    <div class="trust"><span><img src="logos/aicpa.svg" alt="">SOC 2 Type 2</span><span><img src="logos/gdpr-1.svg" alt="">GDPR</span><span>Zero code retention</span><span>BYOC</span></div>
+  </div>
+</section>
+
+<!-- The run, one chamber at a time -->
+<section class="ch" data-cam="-8">
+  <div class="box">
+    <div class="n"><b>01</b><i></i>Plan</div>
+    <h2>It reads the work, then writes the plan.</h2>
+    <p>Before anything runs, Revolte reads the ticket, the code it touches and your team's standards, and lays the steps out for you to see.</p>
+    <div class="meta"><span><img src="logos/jira.svg" alt="">PAY-482 read</span><span><img src="logos/rv-context.svg" alt="">Context: 41 services, 3 owners</span><span class="ok">Plan ready, 5 steps</span></div>
+  </div>
+</section>
+
+<section class="ch r" data-cam="-25">
+  <div class="box">
+    <div class="n"><b>02</b><i></i>Build and test</div>
+    <h2>Build and test run side by side.</h2>
+    <p>Long-running agents take each step in its own sandbox inside the Revolte Harness. Branches build and test in parallel, and every action is logged.</p>
+    <div class="meta"><span>4 sandboxes, scoped permissions</span><span class="ok">248 tests passed</span></div>
+  </div>
+</section>
+
+<section class="ch" data-cam="-46">
+  <div class="box">
+    <div class="n"><b>03</b><i></i>Checks</div>
+    <h2>Every change passes the same checks.</h2>
+    <p>Tests, security scans and policy checks run on every branch. A failure loops back into the run, never forward to you.</p>
+    <div class="meta"><span class="ok">Tests green</span><span class="ok">Security scan clean</span><span class="ok">Policy: 12 of 12</span></div>
+  </div>
+</section>
+
+<section class="ch r" data-cam="-63">
+  <div class="box">
+    <div class="n"><b style="color:var(--coral)">04</b><i></i>Human gate</div>
+    <h2>Nothing ships without a person.</h2>
+    <p>The run stops at the gate. A named approver reads the evidence and signs off, or sends it back.</p>
+    <div class="gatecard">
+      <div class="hd"><span>Waiting for your sign-off</span><span>00:12:40</span></div>
+      <div class="tt">Upgrade Spring Boot to 3.3 across payments</div>
+      <div class="ss">PR #3172 · 14 repos · evidence attached</div>
+      <div class="ac"><a class="y" href="https://console.revolte.ai/auth/signup">Approve</a><a class="v" href="https://console.revolte.ai/auth/signup">View evidence</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="shipped" data-cam="-84" data-light>
+  <div class="box">
+    <div class="n">05 · Shipped</div>
+    <h2>Signed off. Shipped.</h2>
+    <p>The release goes out with its record: the plan, the logs, the checks and who approved it.</p>
+    <div class="eight"><b>8x</b>Up to 8x faster release cycles</div>
+  </div>
+</section>
+
+<div class="lt" data-cam="-92" data-light>
+<!-- Platform -->
+<section class="sec" id="platform">
+  <div class="wrap">
+    <div class="kick rv">Platform</div>
+    <h2 class="rv d1">One platform for the whole run. <span class="g">Each part you just walked through is a product you can use on its own.</span></h2>
+    <div class="plat">
+      <div class="rv"><img src="logos/rv-agentic-workflow.svg" alt=""><h3>Workflows and agents</h3><p>Workflow Studio and Saved Agents. Compose, fork and run, node by node.</p></div>
+      <div class="rv d1"><img src="logos/rv-context.svg" alt=""><h3>Context Studio</h3><p>Your codebase, standards and owners as a graph every run reads first.</p></div>
+      <div class="rv d2"><img src="logos/rv-harness.svg" alt=""><h3>Revolte Harness</h3><p>A sandbox per run with scoped permissions, in the cloud or locally.</p></div>
+      <div class="rv"><img src="logos/rv-idp.svg" alt=""><h3>IDP and Platform</h3><p>A portal for golden paths: browse workflows, run them, read the evidence.</p></div>
+      <div class="rv d1"><img src="logos/rv-delivery-intelligence.svg" alt=""><h3>Delivery Intelligence</h3><p>Outcome, cost and cycle time for every run, by workflow and team.</p></div>
+      <div class="rv d2"><img src="logos/rv-human-icon.svg" alt=""><h3>Governance</h3><p>Approval gates, named approvers, scoped permissions and an audit record.</p></div>
+    </div>
+    <div class="vid">
+      <div class="fr rv"><video id="vid" muted loop playsinline preload="none" poster="img/h-lanes-poster.jpg"><source src="img/h-lanes.mp4" type="video/mp4"></video><div class="lb"><i></i>Revolte Harness · 4 sandboxes</div></div>
+      <div class="rv d1">
+        <h3>Parallel by default.</h3>
+        <p>One intent becomes several branches of work. Each branch builds and tests in its own sandbox, then everything meets again at the checks.</p>
+        <ul><li><span>Sandboxes per run</span><span>Scoped, disposable</span></li><li><span>Where it runs</span><span>Your cloud or ours</span></li><li><span>What it keeps</span><span>The record, not your code</span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Use cases -->
+<section class="sec" id="usecases">
+  <div class="wrap">
+    <div class="kick rv">Use cases</div>
+    <h2 class="rv d1">Eight kinds of work, <span class="g">each a set of workflows with gates.</span></h2>
+    <div class="uc" id="uc"></div>
+  </div>
+</section>
+
+<!-- Enterprise -->
+<section class="sec" id="enterprise">
+  <div class="wrap">
+    <div class="ent">
+      <div>
+        <div class="kick rv">Enterprise</div>
+        <h2 class="rv d1">Built for the enterprise. <span class="g">The answers live on the platform.</span></h2>
+      </div>
+      <div class="rows rv d2">
+        <div><img src="logos/aicpa.svg" alt="AICPA SOC"><b>SOC 2 Type 2</b><span>Independently audited controls across the platform.</span></div>
+        <div><img src="logos/gdpr-1.svg" alt="GDPR"><b>GDPR</b><span>Data handling that meets GDPR, with a published Trust Center.</span></div>
+        <div><span class="sq"><img src="logos/security-batch.svg" alt=""></span><b>Zero code retention</b><span>Your code is read to do the work and is not kept afterwards.</span></div>
+        <div><span class="sq"><img src="logos/rv-harness.svg" alt=""></span><b>Bring your own cloud</b><span class="cl"><img src="logos/aws-runon.svg" alt="AWS"><img src="logos/gcloud.svg" alt="Google Cloud" style="height:15px"></span></div>
+        <div><span class="sq"><img src="logos/rv-human-icon.svg" alt=""></span><b>Governance</b><span>Named approvers, scoped permissions and an audit record for every run.</span></div>
+      </div>
+    </div>
+    <div class="wall rv">
+      <div class="lab">Trusted by engineering teams at</div>
+      <div><img src="logos/fiserv.svg" alt="Fiserv"></div>
+      <div><img src="logos/kaseya.svg" alt="Kaseya"></div>
+      <div><img src="logos/dcb-white.png" alt="DCB Bank" style="max-height:18px"></div>
+      <div><img src="logos/mohawk.svg" alt="Mohawk"></div>
+      <div><img src="logos/lucid.svg" alt="Lucid"></div>
+      <div><img src="logos/indium-1.svg" alt="Indium"></div>
+      <div><img src="logos/hedge-legal-1.svg" alt="Hedge Legal"></div>
+      <div><img src="logos/carbon-one.svg" alt="Carbon One"></div>
+      <div><img src="logos/PAMS-logo.svg" alt="PAMS"></div>
+      <div><img src="logos/swimlab-2.svg" alt="Swimlab"></div>
+      <div><img src="logos/hr-opal.svg" alt="HR Opal"></div>
+    </div>
+    <div class="strip2 rv">
+      <div><div class="k">Native</div><div class="lg"><span><img src="logos/jira.svg" alt="">Jira</span><span><img class="blk" src="logos/github.svg" alt="">GitHub</span><span><img src="logos/figma.svg" alt="">Figma</span></div></div>
+      <div><div class="k">Everything else</div><div class="lg"><span><img src="logos/mcp.svg" alt="">Any tool over MCP</span></div></div>
+      <div><div class="k">Recognition</div><div class="aw"><b>TiE50</b> Global Finalist 2026<br><b>Product Hunt</b> #4 Product of the Day</div></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<!-- Final -->
+<section class="final" data-cam="-102" data-light>
+  <h2 class="rv">Start with one piece of work. <span class="g">Watch it run.</span></h2>
+  <div class="rv d1" style="width:100%;display:flex;justify-content:center"><div data-composer data-send-label="Start free"></div></div>
+  <div class="alt rv d2">Or <a href="https://revolte.ai/contact">book a demo</a> for your team</div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="lg" href="#" id="flogo" aria-label="Revolte home"></a>
+    <nav><a href="#platform">Platform</a><a href="#usecases">Solutions</a><a href="#enterprise">Enterprise</a><a href="#">Pricing</a><a href="#">Docs</a><a href="#">Trust Center</a></nav>
+    <span>© 2026 Revolte</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+mount({ sendLabel: "Start free" });
+document.getElementById('flogo').innerHTML = LOGO;
+/* Workflow template chips fill the hero prompt */
+const CHIPS = [['Jira ticket to pull request', MARK.jira()], ['Figma to feature', MARK.figma()], ['Fix critical CVEs', ''], ['Upgrade a framework', ''], ['Write missing tests', '']];
+const chipsEl = document.getElementById('chips');
+chipsEl.innerHTML = CHIPS.map(([t, m]) => `<button type="button">${m}${t}</button>`).join('');
+chipsEl.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+  const ta = document.querySelector('.hero textarea'); ta.value = CHIPS[i][0] + ': '; ta.focus();
+}));
+/* Use cases */
+const UC = [['Plan', 'Plan and specify'], ['Build', 'Forward engineering'], ['Assure', 'Quality engineering'], ['Secure', 'Non-functional assurance'], ['Modernise', 'Modernisation and migration'], ['Operate', 'Fleet operations'], ['Run', 'Run and operate'], ['Assess', 'One-off assessments']];
+document.getElementById('uc').innerHTML = UC.map(([k, t], i) => `<a href="#" class="rv d${i % 4}"><span class="k"><span>${k}</span><span>0${i + 1}</span></span><b>${t}</b></a>`).join('');
+/* Reveals */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('.rv,.ch,.shipped').forEach(el => io.observe(el));
+/* Video plays only on screen */
+const vid = document.getElementById('vid');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([e]) => { if (e.isIntersecting) { vid.preload = 'auto'; vid.play().catch(() => {}); } else vid.pause(); }).observe(vid);
+/* Top bar state */
+const topBar = document.getElementById('top'), lightStart = document.querySelector('.shipped');
+function bar() {
+  topBar.classList.toggle('scrolled', scrollY > 40);
+  const L = lightStart.getBoundingClientRect().top + lightStart.offsetHeight * .45 < 72;
+  topBar.classList.toggle('light', L);
+  document.documentElement.style.background = document.body.style.background = L ? '#E9E6DF' : '';
+}
+addEventListener('scroll', bar, { passive: true }); bar();
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = () => innerWidth < 700;
+const params = new URLSearchParams(location.search);
+const RENDER = params.has('render'); // offline capture mode for the video loop
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: RENDER });
+renderer.setClearColor(0x0A0A09, 1);
+const scene = new THREE.Scene();
+const DARK = new THREE.Color(0x0A0A09), LIGHT = new THREE.Color(0xE9E6DF);
+scene.fog = new THREE.Fog(DARK.clone(), 3, 34);
+const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 140);
+
+/* Corridor dimensions */
+const W = 4.6, FLOOR = -1.7, CEIL = 3.4, END = -118;
+const INK = new THREE.Color(0xF2F0EB), INK_D = new THREE.Color(0x121211);
+const CORAL = new THREE.Color(0xFF473A);
+
+/* Plaster material from the generated texture */
+const tex = new THREE.TextureLoader().load('img/h-plaster.jpg');
+tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace;
+const wallMat = new THREE.MeshStandardMaterial({ color: 0x2a2926, map: tex, roughness: 1, metalness: 0 });
+const floorMat = new THREE.MeshStandardMaterial({ color: 0x1d1c1a, map: tex, roughness: .82, metalness: .05 });
+const len = 8 - END;
+function plane(w, h, mat, rep) { const t = tex.clone(); t.needsUpdate = true; t.repeat.set(rep[0], rep[1]); const m = mat.clone(); m.map = t; return new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); }
+const floor = plane(W * 2, len, floorMat, [2, len / 4]); floor.rotation.x = -Math.PI / 2; floor.position.set(0, FLOOR, (8 + END) / 2); scene.add(floor);
+const wl = plane(len, CEIL - FLOOR, wallMat, [len / 4, 1.3]); wl.rotation.y = Math.PI / 2; wl.position.set(-W, (CEIL + FLOOR) / 2, (8 + END) / 2); scene.add(wl);
+const wr = wl.clone(); wr.material = wl.material; wr.rotation.y = -Math.PI / 2; wr.position.x = W; scene.add(wr);
+const walls = [floor, wl, wr];
+
+const amb = new THREE.AmbientLight(0xffffff, .35); scene.add(amb);
+const lights = [];
+for (const [z, c, i] of [[2, 0xFFF6EA, 14], [-16, 0xFFF6EA, 12], [-34, 0xFFF6EA, 12], [-54, 0xFFF6EA, 10], [-69, 0xFF5A45, 5]]) {
+  const p = new THREE.PointLight(c, i, 16, 1.6); p.position.set(0, CEIL - .4, z); scene.add(p); lights.push(p);
+}
+
+/* Line materials that can switch from light-on-dark to dark-on-light */
+const lineMats = [];
+function lm(op, color = INK) { const m = new THREE.LineBasicMaterial({ color: color.clone(), transparent: true, opacity: op, fog: true }); m.userData.base = op; m.userData.c = color; lineMats.push(m); return m; }
+function rect(x0, y0, x1, y1, z) { return [x0, y0, z, x1, y0, z, x1, y0, z, x1, y1, z, x1, y1, z, x0, y1, z, x0, y1, z, x0, y0, z]; }
+function segs(arr, mat) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); const l = new THREE.LineSegments(g, mat); scene.add(l); return l; }
+
+/* Rhythm of portal frames along the corridor, brighter at each chamber */
+const rhythm = [], strong = [];
+for (let z = 0; z > END; z -= 4) { const s = [0, -16, -34, -54].includes(z); (s ? strong : rhythm).push(...rect(-W + .02, FLOOR + .01, W - .02, CEIL - .02, z)); }
+segs(rhythm, lm(.13)); segs(strong, lm(.36));
+/* Floor seams: long lines and cross joints */
+const fl = [];
+for (let x = -W; x <= W + .01; x += W / 3) fl.push(x, FLOOR + .005, 8, x, FLOOR + .005, END);
+for (let z = 8; z > END; z -= 2) fl.push(-W, FLOOR + .005, z, W, FLOOR + .005, z);
+segs(fl, lm(.07));
+/* Wall reveals: a thin horizontal line at head height */
+segs([-W + .01, 1.4, 8, -W + .01, 1.4, END, W - .01, 1.4, 8, W - .01, 1.4, END], lm(.12));
+
+/* Chamber 1, plan: five floating plates, stepping back */
+const planGroup = new THREE.Group(); scene.add(planGroup);
+const plateMat = new THREE.MeshStandardMaterial({ color: 0x1b1a18, roughness: .7, transparent: true, opacity: .92 });
+const plates = [];
+for (let i = 0; i < 5; i++) {
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, .05, .9), plateMat); g.add(m);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), lm(.55)); g.add(e);
+  g.position.set(2.1, 1.5 - i * .62, -17 - i * .5); g.rotation.set(.18, -.35, 0);
+  planGroup.add(g); plates.push(g);
+}
+
+/* Workflow paths drawn on the floor: one intent fans into four lanes, meets again at the checks, ends at the gate */
+const Y = FLOOR + .02, GZ = -72;
+const lanesX = [-2.4, -.8, .8, 2.4];
+const paths = lanesX.map(x => new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0, Y, -6), new THREE.Vector3(0, Y, -12), new THREE.Vector3(0, Y, -19),
+  new THREE.Vector3(x * .7, Y, -25), new THREE.Vector3(x, Y, -29), new THREE.Vector3(x, Y, -41),
+  new THREE.Vector3(x * .6, Y, -46), new THREE.Vector3(0, Y, -50.5), new THREE.Vector3(0, Y, -60), new THREE.Vector3(0, Y, GZ + .3)
+], false, 'centripetal', .5));
+const pathMat = lm(.42);
+paths.forEach(c => { const pts = c.getSpacedPoints(260); const g = new THREE.BufferGeometry().setFromPoints(pts); scene.add(new THREE.Line(g, pathMat)); });
+/* Sandboxes: open boxes around each lane in the build chamber */
+const sbx = [];
+lanesX.forEach(x => sbx.push(...rect(x - .55, FLOOR, x + .55, FLOOR + 1.1, -30), ...rect(x - .55, FLOOR, x + .55, FLOOR + 1.1, -40),
+  x - .55, FLOOR + 1.1, -30, x - .55, FLOOR + 1.1, -40, x + .55, FLOOR + 1.1, -30, x + .55, FLOOR + 1.1, -40));
+segs(sbx, lm(.3));
+/* Checks: three frames the run passes through */
+const checks = [-53.5, -57, -60.5].map(z => { const m = lm(.25); segs(rect(-1.5, FLOOR, 1.5, FLOOR + 2.4, z), m); return { z, m, hit: 0 }; });
+/* The gate: a wall with a doorway, coral frame, two sliding panels */
+const gateWall = new THREE.Group(); scene.add(gateWall);
+const gw = wallMat.clone(); gw.color = new THREE.Color(0x242320);
+const DW = 1.6, DH = 3.0;
+const gL = new THREE.Mesh(new THREE.BoxGeometry(W - DW, CEIL - FLOOR, .3), gw); gL.position.set(-(W + DW) / 2, (CEIL + FLOOR) / 2, GZ); gateWall.add(gL);
+const gR = gL.clone(); gR.position.x = (W + DW) / 2; gateWall.add(gR);
+const gT = new THREE.Mesh(new THREE.BoxGeometry(DW * 2, CEIL - FLOOR - DH, .3), gw); gT.position.set(0, FLOOR + DH + (CEIL - FLOOR - DH) / 2, GZ); gateWall.add(gT);
+const coralMat = new THREE.LineBasicMaterial({ color: CORAL, transparent: true, opacity: .95, fog: true });
+const gateFrame = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(rect(-DW, FLOOR, DW, FLOOR + DH, GZ + .16), 3)), coralMat); scene.add(gateFrame);
+const doorMat = new THREE.MeshStandardMaterial({ color: 0x151413, roughness: .55, metalness: .1 });
+const doors = [-1, 1].map(s => { const d = new THREE.Mesh(new THREE.BoxGeometry(DW, DH, .08), doorMat); d.position.set(s * DW / 2, FLOOR + DH / 2, GZ); scene.add(d);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(d.geometry), new THREE.LineBasicMaterial({ color: CORAL, transparent: true, opacity: .45 })); d.add(e); return d; });
+/* Beyond the gate: open space, a few tall frames receding */
+const far = []; for (let z = -82; z > END; z -= 7) far.push(...rect(-W + .02, FLOOR, W - .02, CEIL, z));
+segs(far, lm(.2));
+
+/* Pulses: units of work moving along the lanes */
+const N = 26, TRAIL = 12;
+const pg = new THREE.BoxGeometry(.045, .02, .16);
+const pmat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 1, fog: false });
+const pulses = new THREE.InstancedMesh(pg, pmat, N * TRAIL); pulses.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+pulses.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(N * TRAIL * 3), 3);
+scene.add(pulses);
+const P = Array.from({ length: N }, (_, i) => ({ lane: i % 4, t: (i / N), speed: .028 + ((i * 37) % 10) / 900 }));
+const dummy = new THREE.Object3D(), tmp = new THREE.Vector3(), tan = new THREE.Vector3(), col = new THREE.Color();
+
+/* Projected labels */
+const tagsEl = document.getElementById('tags');
+const TAGS = [
+  ['Read PAY-482', .55, 1.5, -16.6], ['Map affected services', .55, .88, -17.1], ['Plan the change', .55, .26, -17.6], ['Write tests first', .55, -.36, -18.1], ['Open a pull request', .55, -.98, -18.6],
+  ['Build', -2.4, FLOOR + 1.3, -30], ['Test', -.8, FLOOR + 1.3, -30], ['Build', .8, FLOOR + 1.3, -30], ['Test', 2.4, FLOOR + 1.3, -30],
+  ['Tests', 1.6, FLOOR + 2.5, -53.5], ['Security scan', 1.6, FLOOR + 2.5, -57], ['Policy', 1.6, FLOOR + 2.5, -60.5],
+  ['Human gate', DW + .1, FLOOR + DH + .15, GZ + .2, 'c'],
+].map(([t, x, y, z, c]) => { const d = document.createElement('div'); d.className = 'tag' + (c ? ' c' : ''); d.innerHTML = `<i></i>${t}`; tagsEl.appendChild(d); return { d, v: new THREE.Vector3(x, y, z) }; });
+
+/* Scroll to camera: interpolate between section anchors */
+const anchors = [...document.querySelectorAll('[data-cam]')];
+let A = [];
+function measure() { A = anchors.map(el => { const r = el.getBoundingClientRect(); return { y: r.top + scrollY + Math.min(r.height, innerHeight * 1.2) / 2, z: +el.dataset.cam }; }); }
+const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function targetZ() {
+  if (RENDER) return forcedZ;
+  const y = scrollY + innerHeight / 2;
+  if (y <= A[0].y) return A[0].z;
+  for (let i = 0; i < A.length - 1; i++) if (y < A[i + 1].y) { const t = sm(A[i].y, A[i + 1].y, y); return A[i].z + (A[i + 1].z - A[i].z) * t; }
+  return A[A.length - 1].z;
+}
+let forcedZ = 0;
+const shipBox = document.querySelector('.shipped .box'), topBar2 = document.getElementById('top');
+if (RENDER) document.documentElement.classList.add('render');
+let camZ = 6, mx = 0, my = 0, smx = 0, smy = 0;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+function size() {
+  const dpr = Math.min(devicePixelRatio || 1, small() ? 1.25 : 1.5);
+  renderer.setPixelRatio(RENDER ? 1 : dpr); renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth / innerHeight < .8 ? 68 : 52; camera.updateProjectionMatrix();
+  measure();
+}
+
+let simT = 0;
+function frame(dt) {
+  simT += dt;
+  const tz = targetZ();
+  camZ += (tz - camZ) * (RENDER || reduce ? 1 : Math.min(1, dt * 3.2));
+  smx += (mx - smx) * Math.min(1, dt * 2.5); smy += (my - smy) * Math.min(1, dt * 2.5);
+  /* Light transition after the gate */
+  const open = sm(-64.5, -70, camZ);
+  const lit = sm(-69, -79, camZ);
+  doors[0].position.x = -DW / 2 - open * (DW + .05); doors[1].position.x = DW / 2 + open * (DW + .05);
+  const bg = DARK.clone().lerp(LIGHT, lit);
+  scene.fog.color.copy(bg); renderer.setClearColor(bg, 1);
+  scene.fog.near = 3 + lit * 4; scene.fog.far = 34 + lit * 20;
+  for (const m of lineMats) { m.color.copy(m.userData.c).lerp(INK_D, lit); m.opacity = m.userData.base * (1 + lit * .6); }
+  for (const w of walls) w.material.color.setHex(w === floor ? 0x1d1c1a : 0x2a2926).lerp(new THREE.Color(0xCFCBC2), lit);
+  amb.intensity = .35 + lit * 4; for (const w of walls) { w.material.emissive.setHex(0xE4E0D8); w.material.emissiveIntensity = lit * .72; } gw.emissive.setHex(0xE4E0D8); gw.emissiveIntensity = lit * .7; lights.forEach(l => l.visible = lit < .5);
+  shipBox.style.opacity = RENDER ? 0 : sm(.55, .95, lit).toFixed(3);
+  gw.color.setHex(0x242320).lerp(new THREE.Color(0xC9C5BB), lit);
+
+  /* Camera: slight drift, look down the corridor; on the way through the gate keep centred */
+  const drift = reduce ? 0 : 1;
+  camera.position.set(smx * .5 * drift + Math.sin(simT * .21) * .08 * drift, .15 - smy * .25 * drift + Math.sin(simT * .17) * .05 * drift, camZ);
+  camera.lookAt(smx * .2 * drift, -.05, camZ - 10);
+
+  /* Plan plates breathe in as the camera nears */
+  plates.forEach((p, i) => { const k = sm(-3 + i * -.6, -10 + i * -.6, camZ) * (1 - sm(-17, -22, camZ) * .0); p.position.x = 2.1 + (1 - k) * 1.2; p.children[0].material.opacity = .92; p.visible = k > .01; p.scale.setScalar(.85 + k * .15); });
+
+  /* Pulses */
+  let n = 0;
+  const gateOpen = open > .6;
+  for (const p of P) {
+    p.t += p.speed * dt * (reduce ? 0 : 1);
+    const hold = !gateOpen && p.t > .985;
+    if (hold) p.t = .985 - (p.lane * .006);
+    if (p.t > 1) p.t -= 1;
+    const curve = paths[p.lane];
+    for (let k = 0; k < TRAIL; k++) {
+      const tt = Math.max(0, p.t - k * .0016);
+      curve.getPointAt(tt, tmp); curve.getTangentAt(tt, tan);
+      dummy.position.copy(tmp); dummy.position.y += .015;
+      dummy.lookAt(tmp.x + tan.x, tmp.y + .015, tmp.z + tan.z);
+      const s = (1 - k / TRAIL); dummy.scale.set(1, 1, s * (hold ? .5 : 1));
+      dummy.updateMatrix(); pulses.setMatrixAt(n, dummy.matrix);
+      const fade = sm(0, .02, p.t) * s;
+      if (hold) col.copy(CORAL).multiplyScalar(k ? 0 : 1); else col.setRGB(fade, fade, fade).lerp(INK_D, lit * fade);
+      pulses.setColorAt(n, col); n++;
+      if (k === 0) for (const c of checks) if (Math.abs(tmp.z - c.z) < .25) c.hit = 1;
+    }
+  }
+  pulses.instanceMatrix.needsUpdate = true; pulses.instanceColor.needsUpdate = true;
+  for (const c of checks) { c.hit = Math.max(0, c.hit - dt * 1.4); c.m.opacity = (.22 + c.hit * .7) * (1 + lit * .6); }
+  coralMat.opacity = .7 + .25 * Math.sin(simT * 2.2) * (reduce ? 0 : 1);
+
+  renderer.render(scene, camera);
+
+  /* Labels */
+  for (const t of TAGS) {
+    tmp.copy(t.v).project(camera);
+    const dz = camZ - t.v.z;
+    const sx = (tmp.x + 1) / 2 * innerWidth;
+    const vis = tmp.z < 1 && dz > 2.2 && dz < 17 && sx < innerWidth - 110 && sx > 8 ? sm(17, 11, dz) * sm(2.2, 4.5, dz) * (1 - lit) : 0;
+    t.d.style.opacity = vis.toFixed(3);
+    if (vis > 0) t.d.style.transform = `translate(${((tmp.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - tmp.y) / 2 * innerHeight).toFixed(1)}px)`;
+  }
+}
+
+size(); addEventListener('resize', size);
+addEventListener('load', measure);
+new ResizeObserver(measure).observe(document.body);
+let last = performance.now(), visible = true;
+const cover = document.querySelector('.lt');
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; last = performance.now(); });
+if (RENDER) {
+  window.__step = (dt, z) => { forcedZ = z; frame(dt); };
+} else if (reduce) {
+  const still = () => frame(1 / 30); still();
+  addEventListener('scroll', () => requestAnimationFrame(still), { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(still));
+} else {
+  (function loop(now) {
+    requestAnimationFrame(loop);
+    if (!visible || now - last < 32) return;
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    const r = cover.getBoundingClientRect();
+    if (r.top <= 0 && r.bottom >= innerHeight) { camZ = targetZ(); return; }
+    frame(dt);
+  })(performance.now());
+}
+</script>
+</body>
+</html>

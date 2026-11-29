@@ -1,0 +1,32 @@
+# Round 3 spec: full homepages, chat-first (shared by all builders)
+
+## What the user said (verbatim intent)
+- Scrap everything except 01 Signal.
+- The chat box IS the hero. Centred, large, the single focal point, like vibe-coding tools (Lovable, Base44, Bolt). Not left, not right, not beside a visual. Its job: acquisition. Visitors type, sign in, land in the product and try workflows.
+- Convey minimally that Revolte is workflow-based (not a code generator): e.g. workflow template chips under the box, a faint "Plan · Build · Test · Review · You sign off" path, a run preview once someone types.
+- The rest of the site: minimal yet enterprise, like wonderful.ai, giga.ai, wafer.ai. Keep the sitemap in mind but do not follow it slavishly. Full homepage, not just a hero. Each variation must look genuinely different from the others; do not repeat the same layout.
+
+## What the live references actually do (captured this session)
+- wafer.ai: centred hero over a warm dithered sky/cloud photo (visible pixel dither), thin white performance line with tiny mono labels across the bottom of the hero. Then near-black sections with hairline-bordered cells, each holding ONE fine white wireframe line drawing (torus, ellipses on an axis, a dome with points), tiny mono labels like "READY TO SHIP", "THROUGHPUT". Sticky floating pill nav. Step list (Find the bottlenecks / Try many paths / Ship the measured winner) where the active step is bright and the drawing on the right changes with it. Logo strip in white on black. Very restrained, 400 weight grotesk, small sizes.
+- giga.ai: mono/typewriter-feel headline "No time to wait.", black page with visible hairline vertical column grid running the full height, orange "SEE A DEMO" small caps button. Interactive chat demo panel ("waiting" > "working" > "customer typing") with step list on the left (01 The customer asks, 02 Giga checks the card...) synced to it; tiny mono status lines ("Identity verified", "Pre-approved for $15,000").
+- wonderful.ai/ai-os: black, centred headline over a sparse dot grid with tiny white chips ("Evals", "Skills") floating; architecture as plain stacked outline boxes (Security and Governance > Observability > Workflows > Building tools > Context / Models / Integrations); feature grid with hairline dividers and no cards; then a WHITE section "Built for the enterprise." with the rest of the sentence in grey, and plain rows: "Data protection ........ Zero data retention..." with small right-aligned grey text. Extremely plain, sells by clarity.
+- base44.com: centred headline, prompt box under it (placeholder "I want to build an app where...", + attach, Build mode dropdown, mic, orange send), chips under the box (App, Dashboard, Website, Mobile app, Online store). Then big-type feature list rows with circled arrows.
+
+## Revolte facts (do not change)
+Tagline "Your always-on Software Factory". Category "The AI SDLC Platform for engineering teams". Short description: "Revolte is an AI SDLC Platform: an always-on software factory where AI workflows and long-running agents deliver engineering work, and engineers sign off." Only stat: "Up to 8x faster release cycles". Trust: SOC 2 Type 2, GDPR, zero code retention, BYOC. Customers: Fiserv, Kaseya, DCB Bank, Mohawk, Lucid (text, not fake logos). Awards: TiE50 Global Finalist 2026; Product Hunt #4 Product of the Day. Integrations: Jira, GitHub, Figma native, others via MCP. Never Slack. CTAs: Start free (https://console.revolte.ai/auth/signup), Book a demo (https://revolte.ai/contact). Never call it a coding assistant, code generator, copilot, IDE or vibe-coding tool (the chat UX is vibe-coding style, the words are not). Copy: sentence case, verb-led buttons, no em dashes, no emoji, no "seamless/unleash/elevate".
+
+## Homepage sections to draw from (sitemap, pick and reshape)
+1 Hero chat. 2 Customers line + trust. 3 Operating model: humans define intent, Revolte executes, evidence closes the work. 4 Anatomy of a run: Trigger (ticket, alert or schedule) > Agents work (in the Harness sandbox) > Human sign-off (named role approves) > Evidence step (re-scan, parity, red/green) > Artefact set (recorded on every exit). 5 Platform: Workflows and agents (Workflow Studio, Saved Agents), Context Studio, Revolte Harness, IDP and Platform, Delivery Intelligence, Governance, Integrations. 6 Use cases (8): Plan and specify; Forward engineering; Quality engineering; Non-functional assurance; Modernisation and migration; Fleet operations; Run and operate; One-off assessments. 7 Up to 8x faster release cycles. 8 Built for the enterprise (SOC 2 Type 2, GDPR, zero code retention, BYOC, governance, named approvers, audit record). 9 Developer path: Connect > Run > Review. 10 Final CTA with the chat again. 11 Footer.
+
+## Hero chat requirements (all variations)
+- Centred, max-width 760-860px, visibly the biggest object on screen. Short headline above (1-2 lines, can be the tagline), one line of sub at most.
+- Textarea with self-typing example prompts (stops when focused), + attach, repository chip with GitHub mark, a "Workflow: Auto" selector chip, send button "Start free" or arrow. Enter submits to signup with ?prompt=.
+- Under the box: 4-5 workflow template chips with real marks where relevant: "Jira ticket to pull request" (Jira), "Figma to feature" (Figma), "Fix critical CVEs", "Upgrade a framework", "Write missing tests". Clicking a chip fills the prompt.
+- Minimal workflow cue (pick one or combine): a faint path line "Plan · Build · Test · Review · You sign off"; when the visitor types, a tiny run preview appears.
+- Secondary: "Book a demo" small text link.
+
+## Build rules
+- Files in /home/user/revolte-hero. Self-contained page; you may load shared.css (fonts + base) and shared.js (LOGO, MARK, SIGNUP, DEMO, PROMPTS, makeNoise, mount for nav). Do NOT edit shared.css, shared.js, index.html, SPEC.md, 01-signal.html or other builders' pages.
+- Canvas/WebGL fine; cap ~30fps, pause offscreen, prefers-reduced-motion = still frame. Scroll reveals via IntersectionObserver. Transform/opacity only.
+- No neon, purple, mesh gradients, glows, glass orbs, robots, night skies. No fake customer logos.
+- Check with node /tmp/claude-0/-home-user/dea9e1ac-0e03-553e-9d3a-a55ca0b78328/scratchpad/snap.js (or snapgl.js for WebGL) at 1440x900 and 390x844. For full pages also take full-page screenshots (write a small variant using page.screenshot({fullPage:true}) after scrolling through to trigger reveals) and Read them. Iterate until it is genuinely premium. Do not publish.

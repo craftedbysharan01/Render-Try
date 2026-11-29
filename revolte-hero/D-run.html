@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revolte · D Run</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{--bg:#0A0A0A;--ink:#EEEDE9;--mid:#A6A49E;--dim:#64625D;--faint:#3A3936;--line:rgba(238,237,233,.07);--rule:rgba(238,237,233,.1);--coral:#FF473A;--ok:#7FB08A;--panel:#111110}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Geist",sans-serif}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+
+/* Full-height column grid */
+.cols{position:fixed;inset:0;pointer-events:none;z-index:0}
+.cols .in{max-width:1360px;height:100%;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(4,1fr)}
+.cols .in i{border-left:1px solid var(--line)}
+.cols .in i:last-child{border-right:1px solid var(--line)}
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 40px}
+
+/* Nav */
+.nav{color:var(--ink);padding:0 40px}
+.nav .btn.ghost{background:var(--ink);color:#0A0A0A;font-family:"Geist Mono";font-size:12px;letter-spacing:.06em;text-transform:uppercase;height:34px}
+.nav .links a,.nav .right .signin{font-size:13.5px}
+
+/* Sticky run header */
+.runbar{position:fixed;z-index:20;top:0;left:0;right:0;height:48px;background:rgba(10,10,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);transform:translateY(-100%);transition:transform .7s var(--ease)}
+.runbar.on{transform:none}
+.runbar .in{max-width:1360px;height:100%;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;align-items:center;font:400 12px/1 "Geist Mono",monospace;color:var(--mid)}
+.runbar .q{grid-column:1/3;display:flex;align-items:center;gap:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.runbar .q svg{width:16px;height:auto;flex:none;color:var(--ink)}
+.runbar .q b{color:var(--ink);font-weight:400}
+.runbar .seg{display:flex;gap:3px;align-items:center}
+.runbar .seg span{flex:1;height:3px;background:var(--faint);transition:background .5s}
+.runbar .seg span.done{background:var(--ink)}
+.runbar .seg span.live{background:var(--coral)}
+.runbar .rt{display:flex;align-items:center;justify-content:flex-end;gap:16px}
+.runbar .rt a{background:var(--ink);color:#0A0A0A;padding:8px 12px;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+
+/* Hero */
+.hero{min-height:calc(100dvh - 72px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 64px}
+.kick{font:400 12px/1 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);display:flex;gap:10px;align-items:center;margin-bottom:30px}
+.kick i{width:6px;height:6px;background:var(--coral)}
+h1{font:400 clamp(34px,5.3vw,78px)/1.02 "Geist Mono",monospace;letter-spacing:-.055em;margin:0}
+h1 span{display:block}
+h1 .g{color:var(--dim)}
+.hero .sub{font:400 17px/1.55 "Geist";color:var(--mid);margin:22px 0 40px;max-width:560px}
+
+/* Ask box */
+.ask{width:100%;max-width:860px;text-align:left;border:1px solid var(--rule);background:var(--panel);position:relative}
+.ask::before,.ask::after{content:"";position:absolute;width:9px;height:9px;border-color:var(--mid);border-style:solid}
+.ask::before{left:-1px;top:-1px;border-width:1px 0 0 1px}
+.ask::after{right:-1px;bottom:-1px;border-width:0 1px 1px 0}
+.ask .top{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);font:400 11px/1 "Geist Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.ask .top .st{display:flex;gap:8px;align-items:center}
+.ask .top .st i{width:6px;height:6px;border-radius:50%;background:var(--dim)}
+.ask.running .top .st i{background:var(--coral);animation:beat 1s var(--ease) infinite}
+.ask.ready .top .st i{background:var(--ok)}
+@keyframes beat{50%{opacity:.25}}
+.ask .field{position:relative;padding:20px 20px 8px}
+.ask textarea{display:block;width:100%;min-height:84px;resize:none;border:0;outline:0;background:transparent;color:var(--ink);font:400 20px/1.5 "Geist";padding:0;letter-spacing:-.01em}
+.ask .ph{position:absolute;left:20px;right:20px;top:20px;font:400 20px/1.5 "Geist";letter-spacing:-.01em;color:var(--dim);pointer-events:none}
+.ask .ph .c{display:inline-block;width:9px;height:1.05em;vertical-align:-3px;margin-left:2px;background:var(--ink);animation:blink 1.1s steps(1) infinite}
+.ask textarea:focus+.ph,.ask textarea:not(:placeholder-shown)+.ph{display:none}
+@keyframes blink{50%{opacity:0}}
+.ask .bar{display:flex;align-items:center;gap:8px;padding:10px 12px 12px 14px;font:400 12.5px/1 "Geist"}
+.ask .b{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border:1px solid var(--line);color:#C9C7C1;white-space:nowrap;background:transparent}
+.ask .b svg{width:13px;height:13px}
+.ask .b.plus{width:32px;padding:0;justify-content:center;font-size:16px}
+.ask .b .k{color:var(--dim)}
+.ask .send{margin-left:auto;height:38px;display:inline-flex;align-items:center;gap:10px;padding:0 6px 0 16px;border:0;background:var(--ink);color:#0A0A0A;font:500 12px/1 "Geist Mono";letter-spacing:.06em;text-transform:uppercase;transition:transform .4s var(--ease)}
+.ask .send .ic{width:26px;height:26px;display:grid;place-items:center;background:#0A0A0A;color:var(--ink);transition:transform .5s var(--ease)}
+.ask .send:hover .ic{transform:translateY(-2px)}
+.ask .send:active{transform:scale(.97)}
+.ask.press .send{transform:scale(.95)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;max-width:860px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border:1px solid var(--rule);background:rgba(10,10,10,.6);color:#C9C7C1;font:400 13px/1 "Geist";cursor:pointer;transition:border-color .4s var(--ease),color .4s}
+.chip:hover{border-color:rgba(238,237,233,.35);color:var(--ink)}
+.chip svg{width:13px;height:13px}
+.chip .gl{font:400 12px/1 "Geist Mono";color:var(--dim)}
+.path{margin-top:26px;display:flex;align-items:center;gap:10px;font:400 11.5px/1 "Geist Mono";letter-spacing:.04em;color:var(--dim);flex-wrap:wrap;justify-content:center}
+.path span{transition:color .4s}
+.path span.on{color:var(--ink)}
+.path span.you{color:var(--mid)}
+.path em{font-style:normal;color:var(--faint)}
+.started{margin-top:30px;font:400 12px/1 "Geist Mono";color:var(--mid);display:flex;gap:14px;align-items:center;opacity:0;transform:translateY(6px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.started.on{opacity:1;transform:none}
+.started a{color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:3px}
+.demo{margin-top:14px;font-size:13.5px;color:var(--mid)}
+.demo a{color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:2px}
+
+/* Trust strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font:400 12px/1.5 "Geist Mono";color:var(--mid)}
+.strip div{padding:18px 20px}
+.strip div:first-child{padding-left:0}
+.strip b{display:block;font-weight:400;color:var(--ink);margin-bottom:4px}
+
+/* Steps */
+.step{display:grid;grid-template-columns:1fr 3fr;border-bottom:1px solid var(--rule);padding:88px 0}
+.gut{padding-right:24px;position:sticky;top:76px;align-self:start}
+.gut .n{font:400 12px/1 "Geist Mono";color:var(--dim);letter-spacing:.06em}
+.gut .nm{font:400 22px/1 "Geist Mono";letter-spacing:-.04em;margin:12px 0 14px}
+.gut .s{font:400 12px/1.5 "Geist Mono";color:var(--dim);display:flex;gap:8px;align-items:baseline}
+.gut .s i{font-style:normal;display:inline-block;width:10px;color:var(--dim)}
+.step.running .gut .s{color:var(--coral)} .step.running .gut .s i{color:var(--coral)}
+.step.done .gut .s{color:var(--mid)} .step.done .gut .s i{color:var(--ok)}
+.gut .t{margin-top:6px;font:400 11px/1 "Geist Mono";color:var(--faint)}
+.body{padding-left:24px;min-width:0}
+.out{font:400 13px/1.6 "Geist Mono";color:var(--mid);border-left:1px solid var(--rule);padding:2px 0 2px 16px;margin-bottom:44px;min-height:1.6em}
+.out .p{color:var(--dim)}
+.out .c{display:inline-block;width:7px;height:1em;vertical-align:-2px;background:var(--mid);margin-left:2px;animation:blink 1s steps(1) infinite}
+.step.done .out .c{display:none}
+h2{font:400 clamp(30px,3.5vw,50px)/1.04 "Geist";letter-spacing:-.04em;margin:0 0 18px;max-width:880px}
+h2 .g{color:var(--dim)}
+.lede{font-size:17px;line-height:1.6;color:var(--mid);max-width:620px;margin:0}
+.rows{margin-top:48px;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:400;font-size:17px;letter-spacing:-.01em}
+.row span{color:var(--mid);font-size:15px;line-height:1.55}
+.row .m{font:400 12px/1.6 "Geist Mono";color:var(--dim);display:block;margin-bottom:6px}
+
+/* Context graph */
+.ctx{margin-top:48px;display:grid;grid-template-columns:1.5fr 1fr;border:1px solid var(--rule)}
+.ctx canvas{width:100%;height:300px;display:block;border-right:1px solid var(--rule)}
+.ctx dl{margin:0;display:grid;grid-template-rows:repeat(4,1fr)}
+.ctx dl div{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.ctx dl div:last-child{border-bottom:0}
+.ctx dt{font:400 11px/1 "Geist Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.ctx dd{margin:0;font:400 24px/1 "Geist Mono";letter-spacing:-.04em}
+
+/* Anatomy */
+.anat{margin-top:48px;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--rule)}
+.anat div{padding:18px 16px 20px;border-right:1px solid var(--rule);position:relative;min-height:132px;display:flex;flex-direction:column}
+.anat div:last-child{border-right:0}
+.anat .k{font:400 11px/1 "Geist Mono";color:var(--dim)}
+.anat b{font-weight:400;font-size:16px;margin:auto 0 6px;letter-spacing:-.01em}
+.anat span{font-size:13px;color:var(--mid);line-height:1.45}
+.anat div.gate{background:rgba(255,71,58,.05)}
+.anat div.gate .k{color:var(--coral)}
+.diff{margin-top:20px;border:1px solid var(--rule);font:400 12.5px/1.75 "Geist Mono";color:var(--mid);overflow:hidden}
+.diff .h{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--dim);display:flex;justify-content:space-between}
+.diff pre{margin:0;padding:12px 16px;white-space:pre;overflow-x:auto;font:inherit}
+.diff .a{color:#B9D9BF}.diff .r{color:#9A6B66}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border-top:1px solid var(--rule)}
+.two ul{list-style:none;margin:0;padding:0}
+.two li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.two li .m{font:400 12px/1.6 "Geist Mono";color:var(--dim)}
+.two ul:first-child{padding-right:24px}
+.two ul:last-child{padding-left:24px;border-left:1px solid var(--line)}
+
+/* Deliver */
+.big{display:flex;align-items:flex-end;gap:40px;margin-top:12px;flex-wrap:wrap}
+.big .num{font:400 clamp(140px,19vw,280px)/.78 "Geist Mono";letter-spacing:-.08em}
+.big .cap{max-width:340px;padding-bottom:10px}
+.big .cap b{display:block;font-weight:400;font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
+.big .cap span{color:var(--mid);font-size:15px;line-height:1.55}
+.logos{margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.logos div{padding:26px 0;font:500 19px/1 "Geist";letter-spacing:-.03em;color:var(--mid);text-align:center;border-right:1px solid var(--line)}
+.logos div:last-child{border-right:0}
+.awards{margin-top:18px;font:400 12px/1.6 "Geist Mono";color:var(--dim);display:flex;gap:28px;flex-wrap:wrap}
+
+/* Final */
+.final .body{display:flex;flex-direction:column;align-items:flex-start}
+.final .ask{max-width:none}
+.final .cta{display:flex;gap:24px;align-items:center;margin-top:22px;font-size:14px;color:var(--mid)}
+.final .cta a.pri{background:var(--coral);color:#fff;font:500 12px/1 "Geist Mono";letter-spacing:.06em;text-transform:uppercase;padding:13px 16px}
+.final .cta a.sec{color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:2px}
+
+/* Footer */
+footer{padding:64px 0 40px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;font-size:13.5px;color:var(--mid)}
+footer .lg svg{height:20px;width:auto;color:var(--ink)}
+footer h4{font:400 11px/1 "Geist Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer .base{grid-column:1/-1;margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font:400 11.5px/1.5 "Geist Mono";color:var(--dim)}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .cols .in{padding:0 16px;grid-template-columns:repeat(2,1fr)}
+  .cols .in i:nth-child(n+3){display:none}
+  .wrap{padding:0 16px}
+  .nav{padding:0 16px}
+  .runbar .in{padding:0 16px;grid-template-columns:1fr auto;gap:12px}
+  .runbar .seg{display:none}
+  .runbar .rt span{display:none}
+  .hero{padding:28px 0 48px;min-height:auto}
+  .kick{font-size:10.5px;letter-spacing:.04em}
+  .hero .sub{font-size:15.5px;margin:18px 0 28px}
+  .ask textarea,.ask .ph{font-size:17px}
+  .ask textarea{min-height:76px}
+  .ask .b.wf,.ask .b.plus{display:none}
+  .chips{gap:6px}
+  .chip{height:32px;font-size:12.5px;padding:0 10px}
+  .chip.hm{display:none}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip div{padding:14px 0}
+  .step{grid-template-columns:1fr;padding:56px 0}
+  .gut{position:static;padding:0 0 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+  .gut .nm{margin:0;font-size:18px}
+  .gut .t{display:none}
+  .body{padding-left:0}
+  .out{font-size:12px;margin-bottom:28px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .ctx{grid-template-columns:1fr}
+  .ctx canvas{height:220px;border-right:0;border-bottom:1px solid var(--rule)}
+  .ctx dl{grid-template-columns:1fr 1fr;grid-template-rows:none}
+  .ctx dl div{border-right:1px solid var(--line)}
+  .anat{grid-template-columns:1fr}
+  .anat div{border-right:0;border-bottom:1px solid var(--rule);min-height:0;flex-direction:row;gap:14px;align-items:baseline;flex-wrap:wrap}
+  .anat b{margin:0}
+  .two{grid-template-columns:1fr}
+  .two ul:first-child{padding-right:0}
+  .two ul:last-child{padding-left:0;border-left:0}
+  .logos{grid-template-columns:1fr 1fr}
+  .logos div{border-bottom:1px solid var(--line)}
+  .big{gap:16px}
+  footer{grid-template-columns:1fr 1fr;gap:36px 16px}
+  footer .base{flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.runbar{transition:none}}
+</style>
+</head>
+<body>
+<div class="cols" aria-hidden="true"><div class="in"><i></i><i></i><i></i><i></i></div></div>
+
+<div class="runbar" id="runbar" aria-hidden="true"><div class="in">
+  <div class="q"><span id="rbLogo"></span><span>Run <b>R-3214</b> · Show me how Revolte ships PAY-482</span></div>
+  <div class="seg" id="seg"></div>
+  <div class="rt"><span id="rbStep">Step 01 of 08 · Plan</span><a href="https://console.revolte.ai/auth/signup">Start free</a></div>
+</div></div>
+
+<div data-nav></div>
+
+<main class="wrap">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="kick rise d1"><i></i>The AI SDLC Platform for engineering teams</div>
+    <h1 class="rise d2"><span>Your always-on</span><span class="g">Software Factory.</span></h1>
+    <p class="sub rise d3">Describe the work. AI workflows and long-running agents deliver it across the SDLC, and engineers sign off.</p>
+
+    <form class="ask rise d4" id="ask" action="https://console.revolte.ai/auth/signup" method="get">
+      <div class="top"><span>New run</span><span class="st"><i></i><span id="askState">Ready</span></span></div>
+      <div class="field">
+        <textarea name="prompt" id="askText" rows="2" placeholder=" " aria-label="Describe the engineering work"></textarea>
+        <div class="ph"><span id="phT"></span><span class="c"></span></div>
+      </div>
+      <div class="bar">
+        <button type="button" class="b plus" aria-label="Attach">+</button>
+        <span class="b" id="repoChip"></span>
+        <span class="b wf"><span class="k">Workflow</span> Auto</span>
+        <button class="send" type="submit">Start free<span class="ic"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      </div>
+    </form>
+
+    <div class="chips rise d5" id="chips"></div>
+    <div class="path rise d5" id="path"><span>Plan</span><em>·</em><span>Build</span><em>·</em><span>Test</span><em>·</em><span>Review</span><em>·</em><span class="you">You sign off</span></div>
+    <div class="started" id="started"><span>▸ Run R-3214 started · 8 steps</span><a href="#s1">Follow it below</a></div>
+  </section>
+
+  <div class="strip rv">
+    <div><b>Fiserv · Kaseya · DCB Bank · Mohawk · Lucid</b>Engineering teams running on Revolte</div>
+    <div><b>Up to 8x faster</b>release cycles</div>
+    <div><b>SOC 2 Type 2 · GDPR</b>Zero code retention</div>
+    <div><b>BYOC</b>Run it in your own cloud</div>
+  </div>
+
+  <!-- 01 Plan -->
+  <section class="step" id="s1" data-step="1" data-name="Plan" data-done="done · 0:42">
+    <div class="gut"><div class="n">01</div><div class="nm">Plan</div><div class="s"><i>▸</i><span>queued</span></div><div class="t">intent → plan</div></div>
+    <div class="body">
+      <div class="out" data-out="Read PAY-482. Scope: retry on card capture. 3 services touched. Gate: Platform lead signs."></div>
+      <h2 class="rv">Humans define intent.<br><span class="g">Revolte executes.</span></h2>
+      <p class="lede rv">Revolte is an AI SDLC Platform. It runs the software development lifecycle as AI workflows on long-running agents, and stops at the gates you declare.</p>
+      <div class="rows rv">
+        <div class="row"><b>You define intent</b><span>Set the goal, the constraints and the role that signs off at each gate.</span></div>
+        <div class="row"><b>Revolte executes</b><span>Triages, drafts, implements, tests and assembles the record inside a sandboxed run.</span></div>
+        <div class="row"><b>Evidence closes the work</b><span>A re-scan, a red-before and green-after test, a parity check. Not a claim in a ticket.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Context -->
+  <section class="step" data-step="2" data-name="Context" data-done="2,184 files read">
+    <div class="gut"><div class="n">02</div><div class="nm">Context</div><div class="s"><i>▸</i><span>queued</span></div><div class="t">Context Studio</div></div>
+    <div class="body">
+      <div class="out" data-out="Mapped payments-api, ledger-service, checkout-web. Owners resolved. 12 team standards loaded."></div>
+      <h2 class="rv">It reads your estate<br><span class="g">before it writes a line.</span></h2>
+      <p class="lede rv">Context Studio holds your components, dependencies, owners and standards as a graph. Every run is grounded in it, and what a run learns is written back.</p>
+      <div class="ctx rv">
+        <canvas id="graph" aria-hidden="true"></canvas>
+        <dl>
+          <div><dt>Files read</dt><dd data-count="2184">0</dd></div>
+          <div><dt>Services</dt><dd data-count="41">0</dd></div>
+          <div><dt>Owning teams</dt><dd data-count="7">0</dd></div>
+          <div><dt>Standards applied</dt><dd data-count="12">0</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Build -->
+  <section class="step" data-step="3" data-name="Build" data-done="6 files changed">
+    <div class="gut"><div class="n">03</div><div class="nm">Build</div><div class="s"><i>▸</i><span>queued</span></div><div class="t">Workflows · Harness</div></div>
+    <div class="body">
+      <div class="out" data-out="Workflow: Triage and defect resolution. Running in Harness sandbox hx-7f2a, scoped to 3 repositories."></div>
+      <h2 class="rv">Workflows, not prompts.<br><span class="g">Every run in its own sandbox.</span></h2>
+      <p class="lede rv">Compose, fork and run workflows in Workflow Studio, or start from Saved Agents. Each run executes in Revolte Harness: sandboxed, permissioned and torn down on every exit path.</p>
+      <div class="anat rv">
+        <div><span class="k">Trigger</span><b>Ticket, alert or schedule</b><span>PAY-482 from Jira</span></div>
+        <div><span class="k">Agents work</span><b>In the Harness</b><span>Plan, build, test</span></div>
+        <div class="gate"><span class="k">Gate</span><b>Human sign-off</b><span>A named role approves</span></div>
+        <div><span class="k">Evidence</span><b>Proven, not claimed</b><span>Re-scan, parity, red/green</span></div>
+        <div><span class="k">Exit</span><b>Artefact set</b><span>Recorded on every exit</span></div>
+      </div>
+      <div class="diff rv">
+        <div class="h"><span>payments-api/src/capture.ts</span><span>+18 −4</span></div>
+<pre><span class="r">-  const res = await gateway.capture(intent.id)</span>
+<span class="a">+  const res = await retry(() =&gt; gateway.capture(intent.id, {</span>
+<span class="a">+    idempotencyKey: intent.captureKey,</span>
+<span class="a">+  }), { attempts: 3, backoff: 'exponential' })</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Test -->
+  <section class="step" data-step="4" data-name="Test" data-done="248 passed · 0 failed">
+    <div class="gut"><div class="n">04</div><div class="nm">Test</div><div class="s"><i>▸</i><span>queued</span></div><div class="t">Quality engineering</div></div>
+    <div class="body">
+      <div class="out" data-out="Reproduced PAY-482 first: new test fails on main, passes on the branch. Coverage 87.2%."></div>
+      <h2 class="rv">Red before green.<br><span class="g">A test that never failed proves nothing.</span></h2>
+      <p class="lede rv">Test estates are generated, migrated and kept current, with coverage mapped to risk.</p>
+      <div class="two rv">
+        <ul><li>Regression test automation<span class="m">workflow</span></li><li>Flaky test triage<span class="m">workflow</span></li><li>Accessibility testing<span class="m">workflow</span></li></ul>
+        <ul><li>Test case migration<span class="m">workflow</span></li><li>Test case rationalisation<span class="m">workflow</span></li><li>Full stack feature development<span class="m">workflow</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Secure -->
+  <section class="step" data-step="5" data-name="Secure" data-done="0 critical · 0 high">
+    <div class="gut"><div class="n">05</div><div class="nm">Secure</div><div class="s"><i>▸</i><span>queued</span></div><div class="t">Non-functional assurance</div></div>
+    <div class="body">
+      <div class="out" data-out="Static analysis and dependency scan on the change set. No new findings. Evidence attached to the run."></div>
+      <h2 class="rv">Findings reach remediated<br><span class="g">and verified.</span></h2>
+      <p class="lede rv">Security, performance and resilience work runs to a verified close, with audit evidence taken from the delivery record.</p>
+      <div class="two rv">
+        <ul><li>Security testing and remediation<span class="m">workflow</span></li><li>VAPT testing and remediation<span class="m">workflow</span></li><li>SOC 2 evidence capture<span class="m">workflow</span></li></ul>
+        <ul><li>Performance testing<span class="m">workflow</span></li><li>Resilience testing<span class="m">workflow</span></li><li>Open-source compliance<span class="m">workflow</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Review -->
+  <section class="step" data-step="6" data-name="Review" data-done="PR #3172 · checks green">
+    <div class="gut"><div class="n">06</div><div class="nm">Review</div><div class="s"><i>▸</i><span>queued</span></div><div class="t">Governance</div></div>
+    <div class="body">
+      <div class="out" data-out="Pull request #3172 opened with the plan, diff, tests and scan. Routed to Platform lead."></div>
+      <h2 class="rv">Built for the enterprise.<br><span class="g">Every action permissioned, approved and recorded.</span></h2>
+      <div class="rows rv">
+        <div class="row"><b>Governance</b><span><span class="m">Named approvers · scoped permissions · audit record</span>Gates are declared per workflow. Agents act only within the permissions of the run.</span></div>
+        <div class="row"><b>Data protection</b><span><span class="m">Zero code retention</span>Your code is used for the run and not kept.</span></div>
+        <div class="row"><b>Compliance</b><span><span class="m">SOC 2 Type 2 · GDPR</span>Independently audited controls, with evidence on request.</span></div>
+        <div class="row"><b>Deployment</b><span><span class="m">BYOC</span>Run in Revolte's cloud or bring your own.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Deliver -->
+  <section class="step" data-step="7" data-name="Deliver" data-done="release 4.12 ready">
+    <div class="gut"><div class="n">07</div><div class="nm">Deliver</div><div class="s"><i>▸</i><span>queued</span></div><div class="t">Delivery Intelligence</div></div>
+    <div class="body">
+      <div class="out" data-out="Release notes drafted. Outcome, cost and cycle time recorded for this run."></div>
+      <div class="big rv"><div class="num">8x</div><div class="cap"><b>Up to 8x faster release cycles.</b><span>Delivery Intelligence shows outcome, cost and cycle time for every run, by workflow and by team.</span></div></div>
+      <div class="logos rv"><div>Fiserv</div><div>Kaseya</div><div>DCB Bank</div><div>Mohawk</div><div>Lucid</div></div>
+      <div class="awards rv"><span>TiE50 Global Finalist 2026</span><span>Product Hunt #4 Product of the Day</span><span>Native Jira, GitHub and Figma · others via MCP</span></div>
+    </div>
+  </section>
+
+  <!-- 08 Sign-off -->
+  <section class="step final" data-step="8" data-name="Sign-off" data-final="1">
+    <div class="gut"><div class="n">08</div><div class="nm">Sign-off</div><div class="s"><i>▸</i><span>queued</span></div><div class="t">You</div></div>
+    <div class="body">
+      <div class="out" data-out="Everything is ready. Waiting for your sign-off."></div>
+      <h2 class="rv">Waiting for your sign-off.<br><span class="g">Start your own run.</span></h2>
+      <form class="ask rv" action="https://console.revolte.ai/auth/signup" method="get" style="margin-top:28px">
+        <div class="top"><span>New run</span><span class="st"><i></i><span>Ready</span></span></div>
+        <div class="field"><textarea name="prompt" rows="2" placeholder=" " aria-label="Describe the engineering work"></textarea><div class="ph"><span class="t2"></span><span class="c"></span></div></div>
+        <div class="bar"><span class="b repo2"></span><span class="b wf"><span class="k">Workflow</span> Auto</span><button class="send" type="submit">Start free<span class="ic"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+      </form>
+      <div class="cta rv"><span>Free to start.</span><a class="sec" href="https://revolte.ai/contact">Book a demo</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="lg" id="flogo"></div>
+    <div><h4>Platform</h4><ul><li>Workflows and agents</li><li>Context Studio</li><li>Harness</li><li>IDP and Platform</li><li>Delivery Intelligence</li><li>Governance</li></ul></div>
+    <div><h4>Solutions</h4><ul><li>Forward engineering</li><li>Quality engineering</li><li>Modernisation and migration</li><li>Fleet operations</li><li>Run and operate</li></ul></div>
+    <div><h4>Company</h4><ul><li>Pricing</li><li>Enterprise</li><li>Trust Center</li><li>Docs</li><li>Changelog</li></ul></div>
+    <div class="base"><span>© 2026 Revolte</span><span>SOC 2 Type 2 · GDPR · Zero code retention · BYOC</span></div>
+  </footer>
+</main>
+
+<script src="shared.js"></script>
+<script>
+mount();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const markOnly = LOGO.replace('viewBox="0 0 117 24"', 'viewBox="2 2 29 20"');
+document.getElementById('rbLogo').innerHTML = markOnly;
+document.getElementById('flogo').innerHTML = LOGO;
+document.getElementById('repoChip').innerHTML = MARK.github() + '<span>acme/payments</span>';
+document.querySelector('.repo2').innerHTML = MARK.github() + '<span>acme/payments</span>';
+
+/* Workflow template chips */
+const CHIPS = [
+  ['Jira ticket to pull request', MARK.jira(false), 'Turn PAY-482 into a tested pull request'],
+  ['Figma to feature', MARK.figma(false), 'Build the new checkout flow from the Figma file'],
+  ['Fix critical CVEs', '<span class="gl">!</span>', 'Fix every critical CVE across our services before Friday'],
+  ['Upgrade a framework', '<span class="gl">↑</span>', 'Upgrade Spring Boot to 3.3 across every payments service'],
+  ['Write missing tests', '<span class="gl">✓</span>', 'Write regression tests for the ledger-service settlement flow'],
+];
+const chipsEl = document.getElementById('chips');
+chipsEl.innerHTML = CHIPS.map((c, i) => `<button type="button" class="chip ${i > 2 ? 'hm' : ''}" data-i="${i}">${c[1]}<span>${c[0]}</span></button>`).join('');
+const ta = document.getElementById('askText'), ask = document.getElementById('ask'), askState = document.getElementById('askState');
+let userTook = false;
+chipsEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; userTook = true; ta.value = CHIPS[b.dataset.i][2]; ta.focus(); });
+[ta, document.querySelector('.final textarea')].forEach(t => t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); t.form.submit(); } }));
+ta.addEventListener('focus', () => userTook = true);
+
+/* Hero: type the demo prompt, "submit" it visually, then hand the box to the visitor */
+const ph = document.getElementById('phT'), path = [...document.querySelectorAll('#path span')];
+async function typeInto(el, s, d = 34) { for (let k = 1; k <= s.length; k++) { if (userTook) return; el.textContent = s.slice(0, k); await wait(d + Math.random() * 30); } }
+async function heroRun() {
+  const demo = 'Show me how Revolte ships PAY-482';
+  if (reduce) { ph.textContent = PROMPTS[0]; document.getElementById('started').classList.add('on'); return; }
+  await wait(900);
+  await typeInto(ph, demo);
+  if (userTook) return;
+  await wait(500); ask.classList.add('press'); await wait(180); ask.classList.remove('press');
+  ask.classList.add('running'); askState.textContent = 'Running · Plan';
+  document.getElementById('started').classList.add('on');
+  for (let i = 0; i < path.length; i++) { path.forEach((p, j) => p.classList.toggle('on', j === i)); askState.textContent = 'Running · ' + path[i].textContent; await wait(700); }
+  path.forEach(p => p.classList.remove('on'));
+  ask.classList.remove('running'); ask.classList.add('ready'); askState.textContent = 'Your turn';
+  ph.textContent = '';
+  let i = 0;
+  while (!userTook) {
+    const s = PROMPTS[i++ % PROMPTS.length];
+    await typeInto(ph, s, 26); if (userTook) return; await wait(2200);
+    for (let k = s.length; k >= 0 && !userTook; k -= 2) { ph.textContent = s.slice(0, k); await wait(10); }
+    await wait(300);
+  }
+}
+heroRun();
+(async () => { const el = document.querySelector('.t2'); let i = 2; for (;;) { const s = PROMPTS[i++ % PROMPTS.length]; for (let k = 1; k <= s.length; k++) { el.textContent = s.slice(0, k); await wait(reduce ? 0 : 30); } if (reduce) return; await wait(2400); el.textContent = ''; } })();
+
+/* Run header */
+const steps = [...document.querySelectorAll('.step')];
+const seg = document.getElementById('seg'); seg.innerHTML = steps.map(() => '<span></span>').join('');
+const segs = [...seg.children], rbStep = document.getElementById('rbStep'), runbar = document.getElementById('runbar');
+new IntersectionObserver(([e]) => runbar.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 }).observe(document.querySelector('.hero .ask'));
+let maxStep = 0;
+function setHeader(n, live) {
+  segs.forEach((s, i) => { s.className = i < n - (live ? 1 : 0) ? 'done' : (live && i === n - 1 ? 'live' : ''); });
+  const st = steps[n - 1]; rbStep.textContent = `Step ${String(n).padStart(2, '0')} of 08 · ${st.dataset.name}`;
+}
+
+/* Steps: queued -> running -> done as they enter */
+const SPIN = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+async function runStep(st) {
+  if (st.dataset.started) return; st.dataset.started = 1;
+  const n = +st.dataset.step; if (n > maxStep) { maxStep = n; setHeader(n, true); }
+  const s = st.querySelector('.gut .s'), i = s.querySelector('i'), label = s.querySelector('span');
+  const out = st.querySelector('.out'), text = out.dataset.out;
+  st.classList.add('running'); label.textContent = 'running';
+  let f = 0; const spin = reduce ? null : setInterval(() => i.textContent = SPIN[f++ % SPIN.length], 80);
+  out.innerHTML = '<span class="p">› </span><span class="tx"></span><span class="c"></span>';
+  const tx = out.querySelector('.tx');
+  if (reduce) tx.textContent = text; else for (let k = 1; k <= text.length; k += 2) { tx.textContent = text.slice(0, k); await wait(14); }
+  tx.textContent = text;
+  if (st.dataset.final) { label.textContent = 'waiting for you'; i.textContent = '●'; clearInterval(spin); if (n >= maxStep) setHeader(n, true); return; }
+  await wait(reduce ? 0 : 500); clearInterval(spin);
+  st.classList.remove('running'); st.classList.add('done'); i.textContent = '✓'; label.textContent = st.dataset.done;
+  if (n >= maxStep) setHeader(n, false);
+  const gt = st.querySelector('.gut .t'); gt.textContent += ' · ' + (0.4 + n * 0.37).toFixed(1) + 's';
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) runStep(e.target); }), { rootMargin: '0px 0px -35% 0px' });
+steps.forEach(s => io.observe(s));
+
+/* Reveal */
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach(el => rio.observe(el));
+
+/* Counters */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const to = +e.target.dataset.count, t0 = performance.now();
+  (function tick(now) { const p = reduce ? 1 : Math.min(1, (now - t0) / 1400); e.target.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en-GB'); if (p < 1) requestAnimationFrame(tick); })(t0);
+}), { threshold: .5 });
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+/* Context graph: a fine line drawing of the estate being read */
+(() => {
+  const cv = document.getElementById('graph'), ctx = cv.getContext('2d');
+  let W, H, nodes = [], edges = [], t0 = 0, vis = false;
+  function build() {
+    const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let s = 9; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    nodes = []; edges = [];
+    const hubs = [[.22, .35], [.5, .62], [.76, .3], [.62, .2], [.34, .72]];
+    hubs.forEach(([x, y], h) => {
+      nodes.push({ x: x * W, y: y * H, hub: 1, h });
+      const k = 10 + Math.floor(r() * 8);
+      for (let j = 0; j < k; j++) { const a = r() * 6.283, d = 22 + r() * (Math.min(W, H) * .2); nodes.push({ x: x * W + Math.cos(a) * d, y: y * H + Math.sin(a) * d * .8, h }); edges.push([nodes.length - 1, nodes.findIndex(n => n.hub && n.h === h)]); }
+    });
+    const hubIdx = nodes.map((n, i) => n.hub ? i : -1).filter(i => i >= 0);
+    [[0, 1], [1, 2], [2, 3], [0, 3], [1, 4], [0, 4]].forEach(([a, b]) => edges.push([hubIdx[a], hubIdx[b], 1]));
+    nodes.forEach((n, i) => n.d = Math.hypot(n.x - nodes[hubIdx[0]].x, n.y - nodes[hubIdx[0]].y));
+    draw(performance.now());
+  }
+  function draw(now) {
+    const t = reduce ? 99 : (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    const front = t * 220;
+    edges.forEach(([a, b, main]) => {
+      const A = nodes[a], B = nodes[b], read = Math.max(A.d, B.d) < front;
+      ctx.strokeStyle = read ? (main ? 'rgba(238,237,233,.42)' : 'rgba(238,237,233,.2)') : 'rgba(238,237,233,.06)';
+      ctx.lineWidth = main ? 1 : .7; ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+    });
+    nodes.forEach(n => {
+      const read = n.d < front;
+      ctx.fillStyle = read ? (n.hub ? '#EEEDE9' : 'rgba(238,237,233,.7)') : 'rgba(238,237,233,.16)';
+      const s = n.hub ? 5 : 2.2; ctx.fillRect(n.x - s / 2, n.y - s / 2, s, s);
+      if (n.hub && read) { ctx.strokeStyle = 'rgba(238,237,233,.25)'; ctx.strokeRect(n.x - 9, n.y - 9, 18, 18); }
+    });
+    // scan ring
+    if (front < Math.hypot(W, H) + 40) { ctx.strokeStyle = 'rgba(255,71,58,.5)'; ctx.lineWidth = 1; ctx.beginPath(); const h = nodes.find(n => n.hub); ctx.arc(h.x, h.y, front, 0, 6.283); ctx.stroke(); }
+  }
+  let last = 0;
+  function loop(now) { if (!vis) return; requestAnimationFrame(loop); if (now - last < 33) return; last = now; draw(now); if ((now - t0) / 1000 > 8) t0 = now; }
+  build(); addEventListener('resize', build);
+  new IntersectionObserver(([e]) => { const was = vis; vis = e.isIntersecting; if (vis && !was) { t0 = performance.now(); reduce ? draw(0) : requestAnimationFrame(loop); } }).observe(cv);
+})();
+</script>
+</body>
+</html>

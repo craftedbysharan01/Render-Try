@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#E7E4DE}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/"}}</script></head><body>
+<canvas id="c" width="1200" height="1200" style="width:1200px;height:1200px"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const cv=document.getElementById('c');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
+r.setPixelRatio(1);r.setSize(1200,1200,false);r.setClearColor(0xE7E4DE,1);
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.VSMShadowMap;r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+const s=new THREE.Scene();const cam=new THREE.PerspectiveCamera(20,1,.1,200);
+s.add(new THREE.HemisphereLight(0xffffff,0xCFCAC0,1.9));
+const key=new THREE.DirectionalLight(0xFFF8F0,2.5);key.position.set(-5,20,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:60});key.shadow.bias=-.0006;key.shadow.radius=14;key.shadow.blurSamples=24;s.add(key);
+const fill=new THREE.DirectionalLight(0xEEF0F4,.7);fill.position.set(10,6,-6);s.add(fill);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.13}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;s.add(fl);
+const mat=(c,ro=.86,e)=>new THREE.MeshStandardMaterial({color:c,roughness:ro,metalness:0,...(e?{emissive:c,emissiveIntensity:.55}:{})});
+const M={bone:mat(0xF7F5F0),chalk:mat(0xDAD6CE),alu:mat(0xC9C6BE,.55),graphite:mat(0x3A3A37,.62),coral:mat(0xFF473A,.5,true),mid:mat(0x8E8B84)};
+const rb=(w,h,d,rad=.07)=>new RoundedBoxGeometry(w,h,d,3,rad);
+const root=new THREE.Group();s.add(root);
+const mk=(g,m,x,y,z,p=root)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+mk(rb(4.6,.28,4.6,.09),M.chalk,0,.14,0);
+/* bottom -> top: Integrations, IDP, Harness, Context, Workflows, Delivery Intelligence, Governance */
+const L=[{m:'bone',h:.38,d:'ports'},{m:'alu',h:.38,d:'grid'},{m:'graphite',h:.5,d:'slots'},{m:'bone',h:.38,d:'dots'},{m:'bone',h:.38,d:'nodes'},{m:'alu',h:.34,d:'bars'},{m:'graphite',h:.3,d:'gate'}];
+const layers=[];let y=.28;
+L.forEach((l,i)=>{const g=new THREE.Group();g.position.y=y+l.h/2;root.add(g);
+  const slab=mk(rb(3.8,l.h,3.8),M[l.m],0,0,0,g);
+  const dm=l.m==='graphite'?M.alu:M.graphite; const fz=1.9+.005, top=l.h/2;
+  if(l.d==='ports')for(let k=0;k<5;k++)mk(rb(.34,.12,.06,.02),dm,-1.2+k*.6,0,fz,g);
+  if(l.d==='grid')for(let a=0;a<4;a++)for(let b=0;b<4;b++)mk(rb(.5,.05,.5,.02),M.chalk,-1.2+a*.8,top+.02,-1.2+b*.8,g);
+  if(l.d==='slots'){for(let k=0;k<4;k++)mk(rb(.5,.06,.08,.02),k==3?M.coral:dm,-1.1+k*.7,0,fz,g);}
+  if(l.d==='dots')for(let k=0;k<9;k++)mk(new THREE.CylinderGeometry(.09,.09,.04,20),M.graphite,-1.4+(k%3)*.4,top+.02,1.0+Math.floor(k/3)*.4,g);
+  if(l.d==='nodes'){[[-1,-.6],[0,.2],[1,-.4],[.2,1.1]].forEach(([a,b])=>mk(rb(.42,.12,.42,.04),M.graphite,a,top+.06,b,g));}
+  if(l.d==='bars')[.3,.55,.4,.8,.62].forEach((v,k)=>mk(rb(.16,.05,v*1.6,.02),M.graphite,-1.2+k*.34,top+.02,1.6-v*.8,g));
+  if(l.d==='gate'){mk(rb(.22,.5,.22,.05),M.bone,1.3,top+.25,1.3,g);mk(rb(.24,.12,.24,.04),M.coral,1.3,top+.56,1.3,g);}
+  layers.push({g,y0:g.position.y});y+=l.h+.06;});
+const N=7,SEG=1.3,T=N*SEG;
+cam.position.set(15.5,12.5,18.5);
+window.frame=(t)=>{
+  const top=layers.length-1;
+  layers.forEach((L,i)=>{const k=top-i;const u=(t-k*SEG)/SEG;let e=0;if(u>0&&u<1){const a=Math.sin(Math.PI*Math.min(1,u*1.15));e=a*a*(3-2*a)}
+    /* lift and slide out toward camera; layers above lift with it a little so it reads like a drawer */
+    L.g.position.y=L.y0+e*.0; L.g.position.x=e*2.3; L.g.position.z=-e*.35;});
+  const above=(i)=>0;
+  root.rotation.y=-.3+Math.sin(t/T*Math.PI*2)*.12;
+  cam.lookAt(.7,1.55,0);r.render(s,cam);return true;};
+window.frame(0);window.ready=true;
+</script></body></html>

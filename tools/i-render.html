@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#D9D4CC}canvas{display:block;width:960px;height:960px}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/"}}</script></head><body><canvas id="c"></canvas>
+<script type="module">
+import { createStack } from './i-stack.js';
+window.S = createStack(document.getElementById('c'), { mode:'hero', capture:true, background:'#D9D4CC', dpr:1, w:6.0, d:3.0, fan:0.03, fov:18, camera:[0,7.4,19.5], look:[0,0.75,0], speed:Math.PI/6, swing:0.5 }).start();
+window.ready = true;
+</script></body></html>

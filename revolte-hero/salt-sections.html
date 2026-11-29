@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Salt sections · Revolte · F Salt</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+:root{--paper:#F7F6F2;--paper2:#EFEDE7;--white:#FCFBF8;--ink:#161614;--ink2:#3B3A36;--mid:#6E6B64;--dim:#9C998F;--line:rgba(22,22,20,.09);--line2:rgba(22,22,20,.16);--sage:#C9CFC2;--bone:#E7E3D9;--max:1240px;--serif:"Instrument Serif",serif}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Geist",sans-serif}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 56px}
+.mono{font-family:"Geist Mono",monospace}
+.k{font:400 11px/1 "Geist Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+
+/* Nav */
+.nav2{position:fixed;z-index:30;top:0;left:0;right:0;transition:background .5s var(--ease),box-shadow .5s var(--ease)}
+.nav2 .in{max-width:1440px;margin:0 auto;height:68px;display:flex;align-items:center;gap:38px;padding:0 40px}
+.nav2.solid{background:rgba(247,246,242,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav2 .logo svg{display:block;height:21px;width:auto;color:var(--ink)}
+.nav2 .links{display:flex;gap:26px;font-size:14px;color:var(--ink2)}
+.nav2 .links a:hover{color:var(--ink)}
+.nav2 .r{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.nav2 .r .si{margin-right:10px;color:var(--ink2)}
+.b{display:inline-flex;align-items:center;height:36px;padding:0 15px;border-radius:5px;font:500 13.5px/1 "Geist";white-space:nowrap;transition:transform .5s var(--ease),background .4s}
+.b:active{transform:scale(.97)}
+.b.line{box-shadow:inset 0 0 0 1px var(--line2);background:rgba(252,251,248,.55)}
+.b.ink{background:var(--ink);color:var(--white)}
+.burger{display:none;margin-left:auto;width:40px;height:40px;border:0;background:none;position:relative;color:var(--ink)}
+.burger i{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor}
+.burger i:first-child{top:16px}.burger i:last-child{top:23px}
+
+/* Hero */
+.hero{position:relative;height:100dvh;min-height:640px;overflow:hidden;background:#DCDAD3}
+.photo{position:absolute;inset:0;animation:kb 48s var(--ease) infinite alternate;transform-origin:50% 52%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.045)}}
+.photo img,.photo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.photo img{object-fit:cover;object-position:50% 50%}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(247,246,242,.42) 0%,rgba(247,246,242,0) 22%,rgba(247,246,242,0) 82%,rgba(247,246,242,.25) 100%)}
+.pond{fill:none;stroke:rgba(22,22,20,0);stroke-width:1;transition:stroke .8s var(--ease)}
+.pfill{fill:rgba(252,251,248,.55);transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+.plab{font:500 8.6px "Geist Mono";letter-spacing:.09em;fill:rgba(22,22,20,0);transition:fill .7s var(--ease)}
+.pst{font:400 8px "Geist Mono";letter-spacing:.06em;fill:rgba(22,22,20,0);transition:fill .7s var(--ease)}
+.pg.on .pond{stroke:rgba(22,22,20,.75)}
+.pg.on .pfill{animation:pfill var(--dur,2s) cubic-bezier(.4,0,.2,1) forwards}
+.pg.on .plab,.pg.on .pst{fill:rgba(22,22,20,.92)}
+.pg.done .pond{stroke:rgba(22,22,20,.32)}
+.pg.done .pfill{transform:scaleX(1);opacity:.45}
+.pg.done .plab{fill:rgba(22,22,20,.62)}
+.pg.done .pst{fill:rgba(22,22,20,.5)}
+.pg.gate.on .pond{stroke:#C8402F}
+.pg.gate.on .pst{fill:#B23A2B}
+@keyframes pfill{to{transform:scaleX(1)}}
+.walk{fill:none;stroke:rgba(22,22,20,.18);stroke-width:.8;stroke-dasharray:2 3}
+.runner{fill:var(--ink)}
+.stage{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;left:50%;top:50%;width:min(940px,92vw);transform:translate(-50%,-50%)}
+.eyebrow{font:400 10.5px/1 "Geist Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.eyebrow i{width:5px;height:5px;background:var(--ink)}
+.hero h1{font:400 var(--hs,68px)/.96 var(--serif);letter-spacing:-.022em;margin:0 0 var(--hg,34px);color:var(--ink)}
+.hero h1 span{display:block}
+.hero h1 .g{color:#8E8A80}
+
+/* Chat */
+.chat{width:100%;max-width:760px;background:var(--white);border-radius:6px;box-shadow:0 0 0 1px rgba(22,22,20,.12),0 2px 0 rgba(22,22,20,.03),0 50px 90px -40px rgba(70,62,44,.55);text-align:left;position:relative}
+.chat .core{padding:20px 20px 14px;position:relative}
+.chat textarea{display:block;width:100%;min-height:78px;resize:none;border:0;outline:0;background:transparent;color:var(--ink);font:400 18px/1.5 "Host Grotesk",sans-serif;padding:0}
+.chat .ph{position:absolute;left:20px;right:20px;top:20px;font:400 18px/1.5 "Host Grotesk";color:#A7A398;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat .ph .caret{display:inline-block;width:1.5px;height:1.05em;vertical-align:-3px;margin-left:1px;background:var(--ink);animation:blink 1.1s steps(1) infinite}
+.chat textarea:focus+.ph,.chat textarea:not(:placeholder-shown)+.ph{display:none}
+.chat .bar{display:flex;align-items:center;gap:8px;margin-top:10px;font:500 12.5px/1 "Host Grotesk"}
+.chat .ib{width:32px;height:32px;border-radius:4px;border:0;background:var(--paper2);color:var(--ink2);display:grid;place-items:center}
+.chat .ib svg{width:14px;height:14px}
+.chat .chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border-radius:4px;background:var(--paper2);color:var(--ink2);white-space:nowrap}
+.chat .chip svg{width:13px;height:13px}
+.chat .chip .car{opacity:.5;font-size:10px}
+.chat .send{margin-left:auto;width:40px;height:40px;border-radius:4px;border:0;display:grid;place-items:center;background:var(--ink);color:var(--white);transition:transform .5s var(--ease),background .4s}
+.chat .send:hover{background:#2B2A27}
+.chat .send svg{width:15px;height:15px;transition:transform .6s var(--ease)}
+.chat .send:hover svg{transform:translateY(-2px)}
+.chat .send:active{transform:scale(.96)}
+.tpl{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px;max-width:780px}
+.tpl button{display:inline-flex;align-items:center;gap:7px;height:31px;padding:0 12px;border-radius:4px;border:0;background:rgba(252,251,248,.82);box-shadow:inset 0 0 0 1px rgba(22,22,20,.1);color:var(--ink2);font:400 12.5px/1 "Host Grotesk";transition:background .4s var(--ease),color .4s}
+.tpl button:hover{background:var(--white);color:var(--ink)}
+.tpl button svg{width:12px;height:12px}
+.tpl .dot{width:4px;height:4px;background:var(--mid)}
+.hcap{position:absolute;z-index:3;bottom:20px;left:40px;right:40px;display:flex;justify-content:space-between;font:400 10.5px/1 "Geist Mono";letter-spacing:.08em;color:var(--ink2);text-transform:uppercase;pointer-events:none}
+.hcap b{font-weight:500;color:var(--ink)}
+
+/* Sections */
+section.s{padding:136px 0;position:relative}
+.rule{border-top:1px solid var(--line)}
+h2{font:400 clamp(38px,4.4vw,62px)/1.02 var(--serif);letter-spacing:-.018em;margin:0;max-width:900px}
+h2 .g{color:#9A968C}
+.lead{font:400 17px/1.6 "Geist";color:var(--mid);max-width:520px;margin:24px 0 0}
+
+/* Logo strip */
+.strip{padding:30px 0;border-bottom:1px solid var(--line);background:var(--paper)}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cust{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+.cust .t{font:400 10.5px/1 "Geist Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-right:4px}
+.cust img{display:block;width:auto;filter:brightness(0);opacity:.72;transition:opacity .4s}
+.cust img:hover{opacity:1}
+.bdgs{display:flex;align-items:center;gap:22px;font:400 12px "Geist Mono";color:var(--ink2)}
+.bdgs span{display:inline-flex;align-items:center;gap:9px}
+.bdgs img{width:30px;height:30px;border-radius:50%}
+.bdgs img.ic{filter:brightness(0);opacity:.75;width:20px;height:20px;border-radius:0}
+
+/* Operating model */
+.om{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:72px;align-items:end}
+.tile{border-radius:4px;background-image:url(img/light-salt.png);background-repeat:no-repeat;box-shadow:inset 0 0 0 1px var(--line)}
+.om .tile{height:420px;background-size:420% auto;background-position:2% 62%}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid var(--line2)}
+.trio div{padding:30px 32px 0 0}
+.trio div+div{padding-left:32px;border-left:1px solid var(--line)}
+.trio .n{font:400 11px/1 "Geist Mono";color:var(--dim);letter-spacing:.08em}
+.trio h3{font:400 30px/1.05 var(--serif);margin:18px 0 12px;letter-spacing:-.01em}
+.trio p{margin:0;color:var(--mid);font-size:14.5px;line-height:1.6;max-width:320px}
+
+/* Run card */
+.runsec{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:72px;align-items:center}
+.app{background:var(--white);border-radius:8px;box-shadow:0 0 0 1px var(--line2),0 60px 100px -50px rgba(70,62,44,.45);overflow:hidden}
+.app .top{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line);font:500 13px/1 "Host Grotesk"}
+.app .top .dt{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:beat 1.6s var(--ease) infinite}
+@keyframes beat{50%{transform:scale(.55)}}
+.app .top .m{margin-left:auto;font:400 11px/1 "Geist Mono";color:var(--dim)}
+.app .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr)}
+.stg{list-style:none;margin:0;padding:8px 0;border-right:1px solid var(--line)}
+.stg li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:start;padding:14px 20px;position:relative}
+.stg li::before{content:"";position:absolute;left:30px;top:36px;bottom:-14px;width:1px;background:var(--line2)}
+.stg li:last-child::before{display:none}
+.stg .ic{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);display:grid;place-items:center;background:var(--white);position:relative;z-index:1;transition:background .5s,box-shadow .5s}
+.stg .ic svg{width:10px;height:10px;opacity:0;color:var(--white);transition:opacity .4s}
+.stg li.on .ic{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.stg li.on .ic::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);animation:beat 1.2s var(--ease) infinite}
+.stg li.done .ic{background:var(--ink);box-shadow:none}
+.stg li.done .ic svg{opacity:1}
+.stg li.gate.on .ic{box-shadow:inset 0 0 0 1.5px #C8402F}
+.stg li.gate.on .ic::after{background:#C8402F}
+.stg h5{margin:0;font:500 14px/1.3 "Host Grotesk";color:var(--dim);transition:color .4s}
+.stg li.on h5,.stg li.done h5{color:var(--ink)}
+.stg small{display:block;margin-top:4px;font:400 11.5px/1.4 "Geist Mono";color:var(--dim)}
+.stg small img{width:12px;height:12px;vertical-align:-2px;margin-right:5px}
+.stg .tm{font:400 11px/1 "Geist Mono";color:var(--dim);padding-top:2px}
+.pane{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:390px;position:relative}
+.pv{position:absolute;inset:20px;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.pv.on{opacity:1;transform:none}
+.pv .h{font:400 10.5px/1 "Geist Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.tkt{border-radius:5px;box-shadow:inset 0 0 0 1px var(--line);padding:14px}
+.tkt .id{display:flex;align-items:center;gap:8px;font:500 12.5px/1 "Host Grotesk";color:var(--ink2)}
+.tkt .id img{width:15px;height:15px}
+.tkt p{margin:10px 0 0;font:400 15px/1.45 "Host Grotesk";color:var(--ink)}
+.kv{margin-top:12px;display:grid;gap:7px}
+.kv div{display:flex;justify-content:space-between;font:400 11.5px/1 "Geist Mono";color:var(--mid);padding:8px 10px;border-radius:4px;background:var(--paper)}
+.kv b{font-weight:400;color:var(--ink)}
+.log{font:400 11.5px/1.85 "Geist Mono";color:var(--mid);border-radius:5px;background:#F2F0EA;padding:12px 14px;margin:0;white-space:pre-wrap}
+.log b{font-weight:400;color:var(--ink)}
+.appr{display:flex;align-items:center;gap:12px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--line);padding:14px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--bone);display:grid;place-items:center;font:500 12px/1 "Host Grotesk";color:var(--ink)}
+.appr b{display:block;font:500 13.5px/1.3 "Host Grotesk"}
+.appr span{font:400 11px "Geist Mono";color:var(--dim)}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btns span{flex:1;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:7px;font:500 13px/1 "Host Grotesk";box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink2);transition:background .4s,color .4s,transform .3s}
+.btns .ap.press{transform:scale(.96)}
+.btns .ap.ok{background:var(--ink);color:var(--white);box-shadow:none}
+.diff{font:400 11.5px/1.8 "Geist Mono";border-radius:5px;background:#F2F0EA;padding:10px 0;margin:0}
+.diff span{display:block;padding:0 12px}
+.diff .a{background:rgba(54,120,74,.09);color:#2F6B42}
+.diff .d{background:rgba(200,64,47,.08);color:#A33A2C}
+.arts{display:grid;gap:8px}
+.arts div{display:flex;align-items:center;gap:10px;padding:12px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--line);font:400 13px/1 "Host Grotesk";color:var(--ink)}
+.arts div img{width:15px;height:15px}
+.arts div i{margin-left:auto;font:normal 400 11px "Geist Mono";color:var(--dim)}
+
+/* Platform: a plan of ponds */
+.plan{display:grid;grid-template-columns:1fr 1.5fr 1fr;grid-template-rows:auto auto auto;gap:10px;margin-top:72px;padding:10px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(22,22,20,.035) 0 1px,transparent 1px 7px),var(--paper2);box-shadow:inset 0 0 0 1px var(--line2);position:relative}
+.plan .gov{position:absolute;top:-30px;left:0;right:0;display:flex;justify-content:space-between;font:400 10.5px/1 "Geist Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.plan .gov img{width:14px;height:14px;filter:brightness(0);opacity:.7;vertical-align:-3px;margin-right:8px}
+.pc{border-radius:4px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);padding:24px 24px 26px;position:relative;transition:transform .7s var(--ease),box-shadow .6s var(--ease);overflow:hidden}
+.pc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--line2),0 30px 50px -36px rgba(70,62,44,.5)}
+.pc img.i{width:26px;height:26px;filter:brightness(0);opacity:.82;display:block}
+.pc h4{margin:18px 0 8px;font:400 26px/1.05 var(--serif);letter-spacing:-.01em}
+.pc p{margin:0;font-size:14px;line-height:1.55;color:var(--mid)}
+.pc .tg{position:absolute;top:24px;right:22px;font:400 10px/1 "Geist Mono";letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.pc.idp{grid-column:1/4;display:flex;align-items:center;gap:22px;padding:20px 24px;background:#F2F1EC}
+.pc.idp h4{margin:0;font-size:24px}
+.pc.idp p{max-width:520px}
+.pc.idp .tg{position:static;margin-left:auto}
+.pc.cx{background:#E9ECE4}
+.pc.di{background:#E9ECE4}
+.pc.wf{background:var(--white);padding:30px}
+.pc.wf h4{font-size:40px}
+.chain{display:flex;align-items:center;margin-top:26px}
+.chain i{width:12px;height:12px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--ink);background:var(--white);flex:none}
+.chain i.f{background:var(--ink)}
+.chain i.g{border-radius:50%;box-shadow:inset 0 0 0 1.5px #C8402F}
+.chain b{flex:1;height:1px;background:var(--line2);position:relative;overflow:hidden}
+.chain b::after{content:"";position:absolute;inset:0;background:var(--ink);transform:translateX(-100%);animation:chainrun 3.6s var(--ease) infinite}
+.chain b:nth-of-type(2)::after{animation-delay:.6s}.chain b:nth-of-type(3)::after{animation-delay:1.2s}.chain b:nth-of-type(4)::after{animation-delay:1.8s}
+@keyframes chainrun{0%{transform:translateX(-100%)}45%,100%{transform:translateX(100%)}}
+.chainl{display:flex;justify-content:space-between;margin-top:9px;font:400 10px "Geist Mono";color:var(--dim);letter-spacing:.06em}
+.pc.hx{grid-column:1/4;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:#ECEAE3}
+.pc.hx h4{margin:0}
+.pc.hx .tg{position:static}
+.sbx{display:flex;gap:8px}
+.sbx span{width:64px;height:40px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--line2);font:400 9.5px/40px "Geist Mono";text-align:center;color:var(--dim);background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(22,22,20,.04) 5px 6px)}
+.sbx span.on{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+.integ{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.integ .g{display:flex;align-items:center;gap:20px;font-size:13.5px;color:var(--mid)}
+.integ .l{display:flex;align-items:center;gap:20px}
+.integ .l span{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:13.5px}
+.integ .l img{height:18px;width:auto}
+.integ img.mono-ink{filter:brightness(0)}
+
+/* Use cases */
+.ucg{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line2)}
+.ucg a{padding:24px 22px 24px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+.ucg a:not(:nth-child(4n+1)){padding-left:22px;border-left:1px solid var(--line)}
+.ucg .t{font:400 10px/1 "Geist Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.ucg .n{font:400 22px/1.1 var(--serif);color:var(--ink)}
+.ucg .c{font:400 11px/1 "Geist Mono";color:var(--dim);display:flex;gap:6px}
+.ucg .c i{font-style:normal;transition:transform .5s var(--ease)}
+.ucg a:hover .c{color:var(--ink)}.ucg a:hover .c i{transform:translateX(4px)}
+.uchd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.uchd a{font-size:13.5px;border-bottom:1px solid var(--line2);padding-bottom:3px}
+
+/* 8x: a month of releases */
+.mth{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:64px;align-items:center}
+.eight{font:400 clamp(160px,19vw,280px)/.78 var(--serif);letter-spacing:-.04em;margin:0}
+.eight small{display:block;font:400 11px/1 "Geist Mono";letter-spacing:.14em;color:var(--mid);margin-bottom:22px}
+.mth h3{font:400 30px/1.1 var(--serif);margin:26px 0 10px}
+.mth .sd{margin:0;color:var(--mid);font-size:15px;line-height:1.6;max-width:360px}
+.cal{background:var(--white);border-radius:8px;box-shadow:0 0 0 1px var(--line2),0 50px 90px -50px rgba(70,62,44,.4);padding:28px 26px 22px}
+.cal .hd{display:flex;justify-content:space-between;font:400 11px/1 "Geist Mono";color:var(--dim);letter-spacing:.06em;margin-bottom:22px}
+.cal .hd b{font-weight:400;color:var(--ink)}
+.crow{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;margin-bottom:16px}
+.crow .lb{font:400 12px/1.3 "Host Grotesk";color:var(--mid)}
+.crow .lb b{display:block;font:400 11px "Geist Mono";color:var(--ink);margin-top:3px;font-weight:400}
+.days{display:grid;grid-template-columns:repeat(30,1fr);gap:3px}
+.days i{height:44px;border-radius:2px;background:var(--paper2);position:relative}
+.days i.w{background:#E7E5DE}
+.days i.rel::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.cal.go .days i.rel::after{transform:scale(1)}
+.days i.sg::before{content:"";position:absolute;left:3px;right:3px;bottom:4px;height:2px;background:var(--sage);opacity:0;transition:opacity .4s}
+.cal.go .days i.sg::before{opacity:1}
+.cal .ax{display:grid;grid-template-columns:110px 1fr;gap:16px;margin-top:6px}
+.cal .ax div{display:flex;justify-content:space-between;font:400 10px "Geist Mono";color:var(--dim)}
+.cal .note{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font:400 11px "Geist Mono";color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Enterprise */
+.ent{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:64px;background:var(--line2);border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line2)}
+.ent > div{background:var(--paper);padding:28px 26px 30px;display:flex;flex-direction:column;gap:14px;min-height:250px}
+.ent .mk{height:52px;display:flex;align-items:center;gap:12px}
+.ent .mk img{height:48px;width:48px;border-radius:50%}
+.ent .mk img.ic{filter:brightness(0);opacity:.85;width:30px;height:30px;border-radius:0}
+.ent .mk img.cl{filter:brightness(0);opacity:.8;height:22px;width:auto;border-radius:0}
+.ent h4{margin:auto 0 0;font:400 26px/1.05 var(--serif)}
+.ent p{margin:0;font-size:14px;line-height:1.55;color:var(--mid)}
+.gvrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:28px;padding:22px 26px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line2)}
+.gvrow h4{margin:0 0 4px;font:400 24px/1.1 var(--serif)}
+.gvrow p{margin:0;color:var(--mid);font-size:14px}
+.aw{display:flex;gap:26px;align-items:center;font:400 12px "Geist Mono";color:var(--ink2)}
+.aw span{display:inline-flex;align-items:center;gap:9px}
+.aw img{height:22px;filter:brightness(0)}
+
+/* Dev path */
+.dp{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid var(--line2)}
+.dp div{padding:30px 30px 0 0}
+.dp div+div{padding-left:30px;border-left:1px solid var(--line)}
+.dp .n{font:400 11px "Geist Mono";color:var(--dim)}
+.dp h3{font:400 30px/1.05 var(--serif);margin:16px 0 10px}
+.dp p{margin:0;color:var(--mid);font-size:14.5px;line-height:1.6}
+
+/* Final */
+.fin{position:relative;overflow:hidden;padding:170px 0 180px;text-align:center}
+.fin .bg{position:absolute;inset:0;background:url(img/light-salt.png) center 46%/cover no-repeat;transform:scale(1.25);opacity:.9}
+.fin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--paper) 0%,rgba(247,246,242,.55) 26%,rgba(247,246,242,.55) 74%,var(--paper) 100%)}
+.fin .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.fin h2{margin:0 auto 40px;text-align:center;font-size:clamp(40px,5vw,72px)}
+
+footer{border-top:1px solid var(--line);padding:68px 0 40px}
+.fg{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+.fg h5{font:400 10.5px "Geist Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 18px;font-weight:400}
+.fg a{display:block;font-size:14px;color:var(--mid);margin-bottom:10px}
+.fg a:hover{color:var(--ink)}
+.fg .logo svg{height:21px;width:auto;color:var(--ink)}
+.fg .tag{color:var(--mid);font-size:14px;line-height:1.55;margin:18px 0 0;max-width:260px}
+.legal{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font:400 11px "Geist Mono";color:var(--dim)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media (max-width:900px){
+  .wrap{padding:0 16px}
+  .nav2 .in{padding:0 16px;height:60px}
+  .nav2 .links,.nav2 .r{display:none}
+  .burger{display:block}
+  .hero{min-height:720px}
+  .eyebrow{font-size:9.5px;letter-spacing:.08em;margin-bottom:16px}
+  .chat .core{padding:16px 14px 12px}
+  .chat textarea,.chat .ph{font-size:16px}
+  .chat .ph{left:14px;right:14px;top:16px}
+  .chat .hide-m{display:none}
+  .tpl{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100vw;max-width:100vw;padding:0 16px;scrollbar-width:none}
+  .tpl::-webkit-scrollbar{display:none}
+  .tpl button{flex:none}
+  .hcap{left:16px;right:16px;font-size:9px}
+  .hcap > span:last-child{display:none}
+  section.s{padding:96px 0}
+  .strip .wrap{flex-direction:column;align-items:flex-start;gap:20px}
+  .cust{gap:22px}.cust .t{width:100%}
+  .bdgs{flex-wrap:wrap;gap:12px 18px}
+  .om{grid-template-columns:1fr;gap:36px}
+  .om .tile{height:240px}
+  .trio,.dp{grid-template-columns:1fr;margin-top:48px}
+  .trio div,.trio div+div,.dp div,.dp div+div{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .runsec{grid-template-columns:1fr;gap:40px}
+  .app .body{grid-template-columns:1fr}
+  .stg{border-right:0;border-bottom:1px solid var(--line)}
+  .pane{min-height:330px}
+  .plan{grid-template-columns:1fr;margin-top:60px}
+  .pc.idp,.pc.hx{grid-column:auto}
+  .pc.idp{flex-direction:column;align-items:flex-start;gap:12px}
+  .pc.hx{grid-template-columns:1fr}
+  .sbx span{width:auto;flex:1}
+  .ucg{grid-template-columns:1fr 1fr}
+  .ucg a:not(:nth-child(4n+1)){padding-left:0;border-left:0}
+  .ucg a:nth-child(2n){padding-left:16px!important;border-left:1px solid var(--line)!important}
+  .mth{grid-template-columns:1fr;gap:36px}
+  .eight{font-size:46vw}
+  .crow,.cal .ax{grid-template-columns:1fr;gap:8px}
+  .cal .ax > span{display:none}
+  .days i{height:30px}
+  .days{gap:2px}
+  .ent{grid-template-columns:1fr 1fr}
+  .ent > div{min-height:200px;padding:22px 18px}
+  .gvrow{grid-template-columns:1fr}
+  .aw{flex-wrap:wrap;gap:12px 20px}
+  .fin{padding:120px 0}
+  .fg{grid-template-columns:1fr 1fr}
+  .fg > div:first-child{grid-column:1/-1}
+  .legal{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  .photo,.chain b::after,.app .top .dt{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+}
+img[src$="github.svg"]{filter:brightness(0)}
+</style>
+<style>
+/* Salt sections kept for reuse: only platform and enterprise are shown. The rest of Salt is still in this file, hidden. */
+main>section:not(#platform):not(#enterprise),body>section:not(#platform):not(#enterprise),section.hero,section.fin,div.strip{display:none!important}
+.keptnote{padding:96px 40px 0;max-width:1280px;margin:0 auto;font:500 12px/1.6 "Geist Mono",monospace;letter-spacing:.04em;color:#8E8A80}
+</style></head>
+<body>
+
+<header class="nav2" id="nav"><div class="in">
+  <a class="logo" href="#" aria-label="Revolte home" data-logo></a>
+  <nav class="links"><a href="#platform">Platform</a><a href="#usecases">Solutions</a><a href="#run">Workflows</a><a href="#enterprise">Enterprise</a><a href="#">Pricing</a><a href="#">Docs</a></nav>
+  <div class="r"><a class="si" href="https://console.revolte.ai/auth/signup">Sign in</a><a class="b line" href="https://revolte.ai/contact">Book a demo</a><a class="b ink" href="#top">Start free</a></div>
+  <button class="burger" aria-label="Menu"><i></i><i></i></button>
+</div></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="photo" id="photo">
+    <img src="img/light-salt.png" alt="" aria-hidden="true">
+    <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="ponds">
+      <path class="walk" d="M270 212 V566 H1062 V210"/>
+      <circle class="runner" id="runner" r="2.6" cx="0" cy="0"/>
+    </svg>
+  </div>
+  <div class="stage" id="stage">
+    <div class="eyebrow rise d1"><i></i>The AI SDLC Platform for engineering teams</div>
+    <h1 class="rise d2"><span>Your always-on</span><span class="g">Software Factory.</span></h1>
+    <div class="rise d3" style="width:100%;display:flex;flex-direction:column;align-items:center"><div data-chat="hero"></div></div>
+  </div>
+  <div class="hcap rise d5"><span>Run <b id="hrun">R-3214</b> · <span id="hstage">plan</span></span><span>Every pond a workflow · every run signed off</span></div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="cust"><span class="t">Trusted by</span><img src="logos/fiserv.svg" alt="Fiserv" style="height:19px"><img src="logos/kaseya.svg" alt="Kaseya" style="height:25px"><img src="logos/dcb-white.png" alt="DCB Bank" style="height:15px"><img src="logos/mohawk.svg" alt="Mohawk" style="height:22px"><img src="logos/lucid.svg" alt="Lucid" style="height:22px"></div>
+    <div class="bdgs"><span><img src="logos/aicpa.svg" alt="">SOC 2 Type 2</span><span><img src="logos/gdpr-1.svg" alt="">GDPR</span><span><img class="ic" src="logos/security-batch.svg" alt="">Zero code retention</span></div>
+  </div>
+</div>
+
+<!-- Operating model -->
+<section class="s">
+  <div class="wrap">
+    <div class="om">
+      <div>
+        <div class="k rv">How Revolte works</div>
+        <h2 class="rv d1" style="margin-top:26px">Humans define intent. <span class="g">Revolte executes, and evidence closes the work.</span></h2>
+      </div>
+      <div class="tile rv d2" aria-hidden="true"></div>
+    </div>
+    <div class="trio">
+      <div class="rv"><span class="n">01 · You</span><h3>Set the intent</h3><p>The goal, the constraints, the standards that apply and the role that signs off at each gate.</p></div>
+      <div class="rv d1"><span class="n">02 · Revolte</span><h3>Run the workflow</h3><p>Long-running agents plan, build, test and scan inside a sandbox scoped to the run, around the clock.</p></div>
+      <div class="rv d2"><span class="n">03 · Evidence</span><h3>Close on proof</h3><p>A re-scan, a red-before and green-after test, a parity check. Not a claim in a ticket.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Run -->
+<section class="s rule" id="run">
+  <div class="wrap runsec">
+    <div>
+      <div class="k rv">Anatomy of a run</div>
+      <h2 class="rv d1" style="margin-top:26px;font-size:clamp(36px,3.6vw,52px)">A trigger, a gate and an exit. <span class="g">Nothing ships on a guess.</span></h2>
+      <p class="lead rv d2">Every workflow runs in its own sandbox, stops for a named person at the gate, and leaves the same set of evidence on every exit path.</p>
+    </div>
+    <div class="app rv d2" id="app">
+      <div class="top"><span class="dt"></span>Run R-3214 · Triage and defect resolution<span class="m" id="rclk">acme/payments · 00:00</span></div>
+      <div class="body">
+        <ul class="stg" id="stg">
+          <li><span class="ic">__CK__</span><div><h5>Trigger</h5><small><img src="logos/jira.svg" alt="">PAY-482 from Jira</small></div><span class="tm">00:00</span></li>
+          <li><span class="ic">__CK__</span><div><h5>Agents work</h5><small>Revolte Harness · hx-7f2a</small></div><span class="tm">03:12</span></li>
+          <li class="gate"><span class="ic">__CK__</span><div><h5>Human sign-off</h5><small>Platform lead</small></div><span class="tm">09:40</span></li>
+          <li><span class="ic">__CK__</span><div><h5>Evidence</h5><small>Red before, green after</small></div><span class="tm">10:02</span></li>
+          <li><span class="ic">__CK__</span><div><h5>Artefact set</h5><small><img src="logos/github.svg" alt="">PR #3172</small></div><span class="tm">10:31</span></li>
+        </ul>
+        <div class="pane" id="pane">
+          <div class="pv"><div class="h">Ticket</div><div class="tkt"><div class="id"><img src="logos/jira.svg" alt="Jira">PAY-482 · Bug · High</div><p>Card capture retries create duplicate charges when the gateway times out.</p></div>
+            <div class="kv"><div><span>Repository</span><b>acme/payments</b></div><div><span>Workflow</span><b>Triage and defect</b></div><div><span>Approver</span><b>Platform lead</b></div></div></div>
+          <div class="pv"><div class="h">Agents · in the sandbox</div><pre class="log"><b>read</b>   src/payments/capture.ts
+<b>graph</b>  capture.ts → ledger-service
+<b>repro</b>  test fails on main  ✕
+<b>edit</b>   add idempotency key to retry
+<b>test</b>   248 passed · 0 failed
+<b>scan</b>   0 critical · 0 high</pre></div>
+          <div class="pv"><div class="h">Waiting for your sign-off</div><div class="appr"><span class="av">PL</span><div><b>Platform lead</b><span>named approver · payments</span></div></div>
+            <pre class="diff"><span class="d">- const res = await gateway.capture(intent.id)</span><span class="a">+ const res = await retry(() =></span><span class="a">+   gateway.capture(intent.id, { idempotencyKey }))</span></pre>
+            <div class="btns"><span>Ask for changes</span><span class="ap" id="apbtn">Approve</span></div></div>
+          <div class="pv"><div class="h">Evidence</div><div class="kv"><div><span>main · regression test</span><b style="color:#A33A2C">fails</b></div><div><span>branch · regression test</span><b style="color:#2F6B42">passes</b></div><div><span>security re-scan</span><b>clean</b></div><div><span>coverage</span><b>87.2%</b></div></div></div>
+          <div class="pv"><div class="h">Recorded on exit</div><div class="arts"><div><img src="logos/github.svg" alt="">Pull request #3172<i>merged</i></div><div><img src="logos/github.svg" alt="">248 tests · 0 failed<i>attached</i></div><div><img src="logos/security-batch.svg" alt="" style="filter:brightness(0)">Run record R-3214<i>kept</i></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Platform -->
+<div class="keptnote">Kept from Salt for reuse: the platform layout (workflow agent, build test run, Revolte Harness, IDP) and the enterprise layout.</div>
+<section class="s rule" id="platform">
+  <div class="wrap">
+    <div class="k rv">Platform</div>
+    <h2 class="rv d1" style="margin-top:26px">One platform behind every workflow. <span class="g">Laid out like the work itself.</span></h2>
+    <div class="plan rv d2">
+      <div class="gov"><span><img src="logos/security-batch.svg" alt="">Governance around everything · gates · named approvers · audit record</span><span>Revolte</span></div>
+      <div class="pc idp"><img class="i" src="logos/rv-idp.svg" alt=""><h4>IDP and Platform</h4><p>A portal for golden paths: browse workflows, run them and read the evidence they leave.</p><span class="tg">Surface</span></div>
+      <div class="pc cx"><span class="tg">Understand</span><img class="i" src="logos/rv-context.svg" alt=""><h4>Context Studio</h4><p>Your codebase, standards and owners as a graph that every run reads first.</p></div>
+      <div class="pc wf"><span class="tg">Compose</span><img class="i" src="logos/rv-agentic-workflow.svg" alt=""><h4>Workflows and agents</h4><p>Workflow Studio and Saved Agents. Compose, fork and run production-ready workflows, node by node.</p>
+        <div class="chain"><i class="f"></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i class="g"></i></div>
+        <div class="chainl"><span>Trigger</span><span>Plan</span><span>Build</span><span>Test</span><span>Sign-off</span></div></div>
+      <div class="pc di"><span class="tg">Measure</span><img class="i" src="logos/rv-delivery-intelligence.svg" alt=""><h4>Delivery Intelligence</h4><p>Outcome, cost and cycle time for every run, by workflow and team.</p></div>
+      <div class="pc hx"><img class="i" src="logos/rv-harness.svg" alt=""><div><h4>Revolte Harness</h4><p>A sandbox per run with scoped permissions, in the cloud or locally. Torn down on every exit.</p></div><div class="sbx" id="sbx"><span>R-3212</span><span>R-3213</span><span class="on">R-3214</span><span>R-3215</span></div></div>
+    </div>
+    <div class="integ rv">
+      <div class="g">Native<div class="l"><span><img src="logos/jira.svg" alt="">Jira</span><span><img src="logos/github.svg" alt="">GitHub</span><span><img src="logos/figma.svg" alt="">Figma</span></div></div>
+      <div class="g">Everything else<div class="l"><span><img src="logos/mcp.svg" alt="" class="mono-ink">MCP</span></div></div>
+      <div class="g">Runs in<div class="l"><img src="logos/aws-runon.svg" alt="AWS" style="height:22px"><img src="logos/gcloud.svg" alt="Google Cloud" style="height:18px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Use cases -->
+<section class="s rule" id="usecases" style="padding:112px 0">
+  <div class="wrap">
+    <div class="uchd"><div><div class="k rv">Use cases</div><h2 class="rv d1" style="margin-top:22px;font-size:clamp(32px,3.2vw,46px)">Eight jobs across the lifecycle.</h2></div><a class="rv" href="#">See all use cases →</a></div>
+    <div class="ucg rv d2" id="ucg"></div>
+  </div>
+</section>
+
+<!-- 8x -->
+<section class="s rule">
+  <div class="wrap mth">
+    <div class="rv">
+      <div class="k">Delivery Intelligence</div>
+      <p class="eight" style="margin-top:34px"><small>UP TO</small>8x</p>
+      <h3>Faster release cycles.</h3>
+      <p class="sd">Agents keep working between reviews, so a month holds more releases, each one signed off.</p>
+    </div>
+    <div class="cal rv d1" id="cal">
+      <div class="hd"><span>One month · same team</span><b>Releases</b></div>
+      <div class="crow"><div class="lb">Hand-offs<b>1 release</b></div><div class="days" id="d1"></div></div>
+      <div class="crow"><div class="lb">With Revolte<b>up to 8</b></div><div class="days" id="d2"></div></div>
+      <div class="ax"><span></span><div><span>Day 1</span><span>Day 15</span><span>Day 30</span></div></div>
+      <div class="note"><span>● release, signed off by a named approver</span><span>Illustrative</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Enterprise -->
+<section class="s rule" id="enterprise">
+  <div class="wrap">
+    <div class="k rv">Enterprise</div>
+    <h2 class="rv d1" style="margin-top:26px">Built for the enterprise. <span class="g">Every agent action is permissioned, approved and recorded.</span></h2>
+    <div class="ent">
+      <div class="rv"><div class="mk"><img src="logos/aicpa.svg" alt="AICPA SOC"></div><h4>SOC 2 Type 2</h4><p>Independently audited controls across the platform.</p></div>
+      <div class="rv d1"><div class="mk"><img src="logos/gdpr-1.svg" alt="GDPR"></div><h4>GDPR</h4><p>Data handling that meets GDPR, with a published Trust Center.</p></div>
+      <div class="rv d2"><div class="mk"><img class="ic" src="logos/security-batch.svg" alt=""></div><h4>Zero code retention</h4><p>Your code is read to do the work and is not kept afterwards.</p></div>
+      <div class="rv d3"><div class="mk"><img class="cl" src="logos/aws-runon.svg" alt="AWS"><img class="cl" src="logos/gcloud.svg" alt="Google Cloud" style="height:18px"></div><h4>Bring your own cloud</h4><p>Run agents in your cloud, or locally, close to your code.</p></div>
+    </div>
+    <div class="gvrow rv"><div><h4>Governance on every run</h4><p>Named approvers, scoped permissions and an audit record, declared per workflow.</p></div>
+      <div class="aw"><span><b style="font-weight:500">TiE50</b> Global Finalist 2026</span><span><img src="logos/producthunt.svg" alt="Product Hunt">#4 Product of the Day</span></div></div>
+  </div>
+</section>
+
+<!-- Dev path -->
+<section class="s rule">
+  <div class="wrap">
+    <div class="k rv">For developers</div>
+    <h2 class="rv d1" style="margin-top:26px">From a ticket to evidence in three steps.</h2>
+    <div class="dp">
+      <div class="rv"><span class="n">01</span><h3>Connect</h3><p>Link your repository and tracker. GitHub and Jira take a minute.</p></div>
+      <div class="rv d1"><span class="n">02</span><h3>Run</h3><p>Trigger a workflow on a ticket. It runs in its own sandbox with scoped permissions.</p></div>
+      <div class="rv d2"><span class="n">03</span><h3>Review</h3><p>Read the pull request, the tests and the run record. Approve at the gate.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Final -->
+<section class="fin">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="rv">What should your factory<br><span style="color:#8E8A80">work on first?</span></h2>
+    <div class="rv d1" style="width:100%;display:flex;flex-direction:column;align-items:center"><div data-chat="final"></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="logo" href="#" data-logo></a><p class="tag">Your always-on Software Factory. The AI SDLC Platform for engineering teams.</p></div>
+      <div><h5>Platform</h5><a href="#">Overview</a><a href="#">Workflows and agents</a><a href="#">Harness</a><a href="#">Context Studio</a><a href="#">Governance</a></div>
+      <div><h5>Solutions</h5><a href="#">Forward engineering</a><a href="#">Quality engineering</a><a href="#">Modernisation</a><a href="#">Fleet operations</a><a href="#">All use cases</a></div>
+      <div><h5>Resources</h5><a href="#">Docs</a><a href="#">Guides</a><a href="#">Changelog</a><a href="#">Trust Center</a><a href="#">Blog</a></div>
+      <div><h5>Company</h5><a href="#">Customers</a><a href="#">Pricing</a><a href="https://revolte.ai/contact">Contact</a><a href="https://revolte.ai/contact">Book a demo</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Revolte. London, United Kingdom.</span><span>SOC 2 Type 2 · GDPR · Zero code retention · BYOC</span></div>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+const reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-logo]').forEach(n => n.innerHTML = LOGO);
+const CK = '<svg viewBox="0 0 10 10" fill="none"><path d="M2 5.2l2 2 4-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.querySelectorAll('.stg .ic').forEach(n => n.innerHTML = CK);
+
+/* Chat */
+const PLUS = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const WF = '<svg viewBox="0 0 14 14" fill="none"><rect x="1.5" y="1.5" width="4" height="4" rx="1" stroke="currentColor"/><rect x="8.5" y="8.5" width="4" height="4" rx="1" stroke="currentColor"/><path d="M5.5 3.5h3a2 2 0 0 1 2 2v3" stroke="currentColor"/></svg>';
+const ARR = '<svg viewBox="0 0 16 16" fill="none"><path d="M8 13V3M8 3L3.5 7.5M8 3l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TPL = [
+  ['jira', 'Jira ticket to pull request', 'Turn PAY-482 into a tested pull request'],
+  ['figma', 'Figma to feature', 'Build the new checkout flow from the Figma file'],
+  [null, 'Fix critical CVEs', "Fix every critical CVE across acme before Friday's release"],
+  [null, 'Upgrade a framework', 'Upgrade Spring Boot to 3.3 across every payments service'],
+  [null, 'Write missing tests', 'Write regression tests for the ledger-service settlement path'],
+];
+function chatHTML(id) {
+  return `<form class="chat" action="${SIGNUP}" method="get" id="chat-${id}">
+    <div class="core">
+      <textarea name="prompt" rows="2" placeholder=" " aria-label="Describe the engineering work"></textarea>
+      <div class="ph"><span class="t"></span><span class="caret"></span></div>
+      <div class="bar">
+        <button type="button" class="ib" aria-label="Attach">${PLUS}</button>
+        <span class="chip">${MARK.github()}<span>acme/payments</span><span class="car">▾</span></span>
+        <span class="chip hide-m">${WF}<span>Workflow: Auto</span><span class="car">▾</span></span>
+        <button class="send" type="submit" aria-label="Start free" title="Start free">${ARR}</button>
+      </div>
+    </div>
+  </form>
+  <div class="tpl">${TPL.map(([m, l, p]) => `<button type="button" data-p="${p.replace(/"/g, '&quot;')}">${m ? MARK[m](false) : '<span class="dot"></span>'}${l}</button>`).join('')}</div>`;
+}
+document.querySelectorAll('[data-chat]').forEach(n => n.outerHTML = chatHTML(n.dataset.chat));
+document.querySelectorAll('form.chat').forEach(form => {
+  const ta = form.querySelector('textarea'), t = form.querySelector('.ph .t');
+  let stopped = false;
+  ta.addEventListener('focus', () => stopped = true);
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.submit(); } });
+  form.parentElement.querySelectorAll('.tpl button').forEach(b => b.addEventListener('click', () => { stopped = true; ta.value = b.dataset.p; ta.focus(); }));
+  if (reduceM) { t.textContent = PROMPTS[0]; return; }
+  (async () => {
+    let i = form.id === 'chat-final' ? 2 : 0;
+    for (;;) {
+      if (stopped) return;
+      const s = PROMPTS[i++ % PROMPTS.length];
+      for (let k = 1; k <= s.length; k++) { if (stopped) return; t.textContent = s.slice(0, k); await wait(26 + Math.random() * 36); }
+      await wait(2400);
+      for (let k = s.length; k >= 0 && !stopped; k -= 3) { t.textContent = s.slice(0, k); await wait(10); }
+      await wait(300);
+    }
+  })();
+});
+
+/* Hero: frame the content inside the central pond (same cover maths as the photo) */
+const IW = 1280, IH = 720, POND = { x: 290, y: 164, w: 750, h: 390 };
+const hero = document.querySelector('.hero'), stage = document.getElementById('stage');
+function frame() {
+  const W = hero.clientWidth, H = hero.clientHeight, s = Math.max(W / IW, H / IH);
+  const ox = (W - IW * s) / 2, oy = (H - IH * s) / 2;
+  let x = ox + POND.x * s, y = oy + POND.y * s, w = POND.w * s, h = POND.h * s;
+  const pad = W < 900 ? 16 : 40;
+  if (x < pad) { w -= pad - x; x = pad; }
+  if (x + w > W - pad) w = W - pad - x;
+  const cx = x + w / 2, cy = y + h / 2;
+  stage.style.left = cx + 'px'; stage.style.top = cy + 'px'; stage.style.width = Math.min(w - (W < 900 ? 0 : 48), 900) + 'px';
+  const hs = Math.max(38, Math.min(76, h * 0.135, W < 900 ? 46 : 99));
+  stage.style.setProperty('--hs', hs + 'px');
+  stage.style.setProperty('--hg', Math.round(Math.min(36, h * 0.07)) + 'px');
+}
+frame(); addEventListener('resize', frame);
+
+/* Ponds: a run moves along the walkways and fills the ponds it passes */
+(() => {
+  const svg = document.getElementById('ponds'), NS = 'http://www.w3.org/2000/svg';
+  // measured from the photograph (image pixels)
+  const P = [
+    { r: [8, 174, 250, 76], lab: '01  PLAN', st: 'spec ready', on: [270, 212] },
+    { r: [8, 468, 250, 86], lab: '02  BUILD', st: '+18 −4', on: [270, 510] },
+    { r: [296, 580, 360, 80], lab: '03  TEST', st: '248 passed', on: [476, 566] },
+    { r: [680, 580, 364, 80], lab: '04  SCAN', st: '0 critical', on: [862, 566] },
+    { r: [1084, 484, 168, 72], lab: '05  REVIEW', st: 'waiting for you', on: [1062, 520], gate: true },
+    { r: [1084, 168, 168, 84], lab: '06  SIGNED OFF', st: 'PR #3172', on: [1062, 210] },
+  ];
+  const groups = P.map(p => {
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'pg' + (p.gate ? ' gate' : ''));
+    const [x, y, w, h] = p.r;
+    g.innerHTML = `<rect class="pfill" x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" rx="2"/><rect class="pond" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><text class="plab" x="${x + 10}" y="${y + 17}">${p.lab}</text><text class="pst" x="${x + 10}" y="${y + h - 10}">${p.st}</text>`;
+    svg.insertBefore(g, svg.querySelector('.walk')); return g;
+  });
+  // walkway path as points
+  const pts = [[270, 212], [270, 566], [1062, 566], [1062, 210]];
+  const seg = [], lens = []; let total = 0;
+  for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push([pts[i], pts[i + 1]]); lens.push(l); total += l; }
+  const atLen = d => { for (let i = 0; i < seg.length; i++) { if (d <= lens[i]) { const [a, b] = seg[i], t = d / lens[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; } d -= lens[i]; } return pts[pts.length - 1]; };
+  const lenOf = q => { let d = 0; for (let i = 0; i < seg.length; i++) { const [a, b] = seg[i]; const onSeg = (a[0] === b[0] && Math.abs(q[0] - a[0]) < 1 && q[1] >= Math.min(a[1], b[1]) - 1 && q[1] <= Math.max(a[1], b[1]) + 1) || (a[1] === b[1] && Math.abs(q[1] - a[1]) < 1 && q[0] >= Math.min(a[0], b[0]) - 1 && q[0] <= Math.max(a[0], b[0]) + 1); if (onSeg) return d + Math.hypot(q[0] - a[0], q[1] - a[1]); d += lens[i]; } return total; };
+  const stops = P.map(p => lenOf(p.on));
+  const runner = document.getElementById('runner'), hstage = document.getElementById('hstage'), hrun = document.getElementById('hrun');
+  const names = ['plan', 'build', 'test', 'scan', 'waiting for review', 'signed off'];
+  const HOLD = [1600, 2200, 1800, 1600, 2600, 2000];
+  let run = 3214;
+  const place = d => { const [x, y] = atLen(d); runner.setAttribute('transform', `translate(${x} ${y})`); };
+  if (reduceM) { groups.forEach(g => g.classList.add('done')); place(total); return; }
+  const tween = (a, b, ms) => new Promise(res => { const t0 = performance.now(); const f = now => { const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; place(a + (b - a) * e); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+  (async () => {
+    for (;;) {
+      hrun.textContent = 'R-' + run;
+      let d = 0; place(0);
+      for (let i = 0; i < P.length; i++) {
+        await tween(d, stops[i], 900); d = stops[i];
+        groups[i].classList.add('on'); groups[i].style.setProperty('--dur', (HOLD[i] / 1000) + 's'); hstage.textContent = names[i];
+        await wait(HOLD[i]);
+        if (P[i].gate) { groups[i].querySelector('.pst').textContent = 'approved'; await wait(500); }
+        groups[i].classList.remove('on'); groups[i].classList.add('done');
+      }
+      await wait(2400);
+      groups.forEach((g, i) => { g.classList.remove('done'); if (P[i].gate) g.querySelector('.pst').textContent = P[i].st; });
+      run++; await wait(800);
+    }
+  })();
+})();
+
+/* Run card */
+(() => {
+  const app = document.getElementById('app'), lis = [...app.querySelectorAll('.stg li')], pvs = [...app.querySelectorAll('.pv')];
+  const ap = document.getElementById('apbtn'), clk = document.getElementById('rclk');
+  const HOLD = [2200, 3200, 3200, 2400, 2600];
+  const set = k => { lis.forEach((l, i) => { l.classList.toggle('on', i === k); l.classList.toggle('done', i < k); }); pvs.forEach((p, i) => p.classList.toggle('on', i === k)); };
+  if (reduceM) { set(4); lis.forEach(l => l.classList.add('done')); return; }
+  let running = false, secs = 0;
+  setInterval(() => { if (running) { secs += 9; clk.textContent = 'acme/payments · ' + String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0'); } }, 1000);
+  async function loop() {
+    running = true;
+    for (;;) {
+      secs = 0; ap.classList.remove('ok', 'press'); ap.innerHTML = 'Approve';
+      for (let k = 0; k < 5; k++) {
+        set(k);
+        if (k === 2) { await wait(2000); ap.classList.add('press'); await wait(220); ap.classList.remove('press'); ap.classList.add('ok'); ap.innerHTML = CK.replace('viewBox', 'width="12" height="12" viewBox') + 'Approved'; await wait(1000); }
+        else await wait(HOLD[k]);
+      }
+      lis.forEach(l => { l.classList.remove('on'); l.classList.add('done'); });
+      await wait(2200);
+    }
+  }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !running) loop(); }, { threshold: .3 }).observe(app);
+})();
+
+/* Harness sandboxes rotate */
+(() => { if (reduceM) return; const s = [...document.querySelectorAll('#sbx span')]; let k = 2; setInterval(() => { s.forEach(x => x.classList.remove('on')); k = (k + 1) % s.length; s[k].classList.add('on'); }, 1800); })();
+
+/* Use cases */
+const UC = [['Plan', 'Plan and specify', 2], ['Build', 'Forward engineering', 6], ['Assure', 'Quality engineering', 5], ['Secure', 'Non-functional assurance', 6], ['Modernise', 'Modernisation and migration', 3], ['Operate', 'Fleet operations', 5], ['Run', 'Run and operate', 4], ['Assess', 'One-off assessments', 2]];
+document.getElementById('ucg').innerHTML = UC.map(u => `<a href="#"><span class="t">${u[0]}</span><span class="n">${u[1]}</span><span class="c">${u[2]} workflows <i>→</i></span></a>`).join('');
+
+/* A month of releases */
+(() => {
+  const d1 = document.getElementById('d1'), d2 = document.getElementById('d2'), cal = document.getElementById('cal');
+  const wk = i => (i % 7 === 5 || i % 7 === 6);
+  d1.innerHTML = Array.from({ length: 30 }, (_, i) => `<i class="${wk(i) ? 'w' : ''}${i === 28 ? ' rel' : ''}" style="--i:${i}"></i>`).join('');
+  const rel = [2, 6, 9, 13, 16, 20, 23, 27];
+  d2.innerHTML = Array.from({ length: 30 }, (_, i) => `<i class="${wk(i) ? 'w' : ''}${rel.includes(i) ? ' rel sg' : ''}"></i>`).join('');
+  [...d2.querySelectorAll('.rel')].forEach((n, k) => { n.style.setProperty('transition-delay', (0.3 + k * 0.28) + 's'); });
+  d1.querySelector('.rel').style.transitionDelay = '2.6s';
+  if (reduceM) { cal.classList.add('go'); return; }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) cal.classList.add('go'); }, { threshold: .4 }).observe(cal);
+})();
+
+/* Nav solid after hero, reveals */
+(() => { const nav = document.getElementById('nav'); addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > innerHeight - 80), { passive: true }); })();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+</script>
+</body>
+</html>
