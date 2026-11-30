@@ -26,62 +26,70 @@ export const Prompt = forwardRef(function Prompt({ id, value, onChange }, ref) {
   );
 });
 
-/* primero-style load: the sky arrives as a dithered white point cloud on flat blue, then resolves to the photo. */
-function useDither(cvRef, imgRef) {
+/* Load: a white halftone screen covers the hero, then its dots shrink in a wave from the centre.
+   Dot size also follows the photo's brightness, so the sky surfaces as a halftone print before it resolves. */
+function useHalftone(cvRef, imgRef) {
   useLayoutEffect(() => {
     const cv = cvRef.current, img = imgRef.current;
     if (REDUCE || !cv || !img) return;
-    let raf = 0, started = false, dead = false;
+    let raf = 0, dead = false;
     cv.style.opacity = '1';
-    const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
-    const finish = () => { cv.style.transition = 'opacity .5s'; cv.style.opacity = '0'; };
-    const fallback = setTimeout(() => { if (!started) finish(); }, 2500);
-    const run = () => {
-      if (dead) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = cv.clientWidth, H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    const CELL = W < 600 ? 10 : 14, gw = Math.ceil(W / CELL) + 1, gh = Math.ceil(H / CELL) + 1;
+    const lum = new Float32Array(gw * gh).fill(0.5);
+    const sample = () => {
+      try {
+        const off = document.createElement('canvas'); off.width = gw; off.height = gh;
+        const o = off.getContext('2d', { willReadFrequently: true });
+        const iw = img.naturalWidth, ih = img.naturalHeight, ir = iw / ih, cr = gw / gh;
+        let sw = iw, sh = ih, sx = 0, sy = 0;
+        if (ir > cr) { sw = ih * cr; sx = (iw - sw) / 2; } else { sh = iw / cr; sy = (ih - sh) / 2; }
+        o.drawImage(img, sx, sy, sw, sh, 0, 0, gw, gh);
+        const d = o.getImageData(0, 0, gw, gh).data;
+        for (let i = 0; i < gw * gh; i++) lum[i] = (0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2]) / 255;
+      } catch { /* keep the flat 0.5 field */ }
+    };
+    const cx = W / 2, cy = H * 0.46, maxD = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));
+    const R0 = CELL * 0.74, DUR = 1500;
+    const ease = x => 1 - Math.pow(1 - x, 3);
+    let started = false;
+    const start = () => {
+      if (dead || started) return;
       started = true;
-      const W = cv.clientWidth, H = cv.clientHeight, CELL = 3;
-      const gw = Math.ceil(W / CELL), gh = Math.ceil(H / CELL);
-      const off = document.createElement('canvas'); off.width = gw; off.height = gh;
-      const o = off.getContext('2d', { willReadFrequently: true });
-      const iw = img.naturalWidth, ih = img.naturalHeight, ir = iw / ih, cr = gw / gh;
-      let sw = iw, sh = ih, sx = 0, sy = 0;
-      if (ir > cr) { sw = ih * cr; sx = (iw - sw) / 2; } else { sh = iw / cr; sy = (ih - sh) / 2; }
-      o.drawImage(img, sx, sy, sw, sh, 0, 0, gw, gh);
-      const d = o.getImageData(0, 0, gw, gh).data;
-      const n = gw * gh, lum = new Float32Array(n);
-      let lo = 1, hi = 0;
-      for (let i = 0; i < n; i++) { const v = (0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2]) / 255; lum[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
-      for (let i = 0; i < n; i++) lum[i] = Math.pow((lum[i] - lo) / Math.max(0.01, hi - lo), 1.6);
-      cv.width = gw * 2; cv.height = gh * 2;
-      const ctx = cv.getContext('2d');
-      const id = ctx.createImageData(gw * 2, gh * 2), u = new Uint32Array(id.data.buffer);
-      const BLUE = (255 << 24) | (214 << 16) | (112 << 8) | 52, WHITE = 0xffffffff, rw = gw * 2;
+      sample();
       const t0 = performance.now();
       const frame = now => {
-        const t = (now - t0) / 1200;
-        const p = Math.min(1, t / 0.62), dens = 1 - Math.pow(1 - p, 3);
-        u.fill(BLUE);
-        for (let y = 0; y < gh; y++) {
-          const row = y * gw, by = (y & 3) * 4;
-          for (let x = 0; x < gw; x++) {
-            const v = lum[row + x] * dens * 1.25 + (Math.random() < 0.004 ? 1 : 0);
-            if (v > BAYER[by + (x & 3)]) u[(y * 2) * rw + x * 2] = WHITE;
+        const t = Math.min(1, (now - t0) / DUR);
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        for (let j = 0; j < gh; j++) {
+          for (let i = 0; i < gw; i++) {
+            const x = i * CELL, y = j * CELL;
+            const dist = Math.hypot(x - cx, y - cy) / maxD;
+            const local = Math.min(1, Math.max(0, (t * 1.55 - dist * 0.55 - lum[j * gw + i] * 0.25) / 0.7));
+            const r = R0 * (1 - ease(local));
+            if (r > 0.25) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
           }
         }
-        ctx.putImageData(id, 0, 0);
-        if (t > 0.6) cv.style.opacity = String(Math.max(0, 1 - (t - 0.6) / 0.4));
+        ctx.fill();
         if (t < 1) raf = requestAnimationFrame(frame); else cv.style.opacity = '0';
       };
       raf = requestAnimationFrame(frame);
     };
-    (img.complete && img.naturalWidth ? Promise.resolve() : img.decode()).then(run).catch(finish);
+    const fallback = setTimeout(start, 1200);
+    (img.complete && img.naturalWidth ? Promise.resolve() : img.decode()).then(() => { clearTimeout(fallback); start(); }).catch(() => { clearTimeout(fallback); start(); });
     return () => { dead = true; cancelAnimationFrame(raf); clearTimeout(fallback); };
   }, []);
 }
 
 export function Hero({ value, onChange, inputRef }) {
   const root = useRef(null), cv = useRef(null), img = useRef(null);
-  useDither(cv, img);
+  useHalftone(cv, img);
   useLayoutEffect(() => {
     if (REDUCE) return;
     const ctx = gsap.context(() => {
