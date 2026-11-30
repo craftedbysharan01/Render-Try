@@ -108,9 +108,13 @@ export function Hero({ value, onChange, inputRef }) {
           <div className="hero-logos">
             <p className="sr">Used by engineering teams at</p>
             <ul>
-              {CUSTOMERS.slice(0, 6).map(([f, n]) => (
-                <li key={f}><img src={`./logos/${f === 'DCB.svg' ? 'dcb-white.png' : f}`} alt={n} className={f === 'DCB.svg' ? 'raster' : undefined} /></li>
+              {LOGOS.map(([f, n, h]) => (
+                <li key={f}><img src={`./logos/${f}`} alt={n} style={{ height: h }} /></li>
               ))}
+              <li className="hero-runs">
+                <span>Runs on</span>
+                {RUNS.map(([f, n, h]) => <img key={f} src={`./logos/${f}`} alt={n} style={{ height: h }} />)}
+              </li>
             </ul>
           </div>
         </div>
@@ -120,3 +124,10 @@ export function Hero({ value, onChange, inputRef }) {
 }
 
 export { SIGNUP };
+
+/* Heights set from each mark's measured ink area and density so every logo carries the same visual weight. */
+const LOGOS = [
+  ['fiserv.svg', 'Fiserv', 23], ['kaseya.svg', 'Kaseya', 27], ['dcb-white.png', 'DCB Bank', 20],
+  ['lucid.svg', 'Lucid', 21], ['carbon-one.svg', 'Carbon One', 17.5], ['PAMS-logo.svg', 'PAMS', 19.5],
+];
+const RUNS = [['aws-runon.svg', 'AWS', 28], ['gcloud.svg', 'Google Cloud', 15.5]];
