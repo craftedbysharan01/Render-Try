@@ -26,8 +26,7 @@ export const Prompt = forwardRef(function Prompt({ id, value, onChange }, ref) {
   );
 });
 
-/* Load: a white halftone screen covers the hero, then its dots shrink in a wave from the centre.
-   Dot size also follows the photo's brightness, so the sky surfaces as a halftone print before it resolves. */
+/* Load: the sky rises into view from the bottom behind a thin halftone edge; the dots only live in that edge band. */
 function useHalftone(cvRef, imgRef) {
   useLayoutEffect(() => {
     const cv = cvRef.current, img = imgRef.current;
@@ -39,7 +38,7 @@ function useHalftone(cvRef, imgRef) {
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-    const CELL = W < 600 ? 10 : 14, gw = Math.ceil(W / CELL) + 1, gh = Math.ceil(H / CELL) + 1;
+    const CELL = W < 600 ? 7 : 9, gw = Math.ceil(W / CELL) + 1, gh = Math.ceil(H / CELL) + 1;
     const lum = new Float32Array(gw * gh).fill(0.5);
     const sample = () => {
       try {
@@ -54,7 +53,7 @@ function useHalftone(cvRef, imgRef) {
       } catch { /* keep the flat 0.5 field */ }
     };
     const cx = W / 2, cy = H * 0.46, maxD = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));
-    const R0 = CELL * 0.74, DUR = 1500;
+    const R0 = CELL * 0.74, DUR = 1150, BAND = Math.min(150, H * 0.18);
     const ease = x => 1 - Math.pow(1 - x, 3);
     let started = false;
     const start = () => {
@@ -70,9 +69,10 @@ function useHalftone(cvRef, imgRef) {
         for (let j = 0; j < gh; j++) {
           for (let i = 0; i < gw; i++) {
             const x = i * CELL, y = j * CELL;
-            const dist = Math.hypot(x - cx, y - cy) / maxD;
-            const local = Math.min(1, Math.max(0, (t * 1.55 - dist * 0.55 - lum[j * gw + i] * 0.25) / 0.7));
-            const r = R0 * (1 - ease(local));
+            /* A soft front rises from the bottom; its edge dips a little at the sides. */
+            const edge = (H + BAND) * (1 - ease(t)) - BAND + Math.pow((x - cx) / (W / 2), 2) * BAND * 0.35;
+            const local = Math.min(1, Math.max(0, (y - edge) / BAND));
+            const r = local >= 1 ? 0 : R0 * (1 - local);
             if (r > 0.25) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
           }
         }
