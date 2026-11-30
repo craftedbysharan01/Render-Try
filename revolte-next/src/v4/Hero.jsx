@@ -111,10 +111,6 @@ export function Hero({ value, onChange, inputRef }) {
               {LOGOS.map(([f, n, h]) => (
                 <li key={f}><img src={`./logos/${f}`} alt={n} style={{ height: h }} /></li>
               ))}
-              <li className="hero-runs">
-                <span>Runs on</span>
-                {RUNS.map(([f, n, h]) => <img key={f} src={`./logos/${f}`} alt={n} style={{ height: h }} />)}
-              </li>
             </ul>
           </div>
         </div>
@@ -128,6 +124,6 @@ export { SIGNUP };
 /* Heights set from each mark's measured ink area and density so every logo carries the same visual weight. */
 const LOGOS = [
   ['fiserv.svg', 'Fiserv', 23], ['kaseya.svg', 'Kaseya', 27], ['dcb-white.png', 'DCB Bank', 20],
-  ['lucid.svg', 'Lucid', 21], ['carbon-one.svg', 'Carbon One', 17.5], ['PAMS-logo.svg', 'PAMS', 19.5],
+  ['lucid.svg', 'Lucid', 21], ['PAMS-logo.svg', 'PAMS', 19.5],
+  ['aws-runon.svg', 'AWS', 28], ['gcloud.svg', 'Google Cloud', 16],
 ];
-const RUNS = [['aws-runon.svg', 'AWS', 28], ['gcloud.svg', 'Google Cloud', 15.5]];
