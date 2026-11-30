@@ -49,3 +49,17 @@ Also available: `work-while-away` (works through the project and leaves a report
 - Wanted from older work: the Daylight line wireframes and Salt's platform architecture diagram (IDP band, Context, Workflows, Delivery Intelligence, Harness, inside a Governance frame), rebuilt with better type.
 - Imagery: photoreal machined-metal macro shots (`public/img/m-b-*`, `m-w-*`) set the quality bar.
 - Fonts: premium free-for-commercial faces only, self-hosted from Fontshare (`public/fonts`: Zodiak, Switzer, Clash Grotesk, Satoshi) plus Geist Mono. No basic defaults.
+
+## Direction agreed with the marketing head (30 November 2026)
+
+Source: Figma file "Website", page "v4 - Ideation", section "Okay".
+
+- Lead with the "Evidence system": numbered figures on blueprint paper, crosshair grid, annotations joined by thin red leader lines, the approval gate as a red diamond. "Anatomy of a run" is the central figure. Each figure explains one thing by pointing at it.
+- Hero: the dark "Horizon" (centred headline and prompt, an arc rising from Intent to Sign-off over a dithered globe). No description paragraph, no "Sign in", the prompt is the focus.
+- "Institution" (warm paper, serif, calm) is only for pages that teach: blog, resources, guides, and the reading-room block on the homepage.
+- Not too enterprisey. The sitemap is a guide, not a restriction.
+- Blurred colour-field photographs (`public/img/fb-*`) are liked; charts or grids may sit on them.
+- Type: Satoshi for headings, body and UI; Geist Mono for figure labels only; Zodiak only in teaching sections. No Stack Notch, no Stack Text.
+- Red (#ff4a3d) is the annotation colour: leader lines, and at full strength only the approval gate. This replaces the older "coral only for the gate" wording for evidence-style pages.
+- Logo row: Fiserv, Kaseya, DCB Bank, Lucid, PAMS, AWS, Google Cloud, one quiet centred line at equal visual weight.
+- Build lives in `revolte-next/src/v8` ("Evidence").
