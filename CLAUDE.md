@@ -50,16 +50,12 @@ Also available: `work-while-away` (works through the project and leaves a report
 - Imagery: photoreal machined-metal macro shots (`public/img/m-b-*`, `m-w-*`) set the quality bar.
 - Fonts: premium free-for-commercial faces only, self-hosted from Fontshare (`public/fonts`: Zodiak, Switzer, Clash Grotesk, Satoshi) plus Geist Mono. No basic defaults.
 
-## Direction agreed with the marketing head (30 November 2026)
+## Current base (30 November 2026, corrected)
 
-Source: Figma file "Website", page "v4 - Ideation", section "Okay".
-
-- Lead with the "Evidence system": numbered figures on blueprint paper, crosshair grid, annotations joined by thin red leader lines, the approval gate as a red diamond. "Anatomy of a run" is the central figure. Each figure explains one thing by pointing at it.
-- Hero: the dark "Horizon" (centred headline and prompt, an arc rising from Intent to Sign-off over a dithered globe). No description paragraph, no "Sign in", the prompt is the focus.
-- "Institution" (warm paper, serif, calm) is only for pages that teach: blog, resources, guides, and the reading-room block on the homepage.
+- The base for all further work is `revolte-home/`: the client's own "Revolte Home" artifact (colour-field photographs, dark prompt hero with a run console, pinned "How every run works" walkthrough), plain HTML, CSS and JS. Keep its design direction. `revolte-home/AUDIT.md` lists the visual and logic problems being fixed. Work continues section by section from this base.
+- The Figma "Okay" section (file "Website", page "v4 - Ideation") shows ideas only, not visuals to copy: the Evidence and Anatomy frames are about the thinking (explain one thing, show the evidence); the Horizon frame is about restraint and focus on the prompt box, it is not the hero; Institution is the feel for teaching pages (blog, resources, guides).
+- Mix evidence-style explanation into the base's sections; do not rebuild the page in the Figma frames' look. `revolte-next/src/v8` ("Evidence") did that and was the wrong move; keep it for reference only.
 - Not too enterprisey. The sitemap is a guide, not a restriction.
-- Blurred colour-field photographs (`public/img/fb-*`) are liked; charts or grids may sit on them.
-- Type: Satoshi for headings, body and UI; Geist Mono for figure labels only; Zodiak only in teaching sections. No Stack Notch, no Stack Text.
-- Red (#ff4a3d) is the annotation colour: leader lines, and at full strength only the approval gate. This replaces the older "coral only for the gate" wording for evidence-style pages.
+- Type: Satoshi for headings, body and UI; Geist Mono for small data labels. No Stack Notch, no Stack Text.
+- Hero: no description paragraph, no "Sign in", the prompt is the focus with breathing room.
 - Logo row: Fiserv, Kaseya, DCB Bank, Lucid, PAMS, AWS, Google Cloud, one quiet centred line at equal visual weight.
-- Build lives in `revolte-next/src/v8` ("Evidence").
