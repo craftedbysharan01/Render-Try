@@ -54,78 +54,73 @@ const A = (l, h, c = "") => `<a ${c ? `class="${c}" ` : ""}href="${U(h)}">${l}</
 
 function navHTML() {
   const m = (l, d, h) => `<a class="m" href="${U(h)}"><span>${l}</span>${d ? `<small>${d}</small>` : ""}</a>`;
-  return `<header class="nav" id="nav"><div class="in">
+  return `<header class="nav" id="nav"><div class="wrap in">
     <a class="logo" href="${U("index.html")}" aria-label="Revolte home">${LOGO}</a>
     <nav class="links" aria-label="Main">
-      <div class="it"><button aria-haspopup="true">Platform</button>
-        <div class="mega"><div class="min"><div><div class="mh">Platform</div><p>One platform, six components and the connections between them.</p></div>
+      <div class="it"><button type="button" aria-haspopup="true" aria-expanded="false">Platform</button>
+        <div class="mega"><div class="wrap min"><div><div class="mh">Platform</div><p>One platform, six components and the connections between them.</p></div>
           <div class="cols">${SITE.platform.map(p => m(...p)).join("")}</div></div></div></div>
-      <div class="it"><button aria-haspopup="true">Solutions</button>
-        <div class="mega"><div class="min"><div><div class="mh">Solutions</div><p>8 use cases across the lifecycle, and a path for each role.</p></div>
+      <div class="it"><button type="button" aria-haspopup="true" aria-expanded="false">Solutions</button>
+        <div class="mega"><div class="wrap min"><div><div class="mh">Solutions</div><p>8 use cases across the lifecycle, and a path for each role.</p></div>
           <div class="cols two"><div class="grp split"><b>By job</b>${SITE.jobs.map(p => m(p[0], "", p[1])).join("")}</div><div class="grp"><b>By role</b>${SITE.roles.map(p => m(p[0], "", p[1])).join("")}</div></div></div></div></div>
       <div class="it">${A("Workflows", "workflows/index.html")}</div>
       <div class="it">${A("Pricing", "pricing/index.html")}</div>
       <div class="it">${A("Enterprise", "enterprise/index.html")}</div>
-      <div class="it"><button aria-haspopup="true">Resources</button>
-        <div class="mega"><div class="min"><div><div class="mh">Resources</div><p>How we think about AI execution, written down.</p></div>
+      <div class="it"><button type="button" aria-haspopup="true" aria-expanded="false">Resources</button>
+        <div class="mega"><div class="wrap min"><div><div class="mh">Resources</div><p>How we think about AI execution, written down.</p></div>
           <div class="cols">${SITE.resources.map(p => m(p[0], "", p[1])).join("")}</div></div></div></div>
       <div class="it">${A("Docs", "r-out/docs/index.html")}</div>
     </nav>
     <div class="right">
-      ${A("Sign in", "r-out/sign-in/index.html", "si")}
-      <a class="pill out" href="${DEMO}">Book a Demo</a>
-      <a class="pill" href="${SIGNUP}">Start Free</a>
-      <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+      <a class="pill out" href="${DEMO}">Book a demo</a>
+      <a class="pill" href="${SIGNUP}">Start free</a>
+      <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobmenu"><i></i><i></i></button>
     </div></div></header>
-  <div class="mobmenu" id="mobmenu">
+  <nav class="mobmenu" id="mobmenu" aria-label="Mobile">
     <details><summary>Platform</summary><div>${SITE.platform.map(p => A(p[0], p[2])).join("")}</div></details>
     <details><summary>Solutions</summary><div>${SITE.jobs.concat(SITE.roles).map(p => A(p[0], p[1])).join("")}</div></details>
     ${A("Workflows", "workflows/index.html", "top")}${A("Pricing", "pricing/index.html", "top")}${A("Enterprise", "enterprise/index.html", "top")}
     <details><summary>Resources</summary><div>${SITE.resources.map(p => A(p[0], p[1])).join("")}</div></details>
-    ${A("Docs", "r-out/docs/index.html", "top")}${A("Sign in", "r-out/sign-in/index.html", "top")}
-    <div class="acts"><a class="pill out" href="${DEMO}">Book a Demo</a><a class="pill" href="${SIGNUP}">Start Free</a></div>
-  </div>`;
+    ${A("Docs", "r-out/docs/index.html", "top")}
+    <div class="acts"><a class="pill out" href="${DEMO}">Book a demo</a><a class="pill" href="${SIGNUP}">Start free</a></div>
+  </nav>`;
 }
 
 function footHTML() {
   const ul = a => `<ul>${a.map(p => `<li>${A(p[0], p[p.length - 1])}</li>`).join("")}</ul>`;
   return `<footer class="foot"><div class="wrap"><div class="grid">
-    <div class="brand">${LOGO}<p>Your always-on Software Factory. The AI SDLC Platform for engineering teams.</p><a class="pill" href="${SIGNUP}">Start Free</a></div>
-    <div><h6>Platform</h6>${ul(SITE.platform)}</div>
-    <div><h6>Solutions by job</h6>${ul(SITE.jobs)}</div>
-    <div><h6>By role</h6>${ul(SITE.roles)}<h6 class="sub">Workflows</h6>${ul([["Browse the library", "workflows/index.html"], ["Request a workflow", "workflows/request/index.html"]])}</div>
-    <div><h6>Resources</h6>${ul([["Resources", "resources/index.html"]].concat(SITE.resources.slice(0, 7)))}</div>
-    <div><h6>Company</h6>${ul(SITE.company)}<h6 class="sub">Trust and legal</h6>${ul(SITE.legal)}</div>
+    <div class="brand">${LOGO}<p>Your always-on Software Factory. The AI SDLC Platform for engineering teams.</p><a class="pill" href="${SIGNUP}">Start free</a></div>
+    <div><h2 class="fh">Platform</h2>${ul(SITE.platform)}</div>
+    <div><h2 class="fh">Solutions by job</h2>${ul(SITE.jobs)}</div>
+    <div><h2 class="fh">By role</h2>${ul(SITE.roles)}<h2 class="fh sub">Workflows</h2>${ul([["Browse the library", "workflows/index.html"], ["Request a workflow", "workflows/request/index.html"]])}</div>
+    <div><h2 class="fh">Resources</h2>${ul([["Resources", "resources/index.html"]].concat(SITE.resources.slice(0, 7)))}</div>
+    <div><h2 class="fh">Company</h2>${ul(SITE.company)}<h2 class="fh sub">Trust and legal</h2>${ul(SITE.legal)}</div>
   </div>
   <div class="legal"><span>© 2026 Revolte</span><span>SOC 2 Type 2 · GDPR · Zero code retention · BYOC</span><span>${A("LinkedIn", "r-out/linkedin/index.html")} · ${A("X", "r-out/x/index.html")} · ${A("YouTube", "r-out/youtube/index.html")} · ${A("GitHub", "r-out/github/index.html")}</span></div>
-  </div><div class="big" aria-hidden="true">${LOGO}</div></footer>`;
+  </div><div class="wrap big" aria-hidden="true">${LOGO}</div></footer>`;
 }
 
 const PROMPTS = [
-  "Upgrade Spring Boot to 3.3 across every payments service",
   "Turn PAY-482 into a tested pull request",
+  "Upgrade Spring Boot to 3.3 across every payments service",
   "Fix every critical CVE before Friday's release",
   "Build the new checkout flow from the Figma file",
   "Plan our Oracle to Postgres migration with parity checks",
 ];
 const SUGG = [
-  ["Jira ticket to pull request", "jira", "Turn PAY-482 into a tested pull request"],
-  ["Figma to feature", "figma", "Build the new checkout flow from the Figma file"],
-  ["Fix critical CVEs", "", "Fix every critical CVE before Friday's release"],
-  ["Upgrade a framework", "", "Upgrade Spring Boot to 3.3 across every payments service"],
-  ["Write missing tests", "", "Write regression tests for the refunds service"],
+  ["Jira ticket to pull request", "Turn PAY-482 into a tested pull request"],
+  ["Fix critical CVEs", "Fix every critical CVE before Friday's release"],
+  ["Upgrade a framework", "Upgrade Spring Boot to 3.3 across every payments service"],
 ];
 function chatHTML({ sugg = true } = {}) {
   return `<div class="chat"><form action="${SIGNUP}" method="get">
       <textarea name="prompt" rows="2" placeholder=" " aria-label="Describe the engineering work"></textarea>
-      <div class="ph"><span class="t"></span><span class="caret"></span></div>
+      <div class="ph" aria-hidden="true"><span class="t"></span><span class="caret"></span></div>
       <div class="bar">
-        <span class="chip">${MARK.github()}<span>acme/payments</span></span>
-        <span class="chip hm"><span>Workflow: auto</span></span>
-        <span class="tools" aria-label="Native integrations">${MARK.jira()}${MARK.github()}${MARK.figma()}</span>
+        <span class="src"><span class="ic" aria-hidden="true">${MARK.jira()}${MARK.github()}${MARK.figma()}</span><span>Reads Jira, GitHub and Figma</span></span>
         <button class="send" type="submit"><span>Start free</span><i>${UP}</i></button>
       </div></form>
-    ${sugg ? `<div class="sugg">${SUGG.map(s => `<button type="button" data-p="${s[2]}">${s[1] ? MARK[s[1]]() : ""}<span>${s[0]}</span></button>`).join("")}</div>` : ""}</div>`;
+    ${sugg ? `<div class="sugg" role="group" aria-label="Example prompts">${SUGG.map(s => `<button type="button" data-p="${s[1]}">${s[0]}</button>`).join("")}</div>` : ""}</div>`;
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function initChat(root) {
@@ -171,7 +166,11 @@ function mountSite() {
       if (!it.querySelector(".mega")) return;
       it.addEventListener("mouseenter", () => nav.classList.add("menu"));
       it.addEventListener("mouseleave", () => { nav.classList.remove("menu"); it.classList.remove("open"); });
-      it.querySelector("button").addEventListener("click", () => { const o = it.classList.toggle("open"); nav.classList.toggle("menu", o); });
+      const b = it.querySelector("button");
+      b.addEventListener("click", () => { const o = it.classList.toggle("open"); nav.classList.toggle("menu", o); b.setAttribute("aria-expanded", o); });
+      it.addEventListener("mouseleave", () => b.setAttribute("aria-expanded", "false"));
+      it.addEventListener("focusout", e => { if (!it.contains(e.relatedTarget)) { it.classList.remove("open"); nav.classList.remove("menu"); b.setAttribute("aria-expanded", "false"); } });
+      it.addEventListener("keydown", e => { if (e.key === "Escape" && it.classList.contains("open")) { it.classList.remove("open"); nav.classList.remove("menu"); b.setAttribute("aria-expanded", "false"); b.focus(); } });
     });
     const bg = nav.querySelector(".burger");
     bg.addEventListener("click", () => { const o = mm.classList.toggle("on"); nav.classList.toggle("mob", o); nav.classList.toggle("menu", o); bg.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; });

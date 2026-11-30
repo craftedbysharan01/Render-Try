@@ -1,19 +1,19 @@
 /* Home page behaviour. */
 mountSite();
 
-/* Hero: a live run behind the chat. It takes its title from whatever is being typed. */
+/* Hero: a live run (PAY-482) peeks from below the prompt. */
 (() => {
   const hero = document.getElementById("hero"), title = document.getElementById("hxTitle"), st = document.getElementById("hxSt");
   const rail = [...document.querySelectorAll("#hxRail div")], lanes = [...document.querySelectorAll("#hxLanes .lane")], log = document.getElementById("hxLog");
   const chat = document.getElementById("heroChat");
+  const STORY = title.textContent;
   const LOG = [
-    ["read", "PAY-482 and 2,184 files of context"], ["plan", "4 services, 14 modules affected"], ["sandbox", "r-3214-01 to 04 created"],
-    ["build", "javax to jakarta in payments-api"], ["build", "spring-boot 2.7.18 to 3.3.4"], ["test", "ledger-service 62 of 62 passed"],
-    ["test", "risk-engine 91 of 91 passed"], ["scan", "0 critical, 0 high"], ["gate", "waiting for Platform lead"],
+    ["read", "PAY-482 and 2,184 files of context"], ["plan", "payments-api and ledger-service affected"], ["sandbox", "r-3214-01 to 03 created"],
+    ["build", "reproduced duplicate capture on retry"], ["test", "wrote failing test capture_is_idempotent"], ["build", "patched CaptureService.retry()"],
+    ["test", "248 of 248 passed"], ["scan", "0 critical, 0 high"], ["gate", "waiting for Platform lead"],
   ];
-  let typed = false;
-  chat.addEventListener("ghost", e => { if (!typed) title.textContent = e.detail || "New run"; });
-  chat.addEventListener("prompt", e => { typed = !!e.detail; title.textContent = e.detail || "New run"; });
+  /* The console tells one story (PAY-482). It only retitles when the visitor types their own prompt. */
+  chat.addEventListener("prompt", e => { title.textContent = e.detail.trim() || STORY; });
   chat.addEventListener("send", () => hero.classList.add("sent"));
   const set = t => {
     // t: 0..1 through the run, holding at the gate
@@ -64,18 +64,26 @@ mountSite();
     ["Assess", "One-off assessments", "Fixed-scope assessments that read an estate into the graph and produce a ranked, evidenced backlog.", ["AWS Well-Architected review", "Vendor code assessment"], "one-off-assessments", "sand", "10% 60%"],
   ];
   const tabs = document.getElementById("ucTabs"), panel = document.getElementById("ucPanel");
-  tabs.innerHTML = UC.map((u, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${u[1]}</button>`).join("");
-  panel.innerHTML = UC.map((u, i) => `<a class="pn${i === 0 ? " on" : ""}" href="use-cases/${u[4]}/index.html" data-slot="usecase-${u[4]}">
+  tabs.innerHTML = UC.map((u, i) => `<button type="button" role="tab" id="uct${i}" aria-controls="ucp${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${u[1]}</button>`).join("");
+  panel.innerHTML = UC.map((u, i) => `<a class="pn${i === 0 ? " on" : ""}" id="ucp${i}" href="use-cases/${u[4]}/index.html" data-slot="usecase-${u[4]}">
     <div class="field grain"><img src="img/field-${u[5]}.jpg" alt="" loading="lazy" style="object-position:${u[6]}"></div><div class="shade"></div>
     <div class="topr"><span>0${i + 1} / 08</span><span>${u[3].length} workflows</span></div>
-    <div class="word">${u[0]}</div>
-    <div class="meta"><div><h3 class="h3">${u[1]}</h3><p>${u[2]}</p></div><div class="wf">${u[3].map(w => `<span>${w}</span>`).join("")}</div></div></a>`).join("");
+    <div class="meta"><div><h3 class="h2">${u[1]}</h3><p>${u[2]}</p></div><div class="wf">${u[3].map(w => `<span>${w}</span>`).join("")}</div></div></a>`).join("");
   const bt = [...tabs.children], pn = [...panel.children];
-  let cur = 0, auto = true, vis = false;
-  const go = i => { cur = i; bt.forEach((b, k) => b.setAttribute("aria-selected", k === i)); pn.forEach((p, k) => p.classList.toggle("on", k === i)); };
+  let cur = 0, auto = true, vis = false, hold = false;
+  const go = i => { cur = i; bt.forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; }); pn.forEach((p, k) => p.classList.toggle("on", k === i)); };
   bt.forEach(b => b.addEventListener("click", () => { auto = false; go(+b.dataset.i); }));
+  tabs.addEventListener("keydown", e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault(); auto = false; go((cur + d + UC.length) % UC.length); bt[cur].focus();
+  });
+  /* Auto-advance stops for good on any choice, and holds while the pointer or focus is on the block. */
+  const blk = tabs.parentNode;
+  ["mouseenter", "focusin"].forEach(ev => blk.addEventListener(ev, () => hold = true));
+  ["mouseleave", "focusout"].forEach(ev => blk.addEventListener(ev, () => hold = false));
   new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(panel);
-  if (!REDUCE) setInterval(() => { if (auto && vis && !document.hidden) go((cur + 1) % UC.length); }, 4200);
+  if (!REDUCE) setInterval(() => { if (auto && vis && !hold && !document.hidden) go((cur + 1) % UC.length); }, 4200);
 })();
 
 /* Pinned run: one scene per step. */
